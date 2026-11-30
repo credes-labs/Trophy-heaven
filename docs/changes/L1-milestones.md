@@ -323,6 +323,9 @@ Product page and configurator take an uploaded design (image/PDF) instead of sti
 ## 2026-11-14 - Pre-client-testing pass: direct cart upload, forms reach the owner, /about tightened
 Cart drawer button opens the file picker directly; quote and return forms now actually send, and contact/quote/return messages go to the owner inbox instead of the customer; empty-cart recommendations load; /about hero loses its empty top. See L2 WP-99.
 
+## 2026-11-30 - Crimson stage photos and deeper gold
+Every product photo is straightened, graded to a deeper gold and set on a crimson spotlight backdrop instead of a grey tile. See L2 WP-122.
+
 ## 2026-11-26 - Homepage gains a maroon wooden-collection band
 A scrolling "made to be remembered" line, a ceremony photo and three wooden pieces on ivory tiles now sit after Selected Editions. See L2 WP-120.
 

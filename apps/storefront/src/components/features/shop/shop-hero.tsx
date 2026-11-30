@@ -71,7 +71,7 @@ export function ShopHero({ products }: { products: HttpTypes.StoreProduct[] }) {
         </div>
 
         <div className="w-full">
-          <div className="relative aspect-[5/4] w-full overflow-hidden lg:aspect-[6/5]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[34em] overflow-hidden rounded-[0.125em] stage-tile lg:mr-0">
             <Image
               src={slide.image}
               alt={slide.alt}

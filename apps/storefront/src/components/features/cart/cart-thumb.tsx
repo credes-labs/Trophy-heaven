@@ -18,7 +18,7 @@ export function CartThumb({
   return (
     <div
       className={cn(
-        "relative shrink-0 overflow-hidden rounded-[0.125em] bg-[#D9D9D9]",
+        "relative shrink-0 overflow-hidden rounded-[0.125em] stage-tile",
         className
       )}
     >
