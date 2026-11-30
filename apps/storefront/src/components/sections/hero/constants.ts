@@ -48,10 +48,10 @@ export const HERO_FEATURES = [
 
 /**
  * Cut-outs (backgrounds removed) of the workshop's own pieces, from the owner's photos
- * (`public/images/cutouts/collection/`). Heights are % of the stage.
+ * (`public/images/cutouts/gold/`). Heights are % of the stage.
  */
 export const HERO_TROPHIES = [
-  { src: "/images/cutouts/collection/royal-lidded-cup.webp", width: 514, intrinsicHeight: 1200, height: "72%" },
-  { src: "/images/cutouts/collection/rising-star-award.webp", width: 504, intrinsicHeight: 1200, height: "100%" },
-  { src: "/images/cutouts/collection/grace-figure-award.webp", width: 425, intrinsicHeight: 1200, height: "82%" },
+  { src: "/images/cutouts/gold/royal-lidded-cup.webp", width: 489, intrinsicHeight: 1200, height: "72%" },
+  { src: "/images/cutouts/gold/rising-star-award.webp", width: 396, intrinsicHeight: 1200, height: "100%" },
+  { src: "/images/cutouts/gold/grace-figure-award.webp", width: 428, intrinsicHeight: 1200, height: "82%" },
 ] as const

@@ -1,18 +1,18 @@
 /**
- * Background-removed photos, shown on the light-grey tiles. `cutouts/collection/` holds the
+ * Background-removed photos, shown on the crimson stage tiles. `cutouts/gold/` holds the
  * workshop's own pieces (owner photography); the two figures are the 3D studio awards.
  * Handles must match `apps/medusa/src/scripts/trophy-collection.ts`.
  */
 export const CUTOUTS = {
-  "rising-star-award": { src: "/images/cutouts/collection/rising-star-award.webp", width: 504, height: 1200 },
-  "royal-lidded-cup": { src: "/images/cutouts/collection/royal-lidded-cup.webp", width: 514, height: 1200 },
-  "crown-crystal-trophy": { src: "/images/cutouts/collection/crown-crystal-trophy.webp", width: 160, height: 511 },
-  "heritage-silver-cup": { src: "/images/cutouts/collection/heritage-silver-cup.webp", width: 756, height: 1190 },
-  "cricket-batsman-trophy": { src: "/images/cutouts/collection/cricket-batsman-trophy.webp", width: 175, height: 612 },
-  "handshake-memento": { src: "/images/cutouts/collection/handshake-memento.webp", width: 1003, height: 1024 },
-  "gold-statuette": { src: "/images/cutouts/collection/gold-statuette.webp", width: 439, height: 1200 },
-  "diamond-crown-trophy": { src: "/images/cutouts/collection/diamond-crown-trophy.webp", width: 169, height: 569 },
-  "ascent-figure-award": { src: "/images/cutouts/figure-award.webp", width: 590, height: 1604 },
+  "rising-star-award": { src: "/images/cutouts/gold/rising-star-award.webp", width: 396, height: 1200 },
+  "royal-lidded-cup": { src: "/images/cutouts/gold/royal-lidded-cup.webp", width: 489, height: 1200 },
+  "crown-crystal-trophy": { src: "/images/cutouts/gold/crown-crystal-trophy.webp", width: 157, height: 508 },
+  "heritage-silver-cup": { src: "/images/cutouts/gold/heritage-silver-cup.webp", width: 753, height: 1189 },
+  "cricket-batsman-trophy": { src: "/images/cutouts/gold/cricket-batsman-trophy.webp", width: 168, height: 610 },
+  "handshake-memento": { src: "/images/cutouts/gold/handshake-memento.webp", width: 949, height: 1010 },
+  "gold-statuette": { src: "/images/cutouts/gold/gold-statuette.webp", width: 436, height: 1200 },
+  "diamond-crown-trophy": { src: "/images/cutouts/gold/diamond-crown-trophy.webp", width: 162, height: 566 },
+  "ascent-figure-award": { src: "/images/cutouts/gold/ascent-figure-award.webp", width: 437, height: 1200 },
 } as const
 
 export type CutoutId = keyof typeof CUTOUTS
@@ -74,6 +74,8 @@ export const EDITION_PRODUCTS: EditionProduct[] = [
   edition("heritage-silver-cup", "Heritage Silver Cup", "Cups", 1950, "Silver cup with ornate handles on a round black base"),
   edition("cricket-batsman-trophy", "Cricket Batsman Trophy", "Sports", 1350, "Gilt cricket batsman above a red ball on a black base"),
   edition("handshake-memento", "Handshake Memento", "Mementos", 1350, "Wooden memento with a gold plate, handshake emblem and star"),
+  edition("gold-statuette", "Gold Statuette", "Figures", 1550, "Gilt standing figure on a black base with a gold foot"),
+  edition("diamond-crown-trophy", "Diamond Crown Trophy", "Crystal", 1650, "Cut crystal diamond over a black and gold fluted cup"),
   edition("ascent-figure-award", "Ascent Figure Award", "Figures", 20400, "Gilt figure award rising through a ring on a mahogany base"),
 ]
 

@@ -42,7 +42,7 @@ export function EditorialProductCard({
         href={href}
         className="group flex gap-[1.25em] text-[#131111] no-underline"
       >
-        <div className="relative h-[7.5em] w-[6em] shrink-0 overflow-hidden rounded-[0.125em] bg-[#D9D9D9] sm:h-[9.5em] sm:w-[7.5em]">
+        <div className="relative h-[7.5em] w-[6em] shrink-0 overflow-hidden rounded-[0.125em] stage-tile sm:h-[9.5em] sm:w-[7.5em]">
           {image ? (
             <Image
               src={image.src}
@@ -73,7 +73,7 @@ export function EditorialProductCard({
       href={href}
       className="group flex flex-col text-[#131111] no-underline"
     >
-      <div className="relative aspect-[302/374] w-full overflow-hidden rounded-[0.125em] bg-[#D9D9D9]">
+      <div className="relative aspect-[302/374] w-full overflow-hidden rounded-[0.125em] stage-tile">
         {image ? (
           <Image
             src={image.src}

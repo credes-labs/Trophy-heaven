@@ -62,11 +62,12 @@
 
 .pdp-gallery-well {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   width: 100%;
+  max-width: calc(min(86vh, 56em) * 0.8);
   overflow: hidden;
   border-radius: 0.125em;
-  background: transparent;
+  background: #4a070c url("/images/brand/stage-square.webp") center / cover no-repeat;
 }
 
 .pdp-gallery-open {
@@ -84,7 +85,7 @@
   position: absolute;
   inset: 0;
   display: block;
-  padding: 8%;
+  padding: 0;
 }
 
 .pdp-gallery-frame-inner {
@@ -170,7 +171,7 @@
 
 .pdp-thumb {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   width: auto;
   flex: 1 1 0;
   max-width: 6.5em;
@@ -189,7 +190,7 @@
 .pdp-thumb-pad {
   position: absolute;
   inset: 0;
-  padding: 10%;
+  padding: 0;
 }
 
 .pdp-title {
@@ -549,7 +550,7 @@
     margin-top: 0.75em;
   }
 
-  .pdp-gallery-frame {
-    padding: 1%;
+  .pdp-gallery-well {
+    max-width: none;
   }
 }

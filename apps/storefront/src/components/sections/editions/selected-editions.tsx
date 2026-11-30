@@ -94,7 +94,7 @@ export function SelectedEditions({
         </div>
 
         {lead ? (
-          <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-1.5 gap-y-4 lg:grid-cols-4">
             <EditionTile product={lead} large />
             {rest.map((p) => (
               <EditionTile key={p.id} product={p} />
@@ -112,12 +112,12 @@ function EditionTile({ product, large = false }: { product: EditionProduct; larg
     <Link
       href={product.href}
       className={`group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] ${
-        large ? "col-span-2" : "col-span-1 self-start"
+        large ? "col-span-2 lg:row-span-2 lg:flex lg:flex-col" : "col-span-1 self-start"
       }`}
     >
       <div
-        className={`relative flex items-center justify-center overflow-hidden bg-ivory ${
-          large ? "aspect-[4/3]" : "aspect-[3/2] lg:aspect-[11/7]"
+        className={`stage-tile relative flex items-end justify-center overflow-hidden pb-[4.5%] ${
+          large ? "aspect-[4/3] lg:aspect-auto lg:min-h-[26rem] lg:flex-1" : "aspect-square"
         }`}
       >
         <Image
@@ -126,8 +126,8 @@ function EditionTile({ product, large = false }: { product: EditionProduct; larg
           width={cut.width}
           height={cut.height}
           sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-          className={`w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
-            large ? "h-[86%]" : "h-[84%]"
+          className={`w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+            large ? "h-[88%] lg:absolute lg:bottom-[5%] lg:h-[86%]" : "h-[84%]"
           }`}
         />
       </div>

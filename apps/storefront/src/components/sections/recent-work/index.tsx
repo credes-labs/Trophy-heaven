@@ -44,7 +44,7 @@ export async function RecentWorkSection() {
             return (
               <li key={product.id} className="min-w-[70%] snap-start sm:min-w-[40%] lg:min-w-0">
                 <Link href={href} className="group block no-underline">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#D9D9D9]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden stage-tile">
                     {src ? (
                       <Image
                         src={src}

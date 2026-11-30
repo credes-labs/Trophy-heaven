@@ -10,23 +10,23 @@ const PIECES = [
   {
     handle: "ivory-crest-frame-with-crystal-award",
     name: "Ivory Crest Frame with Crystal Award",
-    src: "/images/cutouts/collection/ivory-crest-frame-with-crystal-award.webp",
-    width: 312,
-    height: 329,
+    src: "/images/cutouts/gold/ivory-crest-frame-with-crystal-award.webp",
+    width: 305,
+    height: 321,
   },
   {
     handle: "rosewood-ring-memento",
     name: "Rosewood Ring Memento",
-    src: "/images/cutouts/collection/rosewood-ring-memento.webp",
-    width: 375,
-    height: 449,
+    src: "/images/cutouts/gold/rosewood-ring-memento.webp",
+    width: 369,
+    height: 432,
   },
   {
     handle: "twin-pillar-citation-stand",
     name: "Twin Pillar Citation Stand",
-    src: "/images/cutouts/collection/twin-pillar-citation-stand.webp",
-    width: 261,
-    height: 376,
+    src: "/images/cutouts/gold/twin-pillar-citation-stand.webp",
+    width: 257,
+    height: 345,
   },
 ] as const
 

@@ -790,3 +790,9 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* Crimson spotlight stage behind trophies (owner request, 2026-11-30). Product photos have
+   it baked in; this backs homepage cut-outs, loading tiles and transparent uploads. */
+.stage-tile {
+  background: #4a070c url("/images/brand/stage-square.webp") center / cover no-repeat;
+}

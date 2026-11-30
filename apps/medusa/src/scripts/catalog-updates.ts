@@ -18,6 +18,7 @@ import { WOODEN_PRICE_LIST, type WoodenItem, type WoodenSize } from "./data/wood
  */
 export const CATALOG_UPDATES: Array<{ id: string; run: (container: MedusaContainer) => Promise<void> }> = [
   { id: "2026-11-25-wooden-price-list", run: applyWoodenPriceList },
+  { id: "2026-11-30-stage-photos", run: applyStagePhotos },
 ]
 
 export async function applyCatalogUpdates(container: MedusaContainer) {
@@ -39,6 +40,70 @@ export async function applyCatalogUpdates(container: MedusaContainer) {
 
 export default async function runCatalogUpdates({ container }: ExecArgs) {
   await applyCatalogUpdates(container)
+}
+
+const STAGE_PHOTO_BY_LEGACY_NAME: Record<string, string> = {
+  "plaque-engraved.webp": "engraved-wooden-plaque-1.webp",
+  "trophy-figure-award.webp": "ascent-figure-award-1.webp",
+  "trophy-achievement-statuette.webp": "achievement-statuette-1.webp",
+}
+
+/**
+ * The storefront path of the spotlight version of one of our own seeded photos, or null for
+ * anything else (a photo the owner uploaded, or one already on the spotlight). File storage
+ * prefixes names with a timestamp: `1795617006423-crystal-laurel-award-1.webp`.
+ */
+export function stagePhotoPath(
+  handle: string | null | undefined,
+  url: string | null | undefined
+): string | null {
+  if (!handle || !url || url.includes("/collection/stage/")) return null
+  const name = (url.split(/[?#]/)[0]!.split("/").pop() ?? "").replace(/^\d{10,}-/, "")
+  const file = STAGE_PHOTO_BY_LEGACY_NAME[name] ?? name
+  if (!file.startsWith(`${handle}-`) || !/^-\d\.webp$/.test(file.slice(handle.length))) return null
+  return `/images/collection/stage/${file}`
+}
+
+/**
+ * Swaps the grey-tile photos for the crimson spotlight ones (owner request, 2026-11-30).
+ * Photos are matched one by one, so any photo the owner uploaded stays as it is. The
+ * `import-catalog-images` job then copies the new files into file storage.
+ */
+async function applyStagePhotos(container: MedusaContainer) {
+  const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const { data } = await query.graph({
+    entity: "product",
+    fields: ["id", "handle", "thumbnail", "images.url", "images.rank"],
+    pagination: { skip: 0, take: 2000 },
+  })
+  let changed = 0
+  for (const product of data as Array<{
+    id: string
+    handle?: string | null
+    thumbnail?: string | null
+    images?: Array<{ url?: string | null; rank?: number | null } | null> | null
+  }>) {
+    const swap = (url: string) => {
+      const path = stagePhotoPath(product.handle, url)
+      return path ? `${IMAGE_ORIGIN}${path}` : url
+    }
+    const before = [...(product.images ?? [])]
+      .sort((a, b) => (a?.rank ?? 0) - (b?.rank ?? 0))
+      .map((img) => img?.url)
+      .filter((u): u is string => Boolean(u))
+    const after = before.map(swap)
+    const thumbnail = product.thumbnail ? swap(product.thumbnail) : product.thumbnail
+    if (thumbnail === product.thumbnail && after.every((u, i) => u === before[i])) continue
+    await updateProductsWorkflow(container).run({
+      input: {
+        selector: { id: product.id },
+        update: { ...(thumbnail ? { thumbnail } : {}), images: after.map((url) => ({ url })) },
+      },
+    })
+    changed++
+  }
+  logger.info(`catalog-updates: spotlight photos on ${changed} product(s)`)
 }
 
 const WOODEN_CATEGORY = "Wooden"

@@ -5,10 +5,7 @@ import { CUTOUTS, HOME_CATEGORIES } from "./constants"
 
 const count = String(HOME_CATEGORIES.length).padStart(2, "0")
 
-/** Warm tints behind the cut-outs, in tile order; the studio tile is maroon. */
-const TILE_TINTS = ["bg-ivory", "bg-rose", "bg-sand"] as const
-
-/** "(04) CATEGORIES" row: grey tiles with cut-out trophies, label underneath. */
+/** "(04) CATEGORIES" row: cut-out trophies on the crimson stage, label underneath. */
 export function HomeCategories() {
   return (
     <section aria-labelledby="home-categories" className="bg-white text-[#1A1A1A]">
@@ -32,7 +29,7 @@ export function HomeCategories() {
         </div>
 
         <ul className="m-0 grid list-none grid-cols-2 gap-1.5 p-0 lg:grid-cols-4">
-          {HOME_CATEGORIES.map((cat, index) => {
+          {HOME_CATEGORIES.map((cat) => {
             const cut = cat.cutout ? CUTOUTS[cat.cutout] : null
             return (
               <li key={cat.label}>
@@ -41,8 +38,8 @@ export function HomeCategories() {
                   className="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
                 >
                   <div
-                    className={`relative flex aspect-square items-center justify-center overflow-hidden ${
-                      cut ? TILE_TINTS[index % TILE_TINTS.length] : "bg-maroon"
+                    className={`relative flex aspect-square justify-center overflow-hidden stage-tile ${
+                      cut ? "items-end pb-[9%]" : "items-center"
                     }`}
                   >
                     {cut ? (
@@ -52,7 +49,7 @@ export function HomeCategories() {
                         width={cut.width}
                         height={cut.height}
                         sizes="(min-width: 1024px) 24vw, 48vw"
-                        className="h-[74%] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="h-[78%] w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     ) : (
                       <span className="flex flex-col items-center gap-3 text-center">

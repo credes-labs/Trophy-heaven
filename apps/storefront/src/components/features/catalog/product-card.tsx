@@ -110,7 +110,7 @@ export function ProductCard({
       >
         <Link
           href={href}
-          className="relative h-28 w-28 shrink-0 overflow-hidden bg-[#D9D9D9] sm:h-36 sm:w-36"
+          className="relative h-28 w-28 shrink-0 overflow-hidden stage-tile sm:h-36 sm:w-36"
         >
           {product.thumbnail ? (
             <Image
@@ -178,7 +178,7 @@ export function ProductCard({
         className
       )}
     >
-      <div className="relative aspect-square overflow-hidden bg-[#D9D9D9]">
+      <div className="relative aspect-[4/5] overflow-hidden stage-tile">
         <Link href={href} className="absolute inset-0 block">
           {product.thumbnail ? (
             <Image
