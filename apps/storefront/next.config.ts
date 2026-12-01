@@ -1,3 +1,4 @@
+import { resolve } from "node:path"
 import type { NextConfig } from "next"
 
 const backendUrl = (process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000").replace(/\/$/, "")
@@ -35,6 +36,11 @@ const RETIRED_CATEGORY_PATHS = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Docker only (Vercel and `next start` use the normal output). Tracing starts at the
+  // monorepo root because workspace packages live outside this folder.
+  ...(process.env.NEXT_OUTPUT === "standalone"
+    ? { output: "standalone" as const, outputFileTracingRoot: resolve(process.cwd(), "../..") }
+    : {}),
   images: {
     // Source files are content-stable; keep optimized variants for 30 days.
     minimumCacheTTL: 60 * 60 * 24 * 30,

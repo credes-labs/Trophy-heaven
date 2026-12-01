@@ -26,6 +26,7 @@ RUN pnpm --filter @trophy-heaven/schemas build \
  && pnpm --filter @trophy-heaven/medusa build
 
 FROM base AS runtime
+LABEL org.opencontainers.image.source=https://github.com/credes-labs/Trophy-heaven
 ENV NODE_ENV=production
 ENV PORT=9000
 COPY --from=build /app /app

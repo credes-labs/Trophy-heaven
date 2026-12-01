@@ -5,8 +5,16 @@ import Medusa from "@medusajs/js-sdk"
  * this SDK (no client fetch for PDPs — see docs/kit/03 §3.2). Client surfaces
  * (cart, account) reuse the same instance.
  */
-export const BACKEND_URL =
+const PUBLIC_BACKEND_URL =
   process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "http://localhost:9000"
+
+/**
+ * Only for fetching. On a VPS, server-side code reaches Medusa over the private Docker
+ * network (`MEDUSA_INTERNAL_URL`); browsers always use the public URL. Never render this
+ * into a page: the two sides can differ.
+ */
+export const BACKEND_URL =
+  (typeof window === "undefined" && process.env.MEDUSA_INTERNAL_URL) || PUBLIC_BACKEND_URL
 
 export const PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
 

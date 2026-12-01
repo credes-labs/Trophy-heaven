@@ -1,0 +1,174 @@
+# Production stack for one VPS (see docs/deployment-vps.md).
+# Images are built in CI, so the server only pulls and restarts. Deploy with deploy.sh, not
+# a plain `up -d`: migrations run only there, and it swaps the apps one at a time.
+# Only Caddy publishes ports. Docker bypasses ufw, so never add `ports:` to another service.
+name: trophy-heaven
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-medusa: &medusa
+  image: ${MEDUSA_IMAGE:?}:${IMAGE_TAG:?}
+  init: true
+  logging: *logging
+  environment:
+    NODE_ENV: production
+    PORT: "9000"
+    MEDUSA_WORKER_MODE: shared
+    DATABASE_URL: postgres://medusa:${POSTGRES_PASSWORD:?}@postgres:5432/trophy_heaven
+    DATABASE_SSL: "false"
+    REDIS_URL: redis://redis:6379
+    MEILISEARCH_HOST: http://meilisearch:7700
+    MEILISEARCH_API_KEY: ${MEILI_MASTER_KEY:?}
+    MEDUSA_BACKEND_URL: https://${API_DOMAIN:?}
+    STORE_CORS: https://${SITE_DOMAIN:?}
+    ADMIN_CORS: https://${API_DOMAIN:?}
+    AUTH_CORS: https://${SITE_DOMAIN:?},https://${API_DOMAIN:?}
+    JWT_SECRET: ${JWT_SECRET:?}
+    COOKIE_SECRET: ${COOKIE_SECRET:?}
+    STOREFRONT_SERVER_KEY: ${STOREFRONT_SERVER_KEY:?}
+    # Uploads live on the `uploads` volume, which survives deploys.
+    ALLOW_LOCAL_FILE_STORAGE: "true"
+    OTP_DEV_ECHO: "false"
+    OTP_TEST_MODE: ${OTP_TEST_MODE:-}
+    ALLOW_TEST_PAYMENTS: ${ALLOW_TEST_PAYMENTS:-}
+    RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+    RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+    RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+    RESEND_API_KEY: ${RESEND_API_KEY:-}
+    RESEND_FROM: ${RESEND_FROM:-}
+    ORDER_NOTIFY_EMAIL: ${ORDER_NOTIFY_EMAIL:-}
+    MSG91_AUTH_KEY: ${MSG91_AUTH_KEY:-}
+    MSG91_SENDER_ID: ${MSG91_SENDER_ID:-}
+    SENTRY_DSN: ${SENTRY_DSN:-}
+  volumes:
+    - uploads:/app/apps/medusa/.medusa/server/static
+
+x-medusa-deps: &medusa-deps
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  meilisearch:
+    condition: service_healthy
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?}
+      API_DOMAIN: ${API_DOMAIN:?}
+      # "noindex, nofollow" on a staging domain.
+      ROBOTS_TAG: ${ROBOTS_TAG:-all}
+    volumes:
+      # The folder, not the file: a mounted file keeps pointing at the old one after an edit.
+      - ./caddy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 256m
+
+  storefront:
+    image: ${STOREFRONT_IMAGE:?}:${IMAGE_TAG:?}
+    init: true
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      # Server-rendered pages reach Medusa inside the network, through Caddy: it holds calls
+      # while Medusa restarts, so a deploy cannot cache pages with an empty catalogue.
+      MEDUSA_INTERNAL_URL: http://caddy:9000
+      STOREFRONT_SERVER_KEY: ${STOREFRONT_SERVER_KEY:?}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+    volumes:
+      # Resized photos survive deploys. Page caches must not: they belong to one build.
+      - image_cache:/app/apps/storefront/.next/cache/images
+    mem_limit: 1536m
+    # Not service_healthy: that keeps the site down while Medusa boots.
+    depends_on:
+      - medusa
+
+  # Run by deploy.sh: migrations, one-time catalogue updates, search index.
+  medusa-migrate:
+    <<: *medusa
+    profiles: ["migrate"]
+    command: ["sh", "-c", "medusa db:migrate && medusa exec ./src/scripts/bootstrap.js"]
+    restart: "no"
+    healthcheck:
+      disable: true
+    depends_on: *medusa-deps
+
+  medusa:
+    <<: *medusa
+    restart: unless-stopped
+    mem_limit: 2g
+    depends_on: *medusa-deps
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: trophy_heaven
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    shm_size: 128m
+    mem_limit: 1g
+    healthcheck:
+      # -h: the first-run setup server listens on the socket only and must not count as ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U medusa -d trophy_heaven"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *logging
+    # noeviction: the event and workflow queues must never lose keys.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_data:/data
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.11
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      MEILI_ENV: production
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?}
+      MEILI_MAX_INDEXING_MEMORY: 256Mb
+    volumes:
+      - meili_data:/meili_data
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7700/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres_data:
+  redis_data:
+  meili_data:
+  uploads:
+  image_cache:
+  caddy_data:
+  caddy_config:

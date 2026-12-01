@@ -67,6 +67,9 @@ pnpm build                                  # before merging
   notification providers on one channel crash boot, so the local provider only takes channels
   with no real provider. Do not set `STOREFRONT_URL` when seeding: localhost image URLs must
   stay relative.
+- **VPS** (Hostinger, chosen 2026-12-01): `deploy/` + `docs/deployment-vps.md`. Deploy from `main` with
+  `deploy/deploy.sh <tag>`, never plain `docker compose up -d`. On the server `BACKEND_URL` is an
+  internal address (`MEDUSA_INTERNAL_URL`) in server code: fetch with it, never render it.
 - **Client-test site**: `OTP_TEST_MODE=true` shows sign-in codes in production (ignored with
   `rzp_live_` keys) and `ALLOW_TEST_PAYMENTS=true` places unpaid orders. Clear both for launch.
   The admin session cookie is Secure, so admin login needs HTTPS or `x-forwarded-proto: https`.

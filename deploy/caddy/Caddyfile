@@ -1,0 +1,42 @@
+# Certificates are issued and renewed automatically once both domains point at the server.
+# Caddy replaces X-Forwarded-For from clients, so Medusa's per-IP rate limits cannot be forged.
+
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+}
+
+{$SITE_DOMAIN} {
+	import common
+	header X-Robots-Tag "{$ROBOTS_TAG:all}"
+	reverse_proxy storefront:3000 {
+		# A deploy replaces the container; hold requests for a moment instead of failing them.
+		lb_try_duration 20s
+		lb_try_interval 500ms
+	}
+}
+
+{$API_DOMAIN} {
+	import common
+	header X-Robots-Tag "noindex, nofollow"
+	# Customer files share this origin with the admin, so nothing in them may run as a script.
+	header /static/* Content-Security-Policy "script-src 'none'; base-uri 'none'; form-action 'none'"
+	reverse_proxy medusa:9000 {
+		lb_try_duration 60s
+		lb_try_interval 500ms
+	}
+}
+
+# Inside the Docker network only (the port is not published): the storefront's own API calls.
+http://:9000 {
+	reverse_proxy medusa:9000 {
+		lb_try_duration 60s
+		lb_try_interval 500ms
+	}
+}
