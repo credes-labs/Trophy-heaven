@@ -48,7 +48,8 @@ export async function setAddresses(
 
 export async function listShippingOptions(cartId: string) {
   const { shipping_options } = await medusa.store.fulfillment.listCartOptions({ cart_id: cartId })
-  return shipping_options
+  // An option with no price for this cart cannot be chosen, and would read as "Free".
+  return shipping_options.filter((o) => typeof o.amount === "number")
 }
 
 export async function setShippingMethod(cartId: string, optionId: string) {

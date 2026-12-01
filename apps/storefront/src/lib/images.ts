@@ -1,3 +1,5 @@
+import { stagePhotoFor } from "./stage-photos"
+
 /**
  * Product imagery in dev is seeded with absolute URLs pointing at the
  * storefront origin (e.g. http://localhost:3000/images/...). The Next image
@@ -44,6 +46,8 @@ export function shareImages(url?: string | null) {
 
 export function localizeImageUrl<T extends string | null | undefined>(url: T): T {
   if (!url) return url
+  const staged = stagePhotoFor(url)
+  if (staged) return staged as T
   const origins = [
     process.env.NEXT_PUBLIC_BASE_URL,
     "http://localhost:3000",

@@ -24,9 +24,9 @@ export type CatalogProduct = {
  * `trophy-collection.ts`. Extend this as new trophy photography lands.
  */
 const IMG = {
-  statuette: "/images/catalog/trophy-achievement-statuette.webp",
-  figure: "/images/catalog/trophy-figure-award.webp",
-  plaque: "/images/catalog/plaque-engraved.webp",
+  statuette: "/images/collection/stage/achievement-statuette-1.webp",
+  figure: "/images/collection/stage/ascent-figure-award-1.webp",
+  plaque: "/images/collection/stage/engraved-wooden-plaque-1.webp",
 } as const
 
 const PDP = {
@@ -58,7 +58,7 @@ const FIGURE: Omit<CatalogProduct, "id"> = {
 const PLAQUE: Omit<CatalogProduct, "id"> = {
   name: "Engraved Wooden Plaque",
   status: AVAILABLE,
-  price: "₹8,499",
+  price: "₹8,415",
   image: IMG.plaque,
   alt: "Engraved wooden award plaque",
   href: PDP.plaque,

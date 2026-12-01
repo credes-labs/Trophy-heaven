@@ -4,11 +4,15 @@ import { updateShippingOptionsWorkflow } from "@medusajs/medusa/core-flows"
 
 /** Matches the storefront promise "Free shipping on orders above ₹5,000". */
 export const FREE_SHIPPING_MIN_INR = 5000
+/** Standard Shipping below the free threshold; same as seed.ts. */
+const STANDARD_INR = 99
 
 /**
  * Makes Standard Shipping free in India once the cart's item total reaches ₹5,000,
  * by adding a ₹0 price with an `item_total >= 5000` rule beside the flat ₹99 one
- * (Medusa picks the price whose rules match most specifically). Idempotent.
+ * (Medusa picks the price whose rules match most specifically). Also restores the flat
+ * price if it is missing: an earlier version of this script dropped it, and carts below
+ * ₹5,000 could not choose Standard Shipping. Idempotent.
  *
  *   npx medusa exec ./src/scripts/free-shipping.ts
  */
@@ -45,9 +49,12 @@ export default async function freeShipping({ container }: ExecArgs) {
   }
 
   const prices = standard.prices ?? []
-  const already = prices.some((p) => p.price_rules?.some((r) => r.attribute === "item_total"))
-  if (already) {
-    logger.info("free-shipping: Standard Shipping already has an item_total price; skipping")
+  const hasRule = (p: (typeof prices)[number], attribute: string) =>
+    Boolean(p.price_rules?.some((r) => r.attribute === attribute))
+  const hasFree = prices.some((p) => hasRule(p, "item_total"))
+  const hasFlat = prices.some((p) => p.currency_code === "inr" && !hasRule(p, "item_total"))
+  if (hasFree && hasFlat) {
+    logger.info("free-shipping: Standard Shipping already has both prices; skipping")
     return
   }
 
@@ -56,12 +63,44 @@ export default async function freeShipping({ container }: ExecArgs) {
       {
         id: standard.id,
         prices: [
-          ...prices.map((p) => ({ id: p.id })),
-          {
-            region_id: india.id,
-            amount: 0,
-            rules: [{ attribute: "item_total", operator: "gte", value: FREE_SHIPPING_MIN_INR }],
-          },
+          // Medusa replaces the whole list, so existing prices are repeated in full.
+          ...prices.map((p) => {
+            const region = p.price_rules?.find((r) => r.attribute === "region_id")
+            const rules = (p.price_rules ?? [])
+              .filter((r) => r.attribute === "item_total")
+              .map((r) => ({
+                attribute: "item_total" as const,
+                operator: (r.operator ?? "gte") as "gte",
+                value: Number(r.value),
+              }))
+            return {
+              id: p.id,
+              amount: p.amount,
+              ...(region ? { region_id: region.value } : { currency_code: p.currency_code }),
+              ...(rules.length ? { rules } : {}),
+            }
+          }),
+          ...(hasFlat
+            ? []
+            : [
+                { currency_code: "inr", amount: STANDARD_INR },
+                { region_id: india.id, amount: STANDARD_INR },
+              ]),
+          ...(hasFree
+            ? []
+            : [
+                {
+                  region_id: india.id,
+                  amount: 0,
+                  rules: [
+                    {
+                      attribute: "item_total" as const,
+                      operator: "gte" as const,
+                      value: FREE_SHIPPING_MIN_INR,
+                    },
+                  ],
+                },
+              ]),
         ],
       },
     ],

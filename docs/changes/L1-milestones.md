@@ -323,6 +323,9 @@ Product page and configurator take an uploaded design (image/PDF) instead of sti
 ## 2026-11-14 - Pre-client-testing pass: direct cart upload, forms reach the owner, /about tightened
 Cart drawer button opens the file picker directly; quote and return forms now actually send, and contact/quote/return messages go to the owner inbox instead of the customer; empty-cart recommendations load; /about hero loses its empty top. See L2 WP-99.
 
+## 2026-12-01 - Deeper crimson stage live, sign-in hardened
+The shop shows a richer crimson stage without waiting for a backend deploy. Sign-in, checkout, wishlist and shipping were reviewed and several bugs fixed. See L2 WP-124.
+
 ## 2026-12-01 - Ready for one VPS
 `main` now holds everything from `client-preview`. A production Docker stack and a staged deploy script with rollback run the whole site on a single Hostinger server. See L2 WP-123.
 

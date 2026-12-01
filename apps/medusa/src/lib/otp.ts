@@ -8,6 +8,8 @@ export const OTP_LENGTH = 6
 export const OTP_TTL_SECONDS = 10 * 60
 export const OTP_MAX_ATTEMPTS = 5
 export const OTP_RESEND_SECONDS = 30
+/** Codes one address may receive per hour. Caps guessing (5 tries each) and message costs. */
+export const OTP_MAX_CODES_PER_HOUR = 8
 
 export type OtpIdentifier = { kind: "email"; value: string } | { kind: "phone"; value: string }
 
@@ -21,6 +23,18 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export function otpCodeVisible(env: Record<string, string | undefined> = process.env): boolean {
   if (env.NODE_ENV !== "production") return env.OTP_DEV_ECHO === "true"
   return env.OTP_TEST_MODE === "true" && !env.RAZORPAY_KEY_ID?.startsWith("rzp_live_")
+}
+
+/**
+ * False when production has no provider for the channel: the message would only be logged,
+ * and the customer would wait for a code that never comes.
+ */
+export function otpDeliverable(
+  kind: OtpIdentifier["kind"],
+  env: Record<string, string | undefined> = process.env
+): boolean {
+  if (env.NODE_ENV !== "production" || otpCodeVisible(env)) return true
+  return Boolean(kind === "email" ? env.RESEND_API_KEY : env.MSG91_AUTH_KEY)
 }
 
 /**
@@ -41,12 +55,6 @@ export function normalizeIdentifier(input: string): OtpIdentifier | null {
   else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1)
   if (!/^[6-9]\d{9}$/.test(digits)) return null
   return { kind: "phone", value: `+91${digits}` }
-}
-
-/** Phone formats an existing customer record may have been saved with. */
-export function phoneVariants(e164: string): string[] {
-  const local = e164.replace(/^\+91/, "")
-  return [e164, local, `91${local}`, `0${local}`, `+91 ${local}`]
 }
 
 export function generateOtp(): string {

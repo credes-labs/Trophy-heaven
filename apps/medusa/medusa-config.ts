@@ -58,6 +58,10 @@ module.exports = defineConfig({
       storeCors: STORE_CORS,
       adminCors: process.env.ADMIN_CORS || BACKEND_URL,
       authCors: process.env.AUTH_CORS || `${STORE_CORS},${BACKEND_URL}`,
+      // Customers sign in with one-time codes only (api/store/otp). Medusa's password routes
+      // must stay closed: they register any email unverified, and the owner of that address
+      // would later be signed in to the attacker's account.
+      authMethodsPerActor: { user: ["emailpass"], customer: ["otp"] },
       // No fallback in production: Medusa refuses to start without real secrets.
       jwtSecret: process.env.JWT_SECRET || (IS_PRODUCTION ? undefined : "supersecret"),
       cookieSecret: process.env.COOKIE_SECRET || (IS_PRODUCTION ? undefined : "supersecret"),

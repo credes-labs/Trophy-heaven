@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { wishlistApi } from "@/lib/wishlist"
+import { savedProductIds, wishlistApi } from "@/lib/wishlist"
 
 /**
  * Wires a wishlist heart to the backend wishlist API (`/store/wishlist`).
@@ -17,12 +17,9 @@ export function useWishlist(productId: string) {
 
   useEffect(() => {
     let cancelled = false
-    wishlistApi
-      .list()
-      .then(({ items }) => {
-        if (!cancelled) {
-          setWishlisted(items.some((item) => item.product_id === productId))
-        }
+    savedProductIds()
+      .then((ids) => {
+        if (!cancelled) setWishlisted(ids.has(productId))
       })
       .catch(() => {
         // Unauthenticated or backend unavailable — heart stays unsaved.

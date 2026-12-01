@@ -24,6 +24,7 @@ that matches how much you need to know.
 | 071 | [The owner's own catalogue](L3/071-owner-catalogue.md) | WP-115 |
 | 072 | [Shop photos in Medusa, edits that stick](L3/072-shop-photos-in-medusa.md) | WP-116 |
 | 073 | [Wooden price list and a warmer palette](L3/073-wooden-price-list-and-colour.md) | WP-118, WP-119 |
+| 076 | [Stage v2, sign-in and checkout review](L3/076-stage-v2-and-sign-in-review.md) | WP-124 |
 | 075 | [VPS production stack](L3/075-vps-production-stack.md) | WP-123 |
 | 074 | [Crimson stage photos and deeper gold](L3/074-crimson-stage-photos.md) | WP-122 |
 | 069 | [Client test site](L3/069-client-test-site.md) | WP-109 |

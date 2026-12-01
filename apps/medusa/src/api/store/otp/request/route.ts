@@ -1,4 +1,5 @@
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import type { Logger } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { z } from "zod"
 import {
@@ -8,9 +9,11 @@ import {
   hashOtp,
   maskIdentifier,
   normalizeIdentifier,
+  type OtpIdentifier,
   otpCodeVisible,
+  otpDeliverable,
 } from "../../../../lib/otp"
-import { otpPepper, otpStore } from "../../../../lib/otp-store"
+import { otpPepper, otpStore, withOtpLock } from "../../../../lib/otp-store"
 
 const RequestSchema = z.object({ identifier: z.string().min(3).max(254) })
 
@@ -33,6 +36,23 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   }
 
   const logger = req.scope.resolve(ContainerRegistrationKeys.LOGGER)
+  if (!otpDeliverable(id.kind)) {
+    logger.error(`OTP: no ${id.kind} provider is configured`)
+    return res.status(503).json({
+      error: {
+        code: "OTP_UNAVAILABLE",
+        message:
+          id.kind === "phone"
+            ? "We cannot send SMS codes right now. Please use your email address."
+            : "We cannot send email codes right now. Please try again later.",
+      },
+    })
+  }
+
+  return withOtpLock(req.scope, id.value, () => send(req, res, id, logger))
+}
+
+async function send(req: MedusaRequest, res: MedusaResponse, id: OtpIdentifier, logger: Logger) {
   const store = otpStore(req.scope)
   const existing = await store.get(id.value)
   const now = Date.now()
@@ -41,6 +61,12 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     return res.status(429).json({
       error: { code: "OTP_COOLDOWN", message: `Please wait ${wait}s before asking for a new code.` },
       retry_after: wait,
+    })
+  }
+
+  if (!(await store.takeSend(id.value, now))) {
+    return res.status(429).json({
+      error: { code: "OTP_TOO_MANY", message: "Too many codes requested. Please try again in an hour." },
     })
   }
 
@@ -67,6 +93,13 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     })
   } catch (e) {
     logger.warn(`OTP delivery failed for ${id.kind}: ${(e as Error).message}`)
+    if (!otpCodeVisible()) {
+      // Nothing arrived, so the customer may retry at once.
+      await store.clear(id.value)
+      return res.status(502).json({
+        error: { code: "OTP_NOT_SENT", message: "We could not send your code. Please try again." },
+      })
+    }
   }
 
   const devEcho = otpCodeVisible()

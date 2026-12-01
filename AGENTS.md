@@ -82,7 +82,7 @@ pnpm build                                  # before merging
 - **`next/image` rejects absolute `localhost` URLs** even with the port
   `remotePatterns` in `next.config.ts`. Every backend-sourced image URL goes
   through `localizeImageUrl()` (`apps/storefront/src/lib/images.ts`).
-- **Sign-in is OTP only** (no passwords): `POST /store/otp/request` + `/store/otp/verify`
+- **Sign-in is OTP only** (no passwords; customer `emailpass` is closed in medusa-config, and a profile's phone never matches an account): `POST /store/otp/request` + `/store/otp/verify`
   (apps/medusa/src/api/store/otp) issue a normal customer JWT; the storefront sets it with
   `medusa.client.setToken`. Locally `OTP_DEV_ECHO=true` (apps/medusa/.env) returns the code
   in the response and the login form shows it; e2e should read it from there. Older e2e

@@ -1,6 +1,8 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { checkOrderDesigns } from "./order-files"
 
+const RAZORPAY_PROVIDER_ID = "pp_razorpay_razorpay"
+
 export type CartCompleteSnapshot = {
   total: number
   metadata?: Record<string, unknown> | null
@@ -24,7 +26,9 @@ export function claimedNetTerms(
 
 /**
  * Prepaid carts cannot complete on the system provider when Razorpay is
- * configured. Net-terms require a corporate profile that the caller already
+ * configured: every processable session must be a Razorpay one. A pending session may pass,
+ * because Medusa runs this before it authorizes, and the provider then checks the payment and
+ * its amount with Razorpay's API; an unpaid session fails there. Net-terms require a corporate profile that the caller already
  * authorized on the cart metadata — verified by `verifyNetTerms`.
  */
 export async function assertCartMayComplete(
@@ -71,9 +75,15 @@ export async function assertCartMayComplete(
     return
   }
 
-  const rzp = snapshot.paymentSessions?.find((s) => s.provider_id?.includes("razorpay"))
-  const status = rzp?.status
-  if (status !== "authorized" && status !== "captured") {
+  // The statuses Medusa will try to charge (validateCartPaymentsStep).
+  const processable = (snapshot.paymentSessions ?? []).filter((s) =>
+    ["pending", "requires_more", "authorized", "captured", "pending_authorization"].includes(
+      s.status ?? ""
+    )
+  )
+  const razorpayOnly =
+    processable.length > 0 && processable.every((s) => s.provider_id === RAZORPAY_PROVIDER_ID)
+  if (!razorpayOnly) {
     throw new MedusaError(
       MedusaError.Types.NOT_ALLOWED,
       "Payment has not been authorized. Complete Razorpay checkout before placing the order."

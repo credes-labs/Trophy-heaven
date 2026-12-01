@@ -69,5 +69,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   logout: async () => {
     await medusa.auth.logout()
     set({ customer: null })
+    // The cart carries the customer's address and designs; the next person starts a new one.
+    await useCartStore.getState().reset()
   },
 }))

@@ -44,4 +44,20 @@ describe("assertCartMayComplete", () => {
       )
     ).resolves.toBeUndefined()
   })
+
+  const rzp = (status: string) => ({ provider_id: "pp_razorpay_razorpay", status })
+  const run = (paymentSessions: Array<{ provider_id: string; status: string }>) =>
+    assertCartMayComplete({ total: 100, metadata: {}, paymentSessions }, { razorpayConfigured: true })
+
+  it("lets a pending Razorpay session through to be verified with Razorpay", async () => {
+    await expect(run([rzp("pending")])).resolves.toBeUndefined()
+  })
+
+  it("refuses no session, a failed one, or any other provider next to Razorpay", async () => {
+    await expect(run([])).rejects.toBeInstanceOf(MedusaError)
+    await expect(run([rzp("error")])).rejects.toBeInstanceOf(MedusaError)
+    await expect(
+      run([rzp("pending"), { provider_id: "pp_system_default", status: "pending" }])
+    ).rejects.toBeInstanceOf(MedusaError)
+  })
 })

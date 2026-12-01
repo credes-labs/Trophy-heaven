@@ -7,7 +7,7 @@
   max-width: calc(min(86vh, 56em) * 0.8);
   overflow: hidden;
   border-radius: 0.125em;
-  background: #4a070c url("/images/brand/stage-square.webp") center / cover no-repeat;
+  background: #33030a url("/images/brand/stage-crimson.webp") center / cover no-repeat;
 }
 
 .pdp-gallery-open {

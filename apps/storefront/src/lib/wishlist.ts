@@ -36,6 +36,34 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
   return body as T
 }
 
+let savedIds: { token: string; ids: Promise<Set<string>> } | null = null
+
+/**
+ * Product ids on the signed-in customer's wishlist. A grid shows many hearts, so they share
+ * one request per sign-in (a request each used up the visitor's rate limit in a few pages),
+ * and signed-out visitors make none.
+ */
+export async function savedProductIds(): Promise<Set<string>> {
+  const token = await medusa.client.getToken?.().catch?.(() => null)
+  if (typeof token !== "string" || !token) return new Set()
+  if (savedIds?.token !== token) {
+    const entry = {
+      token,
+      ids: wishlistApi.list().then(({ items }) => new Set(items.map((i) => i.product_id))),
+    }
+    savedIds = entry
+    entry.ids.catch(() => {
+      if (savedIds === entry) savedIds = null
+    })
+  }
+  return savedIds.ids
+}
+
+/** Call after the wishlist changes; the next heart to mount reads it again. */
+export function forgetSavedProductIds() {
+  savedIds = null
+}
+
 export const wishlistApi = {
   list: () =>
     request<{ items: WishlistItemRecord[]; count: number }>("/store/wishlist", {
@@ -46,10 +74,10 @@ export const wishlistApi = {
     request<{ item?: WishlistItemRecord; action?: "added" | "removed" }>("/store/wishlist", {
       method: "POST",
       body: JSON.stringify(input),
-    }),
+    }).finally(forgetSavedProductIds),
 
   remove: (id: string) =>
     request<void>(`/store/wishlist/${id}`, {
       method: "DELETE",
-    }),
+    }).finally(forgetSavedProductIds),
 }

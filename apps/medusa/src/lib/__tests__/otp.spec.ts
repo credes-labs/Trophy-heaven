@@ -1,12 +1,14 @@
+import { otpStore } from "../otp-store"
 import {
+  OTP_MAX_CODES_PER_HOUR,
   generateOtp,
   hashOtp,
   maskIdentifier,
   normalizeIdentifier,
   otpCacheKey,
   otpCodeVisible,
+  otpDeliverable,
   otpMatches,
-  phoneVariants,
 } from "../otp"
 
 describe("otpCodeVisible", () => {
@@ -71,10 +73,33 @@ describe("helpers", () => {
     expect(maskIdentifier({ kind: "phone", value: "+919876543210" })).toBe("+91 ••••• •3210")
     expect(maskIdentifier({ kind: "email", value: "asha@studio.in" })).toBe("as••@studio.in")
   })
+})
 
-  it("lists stored phone variants", () => {
-    expect(phoneVariants("+919876543210")).toEqual(
-      expect.arrayContaining(["+919876543210", "9876543210", "919876543210"])
-    )
+describe("otpDeliverable", () => {
+  it("needs a real provider in production, unless codes are shown on screen", () => {
+    const prod = { NODE_ENV: "production" }
+    expect(otpDeliverable("email", prod)).toBe(false)
+    expect(otpDeliverable("email", { ...prod, RESEND_API_KEY: "re_x" })).toBe(true)
+    expect(otpDeliverable("phone", { ...prod, RESEND_API_KEY: "re_x" })).toBe(false)
+    expect(otpDeliverable("phone", { ...prod, MSG91_AUTH_KEY: "x" })).toBe(true)
+    expect(otpDeliverable("phone", { ...prod, OTP_TEST_MODE: "true" })).toBe(true)
+    expect(otpDeliverable("email", { NODE_ENV: "development" })).toBe(true)
+  })
+})
+
+describe("hourly code cap", () => {
+  it("stops after the cap and opens again an hour later", async () => {
+    const data = new Map<string, unknown>()
+    const cache = {
+      get: async (k: string) => data.get(k) ?? null,
+      set: async (k: string, v: unknown) => void data.set(k, v),
+      invalidate: async (k: string) => void data.delete(k),
+    }
+    const store = otpStore({ resolve: () => cache } as never)
+    const now = 1_800_000_000_000
+    for (let i = 0; i < OTP_MAX_CODES_PER_HOUR; i++) expect(await store.takeSend("a@b.in", now)).toBe(true)
+    expect(await store.takeSend("a@b.in", now)).toBe(false)
+    expect(await store.takeSend("c@d.in", now)).toBe(true)
+    expect(await store.takeSend("a@b.in", now + 3_600_001)).toBe(true)
   })
 })

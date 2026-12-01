@@ -158,6 +158,8 @@ export function OtpSignIn({
             disabled={busy}
             onClick={() => {
               setSent(null)
+              // The wait is per address; the server still enforces it for the same one.
+              setCooldown(0)
               setError(null)
             }}
           >

@@ -14,6 +14,8 @@ type CartState = {
   drawerOpen: boolean
   setDrawerOpen: (open: boolean) => void
   init: (regionId?: string) => Promise<void>
+  /** Forgets this browser's cart and starts an empty one (sign-out). */
+  reset: () => Promise<void>
   refresh: () => Promise<void>
   adoptCart: (cartId: string, mergeFrom?: HttpTypes.StoreCart | null) => Promise<void>
   transferToCustomer: () => Promise<void>
@@ -117,6 +119,13 @@ export const useCartStore = create<CartState>((set, get) => ({
     } finally {
       set({ loading: false })
     }
+  },
+
+  reset: async () => {
+    localStorage.removeItem(CART_ID_KEY)
+    ensureCartInflight = null
+    set({ cart: null, drawerOpen: false, pendingLineIds: [] })
+    await get().init()
   },
 
   refresh: async () => {

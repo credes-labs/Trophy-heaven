@@ -156,7 +156,11 @@ class RazorpayProviderService extends AbstractPaymentProvider<RazorpayOptions> {
         const list = await this.request<{ items?: RazorpayPayment[] }>(
           `/orders/${orderId}/payments`
         )
-        payment = list.items?.[0] ?? null
+        // A failed first attempt may sit next to the one that went through.
+        payment =
+          list.items?.find((p) => p.status === "captured" || p.status === "authorized") ??
+          list.items?.[0] ??
+          null
         paymentId = payment?.id ?? ""
       }
 
