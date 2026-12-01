@@ -20,6 +20,7 @@ that matches how much you need to know.
 | 058 | [Trophy Heaven rebrand: trophy-only fork](L3/058-trophy-heaven-rebrand.md) | WP-87 |
 | 059 | [Editorial poster homepage, trophy cut-outs, Urbanist](L3/059-editorial-homepage-urbanist.md) | WP-88 |
 | 060 | [OTP sign-in, cart designs, 10% advance + COD](L3/060-otp-designs-advance-cod.md) | WP-94 |
+| 070 | [Preview uploads without R2](L3/070-preview-without-r2.md) | WP-110 |
 | 071 | [The owner's own catalogue](L3/071-owner-catalogue.md) | WP-115 |
 | 072 | [Shop photos in Medusa, edits that stick](L3/072-shop-photos-in-medusa.md) | WP-116 |
 | 073 | [Wooden price list and a warmer palette](L3/073-wooden-price-list-and-colour.md) | WP-118, WP-119 |

@@ -405,6 +405,21 @@ What/why: the owner must manage shop products himself while page design stays in
 ### WP-115 - Owner's catalogue (2026-11-25)
 What/why: the owner sent photos of 23 real pieces and asked for the products that are not his to be removed. The seed now creates the 23 (galleries of 1–4 background-removed views, item numbers, placeholder INR prices) and deletes Laurel Cup, Pedestal Cup, Flame Award, Palace Crystal, Ribbon Medallion and Excellence Crystal. The three 3D studio pieces stay. The search reindex now drops documents for deleted products. The homepage hero, category tiles, Selected Editions and footer orbit use the owner's cut-outs. Key files: `trophy-collection.ts`, `seed.ts`, `reindex-products.ts`, `editions/constants.ts`, `hero/constants.ts`, `public/images/collection/`. Verified with a bootstrap on a local copy of the old catalogue (26 products, 26 index documents, rerun no-op) and a production build at 1440 and 390. See [L3/071](L3/071-owner-catalogue.md).
 
+### WP-114 - Phone layout pass (2026-11-23)
+What/why: the owner found overlapping hero copy, a scrolling mobile menu and a misaligned shop toolbar, and asked for similar problems to be fixed site-wide. The menu now fits one screen with any section open from 320x568 up. Fixed the shop toolbar's collapsed controls adding height, the clipped sort dropdown and filter banner, category and trophy filter rows, wrapped subcategory separators, search results hidden below filters, ghost words colliding with labels, the About heading over its photo, and excess space on product and blog pages. Key files: `mobile-menu.tsx`, `shop-toolbar.tsx`, `category-page-client.tsx`, `search-view.tsx`, `poster-hero.tsx`, `globals.css`, `pdp.css`. Verified on a production build at phone widths across 55 pages.
+
+### WP-113 - Share images on every page (2026-11-23)
+What/why: after WP-112 only the home page used the new card. Shop used the old image, the blog had none, and product previews pointed at seeded localhost WebP URLs. Moved the card to `public/images/og/og-share.jpg` and added `shareImages()`, which uses a page's own image only when crawlers can read it. Key files: `apps/storefront/src/lib/images.ts`, `src/app/layout.tsx`, product and blog pages. Verified with typecheck, image tests and live page tags.
+
+### WP-112 - Branded link preview (2026-11-23)
+What/why: WhatsApp cropped the dark text-only share image into an unreadable thumbnail. Replaced the generated image with a static 1200x630 JPEG built from the brand wordmark and trophy cutouts, with the cup and name inside the centre square that small previews keep. Key files: `apps/storefront/src/app/opengraph-image.jpg`, `opengraph-image.alt.txt`. Verified from the live page tags and image response.
+
+### WP-111 - Storefront /admin redirect (2026-11-23)
+What/why: the owner expected `/admin` on the Vercel site to open the admin, but it returned 404 because Medusa serves it at `/app` on the backend domain. Added temporary redirects for `/admin` and its subpaths, built from `NEXT_PUBLIC_MEDUSA_BACKEND_URL`. Key file: `apps/storefront/next.config.ts`. Verified with a storefront typecheck and the live redirect.
+
+### WP-110 - Preview uploads without R2 (2026-11-23)
+What/why: R2 activation needs a card the owner does not have, and the deployment is a one-week client preview. Added an explicit `ALLOW_LOCAL_FILE_STORAGE` switch so production can use Medusa's local file provider with a Railway volume. Key files: `apps/medusa/medusa-config.ts`, `docs/deployment.md`. See L3/070-preview-without-r2.md.
+
 ### WP-109 - Client test site (2026-11-23)
 What/why: the owner wants a hosted site for testing where everything except Razorpay works. Added `OTP_TEST_MODE` (shows the sign-in code in production, ignored with live Razorpay keys), an admin "Customer files" order widget, per-visitor rate limiting behind Render's edge, and made a failed customer email harmless to order processing. Fixed wishlist products showing as unavailable (missing `region_id`) and a raw order status label. Verified on production builds with a rejected email key and no Razorpay: 21 browser checks covering search, phone and email sign-in, cart, design mapping, upload, checkout, account pages, wishlist, contact, studio, admin files, and a 56-page crawl. Not verified: real Render, Vercel or R2. See L3/069-client-test-site.md.
 

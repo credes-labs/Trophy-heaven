@@ -341,6 +341,21 @@ Shop photos now live in Medusa's file storage, and homepage tile names and price
 ## 2026-11-25 - The shop now sells the owner's own pieces
 The 23 pieces the owner photographed replace the six demo trophies, on matching background-removed tiles, and lead the homepage hero, categories, Selected Editions and footer. Prices are placeholders. See L2 WP-115 · [L3/071](L3/071-owner-catalogue.md)
 
+## 2026-11-23 - Phone layouts cleaned up across the site
+The hero, menu, shop, category, search, product, blog and about pages now fit and align on phones. See L2 WP-114.
+
+## 2026-11-23 - Every shared page has a working preview image
+Product, blog and shop links now show a readable image instead of a localhost, WebP or old one. See L2 WP-113.
+
+## 2026-11-23 - Shared links show a branded trophy card
+Link previews now show the Trophy Heaven wordmark with real trophy imagery. See L2 WP-112.
+
+## 2026-11-23 - Storefront /admin opens the Medusa admin
+Visiting `/admin` on the storefront now redirects to the admin on the backend domain. See L2 WP-111.
+
+## 2026-11-23 - Client preview can run without R2
+The `client-preview` branch keeps customer uploads on a Railway volume, so the test site needs no card or storage account. See L2 WP-110.
+
 ## 2026-11-23 - Client test site works without payment or email setup
 A hosted test deployment now supports sign-in, orders, uploads and owner file review with only Razorpay off. Wishlist products no longer show as unavailable. See L2 WP-109.
 

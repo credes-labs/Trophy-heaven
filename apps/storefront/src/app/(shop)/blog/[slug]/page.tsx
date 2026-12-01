@@ -1,3 +1,4 @@
+import { shareImages } from "@/lib/images"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "article",
       publishedTime: post.published_at ?? undefined,
-      images: post.cover_image_url ? [post.cover_image_url] : undefined,
+      images: shareImages(post.cover_image_url),
     },
   }
 }
@@ -127,7 +128,7 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
 
         <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)]">
-          <div className="relative aspect-[21/9] overflow-hidden rounded-[0.125em] bg-[#D9D9D9]">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[0.125em] bg-[#D9D9D9] sm:aspect-[21/9]">
             <Image
               src={journalCoverSrc(post)}
               alt=""
