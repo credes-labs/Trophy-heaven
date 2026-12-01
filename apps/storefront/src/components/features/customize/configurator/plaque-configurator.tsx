@@ -1,10 +1,8 @@
 "use client"
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
-import Link from "next/link"
 import { useReducedMotion } from "motion/react"
 import { Link2, PenLine, RotateCcw } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { useCartStore } from "@/stores/cart-store"
 import { useEditorStore } from "@/stores/editor-store"
 import { designApi, type DesignRecord } from "@/lib/design-client"
@@ -68,7 +66,11 @@ import {
 } from "../layout/layout-editor"
 import { ArtworkPlacement } from "./artwork-placement"
 import { studioPiece, type AwardId } from "@/lib/configurator/studio-pieces"
-import { StudioPiecePicker } from "./studio-piece-picker"
+import type { StudioEntry } from "@/lib/data/studio"
+import { StudioCatalog } from "./studio-catalog"
+import { StudioFooter } from "./studio-footer"
+import { StudioTabs } from "./studio-tabs"
+import { stageButton } from "./photo-stage"
 import { AwardStage } from "./award-stage"
 import { PlaqueStage } from "./plaque-stage"
 import { StudioTopBar, type StudioMode } from "./studio-top-bar"
@@ -89,10 +91,11 @@ const LINE_FIELDS: { key: LineKey; label: string; placeholder: string }[] = [
 
 
 const TABS_3D = [
+  { id: "trophy", label: "Trophy" },
   { id: "shape", label: "Shape" },
   { id: "wood", label: "Wood" },
   { id: "plate", label: "Plate" },
-  { id: "engraving", label: "Engraving" },
+  { id: "engraving", label: "Text" },
   { id: "display", label: "Display" },
 ] as const
 const TABS_2D = [
@@ -122,11 +125,6 @@ const ICON = "h-[1.7em] w-[1.7em]"
 const panelX = "px-5 lg:px-6"
 const ringFocus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
-const roundButton = cn(
-  "flex size-[2.6em] shrink-0 items-center justify-center rounded-full border border-[#131111]/20 text-[#131111] hover:bg-[#131111]/5",
-  ringFocus
-)
-
 /** Wood swatches painted with the same grain routine as the 3D textures. */
 function useWoodSwatches() {
   const [urls, setUrls] = useState<Partial<Record<WoodId, string>>>({})
@@ -313,74 +311,6 @@ function MountIcon({ mount }: { mount: PlaqueConfig["mount"] }) {
   )
 }
 
-/** WAI-ARIA tablist; only one option group is on screen at a time, so the panel never scrolls. */
-function StudioTabs<Id extends string>({
-  tabs,
-  value,
-  onChange,
-  idBase,
-  label,
-}: {
-  tabs: readonly { id: Id; label: string }[]
-  value: Id
-  onChange: (id: Id) => void
-  idBase: string
-  label: string
-}) {
-  const refs = useRef<Partial<Record<Id, HTMLButtonElement | null>>>({})
-  function onKey(e: React.KeyboardEvent<HTMLButtonElement>, index: number) {
-    const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0
-    const target =
-      e.key === "Home"
-        ? 0
-        : e.key === "End"
-          ? tabs.length - 1
-          : delta
-            ? (index + delta + tabs.length) % tabs.length
-            : -1
-    if (target < 0) return
-    e.preventDefault()
-    const next = tabs[target].id
-    onChange(next)
-    refs.current[next]?.focus()
-  }
-  return (
-    <div
-      role="tablist"
-      aria-label={label}
-      className="flex gap-x-3 border-b border-[#131111]/10 pe-11"
-    >
-      {tabs.map((t, index) => {
-        const selected = t.id === value
-        return (
-          <button
-            key={t.id}
-            ref={(el) => {
-              refs.current[t.id] = el
-            }}
-            type="button"
-            role="tab"
-            id={`${idBase}-tab-${t.id}`}
-            aria-selected={selected}
-            aria-controls={`${idBase}-panel`}
-            tabIndex={selected ? 0 : -1}
-            onClick={() => onChange(t.id)}
-            onKeyDown={(e) => onKey(e, index)}
-            className={cn(
-              "-mb-px shrink-0 border-b-[1.5px] px-0.5 pt-2.5 pb-2.5 font-outfit text-[0.6875em] font-medium tracking-[0.06em] whitespace-nowrap uppercase transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#131111]",
-              selected
-                ? "border-[#131111] text-[#131111]"
-                : "border-transparent text-[#6B635C] hover:text-[#131111]"
-            )}
-          >
-            {t.label}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 /**
  * The plaque studio: one fullscreen shell with two modes over one design. 3D
  * Preview turns the plaque and sets every material; 2D Layout composes the
@@ -396,7 +326,9 @@ export function PlaqueConfigurator({
   initialMode = "3d",
   designId,
   restoreDraft = false,
+  catalog,
 }: {
+  catalog: StudioEntry[]
   product: ConfiguratorProduct | null
   award?: AwardId
   restoreDraft?: boolean
@@ -815,12 +747,17 @@ export function PlaqueConfigurator({
   }
 
   const in2d = mode === "2d"
+  // Engraving follows the customer to the next piece they try.
+  const carry = {
+    ...(config.font !== DEFAULT_CONFIG.font ? { font: config.font } : {}),
+    ...Object.fromEntries(Object.entries(engravingLines(config)).filter(([, v]) => v)),
+  }
   const sizeLabel = SIZES.find((s) => s.id === config.size)?.label
 
   const body = (
     <section
       aria-labelledby="configurator-heading"
-      className="grid h-full min-h-0 grid-rows-[minmax(0,34dvh)_minmax(0,1fr)] overflow-hidden text-[12px] lg:grid-cols-[minmax(0,1fr)_minmax(22rem,26rem)] lg:grid-rows-1 lg:text-[13px]"
+      className="grid h-full min-h-0 grid-rows-[minmax(0,42dvh)_minmax(0,1fr)] overflow-hidden text-[14px] lg:grid-cols-[minmax(0,1fr)_minmax(24rem,28rem)] lg:grid-rows-1"
     >
       <div className="relative min-h-0 w-full overflow-hidden">
         <div
@@ -838,19 +775,28 @@ export function PlaqueConfigurator({
           )}
         </div>
         {opened2d ? <LayoutStage className={in2d ? undefined : "invisible"} /> : null}
-        <StudioTopBar mode={mode} onModeChange={changeMode} />
+        {in2d ? null : (
+          <div className="absolute bottom-3 left-3 flex flex-col gap-2 lg:bottom-5 lg:left-5 lg:flex-row">
+            <button type="button" onClick={handleShare} aria-label="Copy share link" title="Copy share link" className={stageButton}>
+              <Link2 className="size-[17px]" strokeWidth={1.5} aria-hidden />
+            </button>
+            <button type="button" onClick={handleReset} aria-label="Reset design" title="Reset design" className={stageButton}>
+              <RotateCcw className="size-[17px]" strokeWidth={1.5} aria-hidden />
+            </button>
+          </div>
+        )}
+        <StudioTopBar mode={mode} onModeChange={changeMode} tone={in2d ? "light" : "dark"} />
       </div>
 
       <div className="flex min-h-0 flex-col overflow-hidden border-t border-[#131111]/10 bg-white lg:border-t-0 lg:border-l">
-        <div className={cn("shrink-0 pt-5 lg:pt-6", panelX)}>
-          <StudioPiecePicker value={award ?? "plaque"} />
+        <div className="shrink-0 px-2 lg:px-6 lg:pt-6">
           <h1
             id="configurator-heading"
-            className="m-0 font-outfit text-[1.15em] leading-none font-normal tracking-[-0.03em] text-[#131111] lg:text-[1.35em]"
+            className="sr-only m-0 font-outfit text-[22px] leading-tight font-normal tracking-[-0.03em] text-[#131111] lg:not-sr-only lg:mb-3"
           >
-            {award ? studioPiece(award).label : "Customise your plaque"}
+            {award ? studioPiece(award).label : "Engraved Wooden Plaque"}
           </h1>
-          <div className="mt-4">
+          <div>
             {in2d ? (
               <StudioTabs
                 tabs={TABS_2D}
@@ -864,8 +810,9 @@ export function PlaqueConfigurator({
                 tabs={
                   award
                     ? [
-                        { id: "wood", label: "Finish & base" },
-                        { id: "engraving", label: "Engraving" },
+                        { id: "trophy", label: "Trophy" },
+                        { id: "wood", label: "Finish" },
+                        { id: "engraving", label: "Text" },
                       ]
                     : TABS_3D
                 }
@@ -883,7 +830,7 @@ export function PlaqueConfigurator({
           id={in2d ? `${tabsId}-2d-panel` : `${tabsId}-3d-panel`}
           aria-labelledby={in2d ? `${tabsId}-2d-tab-${tab2d}` : `${tabsId}-3d-tab-${tab3d}`}
           className={cn(
-            "relative min-h-0 flex-1 overflow-y-auto overscroll-contain pb-5 pt-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            "relative min-h-0 flex-1 overflow-y-auto overscroll-contain py-4 [scrollbar-width:thin] lg:py-5",
             panelX
           )}
         >
@@ -894,7 +841,10 @@ export function PlaqueConfigurator({
               <LayoutLibraryPanel />
             )
           ) : (
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5">
+              {tab3d === "trophy" ? (
+                <StudioCatalog entries={catalog} current={award ?? "plaque"} carry={carry} />
+              ) : null}
               {tab3d === "shape" ? (
                 <>
                   <SwatchGroup
@@ -999,7 +949,7 @@ export function PlaqueConfigurator({
                       <ArtworkPlacement value={config.art} onChange={(v) => set("art", v)} />
                     </>
                   ) : (
-                    <p className="m-0 font-outfit text-[0.75em] leading-[1.35] text-[#6B635C]">
+                    <p className="m-0 font-outfit text-[13px] leading-[1.35] text-[#6B635C]">
                       No metal plate — engraving and photos sit in the wood.
                     </p>
                   )}
@@ -1038,48 +988,43 @@ export function PlaqueConfigurator({
                   ) : null}
 
                   {customFace ? (
-                    <p className="m-0 font-outfit text-[0.75em] leading-[1.35] text-[#6B635C]">
+                    <p className="m-0 font-outfit text-[13px] leading-[1.35] text-[#6B635C]">
                       {artworkOnWood(config)
                         ? "The wood shows your 2D layout."
                         : "The plate shows your 2D layout."}
                     </p>
                   ) : (
-                    <fieldset className="m-0 min-w-0 border-0 p-0">
-                      <legend className="p-0 font-outfit text-[0.6875em] font-medium tracking-[0.14em] text-[#131111] uppercase">
-                        Engraving
-                      </legend>
-                      <div className="mt-[0.55em] flex flex-col gap-[0.45em]">
-                        {LINE_FIELDS.map((field) => (
-                          <div key={field.key} className="flex items-center gap-[0.6em]">
-                            <label
-                              htmlFor={`engraving-${field.key}`}
-                              className="w-[5.2em] shrink-0 font-outfit text-[0.8125em] text-[#131111]"
+                    <div className="flex flex-col gap-3">
+                      {LINE_FIELDS.map((field) => (
+                        <div key={field.key}>
+                          <label
+                            htmlFor={`engraving-${field.key}`}
+                            className="mb-1.5 block font-outfit text-[13px] font-medium text-[#131111]"
+                          >
+                            {field.label}
+                          </label>
+                          <div className="relative">
+                            <input
+                              id={`engraving-${field.key}`}
+                              value={config[field.key]}
+                              maxLength={LINE_LIMITS[field.key]}
+                              placeholder={field.placeholder}
+                              autoComplete="off"
+                              onChange={(e) =>
+                                set(field.key, cleanLine(e.target.value, LINE_LIMITS[field.key]))
+                              }
+                              className="h-12 w-full rounded-md border border-[#131111]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#131111] placeholder:text-[#6B635C]/70 focus-visible:border-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] lg:h-11 lg:text-[14px]"
+                            />
+                            <span
+                              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-outfit text-[12px] text-[#6B635C] tabular-nums"
+                              aria-hidden
                             >
-                              {field.label}
-                            </label>
-                            <div className="relative min-w-0 flex-1">
-                              <input
-                                id={`engraving-${field.key}`}
-                                value={config[field.key]}
-                                maxLength={LINE_LIMITS[field.key]}
-                                placeholder={field.placeholder}
-                                autoComplete="off"
-                                onChange={(e) =>
-                                  set(field.key, cleanLine(e.target.value, LINE_LIMITS[field.key]))
-                                }
-                                className="h-[2.4em] w-full rounded-[0.125em] border border-[#131111]/20 bg-white pr-[3.2em] pl-[0.75em] font-outfit text-[0.875em] text-[#131111] placeholder:text-[#6B635C]/70 focus-visible:border-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
-                              />
-                              <span
-                                className="pointer-events-none absolute top-1/2 right-[0.7em] -translate-y-1/2 font-outfit text-[0.6875em] text-[#6B635C] tabular-nums"
-                                aria-hidden
-                              >
-                                {config[field.key].length}/{LINE_LIMITS[field.key]}
-                              </span>
-                            </div>
+                              {config[field.key].length}/{LINE_LIMITS[field.key]}
+                            </span>
                           </div>
-                        ))}
-                      </div>
-                    </fieldset>
+                        </div>
+                      ))}
+                    </div>
                   )}
 
                   <DesignDropzone
@@ -1096,7 +1041,7 @@ export function PlaqueConfigurator({
                       type="button"
                       onClick={() => changeMode("2d")}
                       className={cn(
-                        "flex h-[2.6em] items-center justify-center gap-[0.5em] rounded-full border border-[#131111]/25 font-outfit text-[0.75em] tracking-[0.08em] text-[#131111] uppercase transition-colors hover:bg-[#131111]/5",
+                        "flex h-11 items-center justify-center gap-2 rounded-full border border-[#131111]/25 font-outfit text-[14px] text-[#131111] transition-colors hover:bg-[#131111]/5",
                         ringFocus
                       )}
                     >
@@ -1141,96 +1086,32 @@ export function PlaqueConfigurator({
           )}
         </div>
 
-        <div
-          className={cn(
-            "relative shrink-0 border-t border-[#131111]/10 bg-white pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:pb-4",
-            panelX
-          )}
-        >
-          <p
-            role="status"
-            className={cn(
-              "pointer-events-none absolute bottom-[calc(100%+0.6em)] left-1/2 m-0 w-max max-w-[calc(100%-2.5em)] -translate-x-1/2 rounded-[0.5em] px-[0.9em] py-[0.5em] font-outfit text-[0.75em] leading-[1.35] text-[#F2F1EF] shadow-[0_10px_30px_-14px_rgba(19,17,17,0.6)] transition-opacity duration-200",
-              status ? "opacity-100" : "opacity-0",
-              status?.tone === "error" ? "bg-[#8A2D25]" : "bg-[#131111]"
-            )}
-          >
-            {status?.text ?? ""}
-          </p>
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="m-0 min-w-0 truncate font-outfit text-[0.8125em] tracking-[-0.01em] text-[#6B635C]">
-              {product ? (
-                <Link
-                  href={`/products/${product.handle}`}
-                  className="text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#131111]"
-                >
-                  {product.title}
-                </Link>
-              ) : award ? (
-                studioPiece(award).label
-              ) : (
-                "Engraved plaque"
-              )}
-              {!award && sizeLabel ? ` · ${sizeLabel}` : null}
-            </p>
-            <p
-              className="m-0 font-outfit text-[1.15em] tracking-[-0.03em] text-[#131111] tabular-nums"
-              aria-live="polite"
-            >
-              {price ?? "—"}
-            </p>
-          </div>
-          <div className="mt-3 flex items-center gap-2.5">
-            <Button
-              onClick={in2d ? addToCart2D : addToCart3D}
-              disabled={!canBuy || saving || cartLoading}
-              loading={saving}
-              className={cn(
-                "h-[2.6em] min-w-0 flex-1 rounded-full font-outfit text-[0.75em] tracking-[0.08em] uppercase",
-                ringFocus
-              )}
-              style={{ backgroundColor: "#131111", color: "#F2F1EF" }}
-            >
-              {!product
-                ? "Unavailable"
-                : variant && !variant.inStock
-                  ? "Out of stock"
-                  : "Add to cart"}
-            </Button>
-            {in2d ? (
+        <StudioFooter
+          title={product?.title ?? (award ? studioPiece(award).label : "Engraved plaque")}
+          href={product ? `/products/${product.handle}` : undefined}
+          detail={award ? null : sizeLabel}
+          price={price}
+          label={!product ? "Unavailable" : variant && !variant.inStock ? "Out of stock" : "Add to cart"}
+          onAdd={in2d ? addToCart2D : addToCart3D}
+          disabled={!canBuy || saving || cartLoading}
+          loading={saving}
+          status={status}
+          extra={
+            in2d ? (
               <button
                 type="button"
                 onClick={handleSave}
                 disabled={saving || !product}
                 className={cn(
-                  "flex h-[2.6em] items-center justify-center rounded-full border border-[#131111]/25 px-[1em] font-outfit text-[0.75em] tracking-[0.08em] text-[#131111] uppercase transition-colors hover:bg-[#131111]/5 disabled:opacity-50",
+                  "flex h-12 items-center justify-center rounded-full border border-[#131111]/25 px-4 font-outfit text-[14px] text-[#131111] transition-colors hover:bg-[#131111]/5 disabled:opacity-50 lg:h-11",
                   ringFocus
                 )}
               >
                 Save
               </button>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={handleShare}
-                  aria-label="Copy share link"
-                  className={roundButton}
-                >
-                  <Link2 className="size-[1.1em]" strokeWidth={1.5} aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  aria-label="Reset design"
-                  className={roundButton}
-                >
-                  <RotateCcw className="size-[1.1em]" strokeWidth={1.5} aria-hidden />
-                </button>
-              </>
-            )}
-          </div>
-        </div>
+            ) : null
+          }
+        />
       </div>
     </section>
   )

@@ -5,6 +5,8 @@ import dynamic from "next/dynamic"
 import { RotateCcw, RotateCw, Scan } from "lucide-react"
 import { studioPiece, type AwardId } from "@/lib/configurator/studio-pieces"
 import type { PlaqueConfig } from "@/lib/configurator/plaque"
+import { cn } from "@/lib/utils"
+import { stageButton } from "./photo-stage"
 
 const AwardScene = dynamic(() => import("../three/award-scene"), { ssr: false })
 class SceneBoundary extends Component<
@@ -45,7 +47,7 @@ export function AwardStage({
     <div
       data-award-stage
       aria-busy={!ready && !failed}
-      className="relative h-full w-full bg-[radial-gradient(ellipse_at_50%_42%,#FFFFFF_0%,#F7F7F7_48%,#ECECEC_100%)]"
+      className="relative h-full w-full bg-[#12020a] bg-[url('/images/brand/stage-studio.webp')] bg-cover bg-bottom"
     >
       <div
         role="img"
@@ -67,12 +69,12 @@ export function AwardStage({
           </div>
         ) : null}
         {failed && (
-          <p role="status" className="absolute inset-x-0 bottom-4 m-0 text-center text-xs text-[#6B635C]">
+          <p role="status" className="absolute inset-x-0 bottom-4 m-0 text-center text-xs text-[#F6EFE4]">
             3D unavailable. Use 2D design for a live engraving proof.
           </p>
         )}
       </div>
-      <div className="absolute right-4 bottom-4 flex gap-2">
+      <div className="absolute right-3 bottom-3 flex flex-col gap-2 lg:right-5 lg:bottom-5 lg:flex-row">
         {[
           {
             label: "Turn left",
@@ -96,7 +98,7 @@ export function AwardStage({
             aria-label={label}
             onClick={action}
             disabled={failed}
-            className="flex size-10 items-center justify-center rounded-full border border-[#331207]/20 bg-white/90 text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40"
+            className={cn(stageButton, "disabled:opacity-40")}
           >
             <Icon className="size-4" aria-hidden />
           </button>

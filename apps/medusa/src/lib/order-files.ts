@@ -106,6 +106,60 @@ export function collectOrderFiles(orderMeta: Meta, items: ItemLike[] = []): Atta
   return files
 }
 
+const SPEC_LABELS: Record<string, string> = {
+  position: "Position",
+  plate: "Plate",
+  plateShape: "Plate shape",
+  form: "Shape",
+  size: "Size",
+  wood: "Wood",
+  finish: "Finish",
+  border: "Inlay",
+  emblem: "Emblem",
+  font: "Lettering",
+  fill: "Engraving colour",
+  align: "Alignment",
+  artwork: "Artwork",
+  mount: "Display",
+  logo: "Logo",
+  logoStyle: "Logo finish",
+  logoPlace: "Logo position",
+  logoSize: "Logo size",
+}
+
+export type Customization = {
+  title: string
+  quantity: number
+  /** Engraving lines, in order. */
+  lines: string[]
+  spec: { label: string; value: string }[]
+  /** Picture of the finished piece, when the design studio made one. */
+  proof: string | null
+}
+
+/** What the customer designed in the studio, per item (`metadata.configuration`). */
+export function collectCustomizations(items: ItemLike[] = []): Customization[] {
+  const out: Customization[] = []
+  for (const item of items) {
+    const config = item.metadata?.configuration
+    if (!config || typeof config !== "object") continue
+    const c = config as Record<string, unknown>
+    const engraving = (c.engraving ?? {}) as Record<string, unknown>
+    const text = (v: unknown) => (typeof v === "string" ? v.trim() : "")
+    const preview = text(item.metadata?.preview_url)
+    out.push({
+      title: item.title ?? "Item",
+      quantity: quantityOf(item),
+      lines: ["title", "name", "detail"].map((k) => text(engraving[k])).filter(Boolean),
+      spec: Object.entries(SPEC_LABELS)
+        .map(([key, label]) => ({ label, value: text(c[key]) }))
+        .filter((s) => s.value),
+      proof: /^https?:\/\//.test(preview) ? preview : null,
+    })
+  }
+  return out
+}
+
 function esc(s: unknown): string {
   return String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string
@@ -146,10 +200,21 @@ export function renderOwnerOrderEmail(input: {
         )
         .join("")}</ul>`
     : "<p>No files attached.</p>"
+  const customRows = collectCustomizations(input.items)
+    .map(
+      (c) =>
+        `<li><strong>${esc(c.title)}</strong> × ${c.quantity}${
+          c.lines.length ? `<br>${c.lines.map(esc).join("<br>")}` : ""
+        }${c.spec.length ? `<br><small>${c.spec.map((s) => `${esc(s.label)}: ${esc(s.value)}`).join(" · ")}</small>` : ""}${
+          c.proof ? `<br><a href="${esc(c.proof)}">Picture of the finished piece</a>` : ""
+        }</li>`
+    )
+    .join("")
   const html = `<div style="font-family:sans-serif;color:#331207">
 <h2>${esc(subject)}</h2>
 <p>Customer: ${esc(input.email ?? "—")}<br>Total: ${esc(input.total)} ${esc((input.currency ?? "").toUpperCase())}</p>
 <h3>Items</h3><ul>${itemRows}</ul>
+${customRows ? `<h3>Engraving</h3><ul>${customRows}</ul>` : ""}
 <h3>Customer files</h3>${fileRows}
 ${input.notes ? `<h3>Design notes</h3><p>${esc(input.notes)}</p>` : ""}
 </div>`

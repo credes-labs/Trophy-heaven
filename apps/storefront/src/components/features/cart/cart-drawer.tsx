@@ -14,6 +14,7 @@ import {
 import { useOrderDocuments } from "@/hooks/use-order-documents"
 import { formatMoney } from "@/lib/format"
 import { cartShippingLabel } from "@/lib/shipping"
+import { customProof, engravedText } from "@/lib/customization-summary"
 import { STICKER_DESIGN_KEY } from "@/lib/design-uploads"
 
 const stepperClass =
@@ -82,7 +83,9 @@ export function CartDrawer() {
             <ul className="m-0 list-none divide-y divide-[#131111]/12 p-0">
               {items.map((item) => {
                 const thumb =
-                  item.thumbnail || (item.metadata?.preview_url as string | undefined)
+                  customProof(item.metadata) ||
+                  item.thumbnail ||
+                  (item.metadata?.preview_url as string | undefined)
                 const title = item.product_title ?? "Item"
                 const qty = item.quantity ?? 1
                 const lineTotal = item.subtotal ?? (item.unit_price ?? 0) * qty
@@ -108,7 +111,7 @@ export function CartDrawer() {
                       ) : null}
                       {item.metadata?.design_id ? (
                         <p className="mt-0.5 m-0 font-outfit text-[0.75em] text-[#6B635C]">
-                          Customized design
+                          {engravedText(item.metadata) ?? "Customized design"}
                         </p>
                       ) : null}
                       {typeof item.metadata?.[STICKER_DESIGN_KEY] === "string" &&

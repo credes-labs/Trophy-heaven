@@ -38,8 +38,11 @@ export function StudioTopBar({
   mode,
   onModeChange,
   className,
+  tone = "light",
 }: {
   mode: StudioMode
+  /** What the bar sits on: the crimson stage (dark) or the white 2D canvas (light). */
+  tone?: "light" | "dark"
   /** Omit to hide the switch (products without a 3D studio). */
   onModeChange?: (mode: StudioMode) => void
   className?: string
@@ -66,7 +69,12 @@ export function StudioTopBar({
         className,
       )}
     >
-      <HeroWordmark className="pointer-events-auto h-8 shrink-0 text-[0.92rem] text-maroon focus-visible:outline-maroon lg:h-9 lg:text-[1rem]" />
+      <HeroWordmark
+        className={cn(
+          "pointer-events-auto h-8 shrink-0 text-[0.92rem] lg:h-9 lg:text-[1rem]",
+          tone === "dark" ? "text-[#F6EFE4]" : "text-maroon focus-visible:outline-maroon"
+        )}
+      />
       {onModeChange ? (
         <div
           role="radiogroup"
@@ -104,7 +112,10 @@ export function StudioTopBar({
         type="button"
         onClick={() => setDrawerOpen(true)}
         aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
-        className="pointer-events-auto shrink-0 font-outfit text-[12px] leading-none font-medium tracking-[0.14em] text-[#131111] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#131111]"
+        className={cn(
+          "pointer-events-auto flex h-11 shrink-0 items-center font-outfit text-[12px] leading-none font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2",
+          tone === "dark" ? "text-[#F6EFE4] focus-visible:outline-[#F6EFE4]" : "text-[#131111] focus-visible:outline-[#131111]"
+        )}
       >
         Cart ({cartCount})
       </button>

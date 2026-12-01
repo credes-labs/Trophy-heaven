@@ -97,6 +97,9 @@ const STAGE_VIEWS: Record<string, number> = {
   "wave-gilt-frame-plaque": 1,
 }
 
+/** How many photos a catalogue piece has. */
+export const stageViews = (handle: string) => STAGE_VIEWS[handle] ?? 1
+
 const LEGACY_NAMES: Record<string, string> = {
   "plaque-engraved.webp": "engraved-wooden-plaque-1.webp",
   "trophy-figure-award.webp": "ascent-figure-award-1.webp",

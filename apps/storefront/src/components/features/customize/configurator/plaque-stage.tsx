@@ -6,6 +6,7 @@ import { RotateCcw, RotateCw, Scan } from "lucide-react"
 import { summarizeConfig, type PlaqueConfig } from "@/lib/configurator/plaque"
 import { PlaquePreview2D } from "./plaque-preview-2d"
 import type { StageView } from "./plaque-scene"
+import { stageButton } from "./photo-stage"
 
 const PlaqueScene = dynamic(() => import("./plaque-scene"), { ssr: false, loading: () => null })
 
@@ -23,8 +24,7 @@ function detectWebGL() {
 }
 const noopSubscribe = () => () => {}
 
-const controlClass =
-  "flex size-[2.5em] items-center justify-center rounded-full border border-[#131111]/15 bg-white/85 text-[#131111] backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+const controlClass = stageButton
 
 /** 3D stage with orbit + keyboard turn controls; shows the flat drawing only when WebGL is unavailable. */
 export function PlaqueStage({
@@ -55,7 +55,7 @@ export function PlaqueStage({
   return (
     <div
       ref={frame}
-      className="configurator-stage relative h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_42%,#FFFFFF_0%,#F7F7F7_48%,#ECECEC_100%)]"
+      className="configurator-stage relative h-full w-full overflow-hidden bg-[#12020a] bg-[url('/images/brand/stage-studio.webp')] bg-cover bg-bottom"
     >
       <div role="img" aria-label={label} className="absolute inset-0">
         {webgl ? (
@@ -69,22 +69,19 @@ export function PlaqueStage({
       </div>
 
       {webgl === false ? (
-        <p className="absolute inset-x-0 bottom-[1.25em] m-0 px-[1.25em] text-center font-outfit text-[0.8125em] text-[#6B635C]">
+        <p className="absolute inset-x-0 bottom-[1.25em] m-0 px-[1.25em] text-center font-outfit text-[0.8125em] text-[#F6EFE4]">
           3D preview isn&apos;t available on this device — this flat proof updates with every choice.
         </p>
       ) : (
-        <div className="absolute inset-x-0 bottom-[1em] flex items-center justify-between gap-3 px-[1em] sm:bottom-[1.25em] sm:px-[1.25em]">
-          <p className="m-0 hidden font-outfit text-[0.75em] tracking-[0.08em] text-[#6B635C] uppercase sm:block">
-            Drag to turn · scroll to zoom
-          </p>
-          <div className="ml-auto flex items-center gap-2">
+        <div className="absolute right-3 bottom-3 flex lg:right-5 lg:bottom-5">
+          <div className="flex flex-col items-center gap-2 lg:flex-row">
             <button
               type="button"
               className={controlClass}
               aria-label="Turn left"
               onClick={() => setView((v) => ({ ...v, yaw: v.yaw - Math.PI / 4 }))}
             >
-              <RotateCcw className="size-[1em]" strokeWidth={1.5} aria-hidden />
+              <RotateCcw className="size-4" strokeWidth={1.5} aria-hidden />
             </button>
             <button
               type="button"
@@ -92,7 +89,7 @@ export function PlaqueStage({
               aria-label="Turn right"
               onClick={() => setView((v) => ({ ...v, yaw: v.yaw + Math.PI / 4 }))}
             >
-              <RotateCw className="size-[1em]" strokeWidth={1.5} aria-hidden />
+              <RotateCw className="size-4" strokeWidth={1.5} aria-hidden />
             </button>
             <button
               type="button"
@@ -100,7 +97,7 @@ export function PlaqueStage({
               aria-label="Reset view"
               onClick={() => setView((v) => ({ yaw: 0, reset: v.reset + 1 }))}
             >
-              <Scan className="size-[1em]" strokeWidth={1.5} aria-hidden />
+              <Scan className="size-4" strokeWidth={1.5} aria-hidden />
             </button>
           </div>
         </div>

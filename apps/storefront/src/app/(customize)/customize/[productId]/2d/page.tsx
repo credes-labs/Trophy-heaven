@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { getProductById } from "@/lib/data/catalog"
 import { EditorialShell } from "@/components/layout/editorial/editorial-shell"
 import { Editor2DLoader } from "@/components/features/customize/editor-2d-loader"
-import { studioPieceForHandle } from "@/lib/configurator/studio-pieces"
+import { studioPieceParam } from "@/lib/configurator/studio-pieces"
 
 export const metadata: Metadata = {
   title: "Customize your design",
@@ -23,11 +23,11 @@ export default async function Customize2DPage({
   const product = await getProductById(productId)
   if (!product) notFound()
 
-  // The engraved plaque's 2D layout lives inside the studio, next to its 3D preview.
-  const piece = studioPieceForHandle(product.handle)
+  // Catalogue pieces open in the studio; the 2D canvas below is only for products it doesn't know.
+  const piece = studioPieceParam(product.handle)
   if (piece) {
     const next = new URLSearchParams()
-    next.set("piece", piece.id)
+    next.set("piece", piece)
     for (const [key, value] of Object.entries(query)) {
       const v = first(value)
       if (v != null && key !== "mode") next.set(key, v)

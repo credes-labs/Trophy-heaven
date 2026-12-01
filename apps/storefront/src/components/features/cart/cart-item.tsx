@@ -9,6 +9,7 @@ import { CartThumb } from "@/components/features/cart/cart-thumb"
 import { LineDesignControl } from "@/components/features/cart/line-design-control"
 import { formatMoney } from "@/lib/format"
 import { STICKER_DESIGN_KEY } from "@/lib/design-uploads"
+import { customProof, engravedText } from "@/lib/customization-summary"
 import { fadeUp } from "@/lib/animations"
 
 const stepperClass =
@@ -27,7 +28,9 @@ export function CartItem({
   onRemove: (lineId: string) => void
   busy?: boolean
 }) {
-  const thumb = item.thumbnail || (item.metadata?.preview_url as string | undefined)
+  const thumb =
+    customProof(item.metadata) || item.thumbnail || (item.metadata?.preview_url as string | undefined)
+  const engraved = engravedText(item.metadata)
   const unit = item.unit_price ?? 0
   const lineTotal = item.subtotal ?? unit * (item.quantity ?? 1)
   const handle = (item as { product_handle?: string }).product_handle
@@ -77,7 +80,7 @@ export function CartItem({
         ) : null}
         {item.metadata?.design_id ? (
           <p className="mt-[0.35em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
-            Customized design attached
+            {engraved ? `Engraved: ${engraved}` : "Customized design attached"}
           </p>
         ) : null}
         {sticker ? (

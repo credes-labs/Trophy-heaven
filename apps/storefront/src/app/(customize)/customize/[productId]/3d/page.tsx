@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { getProductById } from "@/lib/data/catalog"
 import { Editor3DLoader } from "@/components/features/customize/three/editor-3d-loader"
-import { studioPieceForHandle } from "@/lib/configurator/studio-pieces"
+import { studioPieceParam } from "@/lib/configurator/studio-pieces"
 
 export const metadata: Metadata = {
   title: "Customize in 3D",
@@ -22,10 +22,10 @@ export default async function Customize3DPage({
   const product = await getProductById(productId)
   if (!product) notFound()
 
-  const piece = studioPieceForHandle(product.handle)
+  const piece = studioPieceParam(product.handle)
   if (piece) {
     const next = new URLSearchParams()
-    next.set("piece", piece.id)
+    next.set("piece", piece)
     if (variant) next.set("variant", variant)
     if (design) next.set("design", design)
     redirect(`/customize?${next.toString()}`)

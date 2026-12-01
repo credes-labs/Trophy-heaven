@@ -14,6 +14,12 @@ const textBtn =
 
 type Tab = "all" | "2d" | "3d"
 
+/** Photo-studio designs carry their own proof; others use the server-rendered preview. */
+function previewOf(design: DesignRecord): string | null {
+  const saved = (design.state_json as { configurator?: { preview?: unknown } } | null)?.configurator
+  return typeof saved?.preview === "string" && saved.preview ? saved.preview : design.preview_url
+}
+
 export default function DesignsPage() {
   const [designs, setDesigns] = useState<DesignRecord[]>([])
   const [loading, setLoading] = useState(true)
@@ -126,9 +132,9 @@ export default function DesignsPage() {
           {filtered.map((design) => (
             <li key={design.id}>
               <div className="aspect-[4/3] overflow-hidden rounded-[0.125em] bg-[#D9D9D9]">
-                {design.preview_url ? (
+                {previewOf(design) ? (
                   // Raw <img> used intentionally (dynamic backend URLs; Next/Image domain config not required here).
-                  <img src={design.preview_url} alt="" className="h-full w-full object-cover" />
+                  <img src={previewOf(design)!} alt="" className="h-full w-full object-cover" />
                 ) : (
                   <div className="flex h-full items-center justify-center font-outfit text-[0.875em] text-[#6B635C]">
                     No preview

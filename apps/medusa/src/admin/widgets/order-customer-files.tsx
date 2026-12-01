@@ -1,15 +1,46 @@
 import { defineWidgetConfig } from "@medusajs/admin-sdk"
 import type { AdminOrder, DetailWidgetProps } from "@medusajs/framework/types"
 import { Container, Heading, Text } from "@medusajs/ui"
-import { ORDER_DESIGN_NOTES_KEY, collectOrderFiles } from "../../lib/order-files"
+import { ORDER_DESIGN_NOTES_KEY, collectCustomizations, collectOrderFiles } from "../../lib/order-files"
 
-/** The customer's designs and documents on an order, with the trophy each one belongs to. */
+/** What to engrave on each trophy, then the customer's designs and documents. */
 const OrderCustomerFilesWidget = ({ data: order }: DetailWidgetProps<AdminOrder>) => {
   const files = collectOrderFiles(order.metadata, order.items ?? [])
+  const custom = collectCustomizations(order.items ?? [])
   const notes = order.metadata?.[ORDER_DESIGN_NOTES_KEY]
 
   return (
     <Container className="divide-y p-0">
+      {custom.length ? (
+        <>
+          <div className="px-6 py-4">
+            <Heading level="h2">Engraving</Heading>
+          </div>
+          <ul className="divide-y">
+            {custom.map((c, index) => (
+              <li key={index} className="flex flex-col gap-2 px-6 py-4">
+                <Text size="small" weight="plus">
+                  {c.title}
+                  {c.quantity > 1 ? ` × ${c.quantity}` : ""}
+                </Text>
+                {c.lines.length ? (
+                  <Text size="small" className="whitespace-pre-line">
+                    {c.lines.join("\n")}
+                  </Text>
+                ) : null}
+                {c.proof ? (
+                  <a href={c.proof} target="_blank" rel="noreferrer">
+                    <img src={c.proof} alt={`Finished ${c.title}`} className="w-full rounded-lg" />
+                  </a>
+                ) : null}
+                <Text size="xsmall" className="text-ui-fg-subtle">
+                  {c.spec.map((s) => `${s.label}: ${s.value}`).join(" · ")}
+                </Text>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
       <div className="px-6 py-4">
         <Heading level="h2">Customer files</Heading>
       </div>

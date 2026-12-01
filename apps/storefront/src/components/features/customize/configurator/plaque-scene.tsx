@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react"
 import * as THREE from "three"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { ContactShadows, Environment, Lightformer, OrbitControls, Shadow } from "@react-three/drei"
-import { linenTexture, useDisposable } from "@/lib/three/procedural"
 import { SIZES, type MountId, type PlaqueConfig } from "@/lib/configurator/plaque"
 import { faceDims } from "@/lib/configurator/shapes"
 import { DEPTH, DeskStand, Easel, PlaqueBody, PresentationBox, disposeWoodTextures } from "./plaque-model"
@@ -120,16 +119,12 @@ function Turntable({
   return <group ref={group}>{children}</group>
 }
 
+/** Polished dark stand, so the piece sits in the crimson stage instead of on a pale table. */
 function Plinth() {
-  const map = useDisposable(() => {
-    const texture = linenTexture("#e3dccb", 41, false)
-    texture.repeat.set(6, 6)
-    return texture
-  })
   return (
     <mesh position={[0, PLINTH_Y / 2, 0]}>
       <cylinderGeometry args={[1.85, 1.9, PLINTH_Y, 96]} />
-      <meshStandardMaterial map={map} roughness={0.95} color="#f4efe4" />
+      <meshStandardMaterial color="#2a0409" roughness={0.75} envMapIntensity={0.18} />
     </mesh>
   )
 }

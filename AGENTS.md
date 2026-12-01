@@ -92,6 +92,10 @@ pnpm build                                  # before merging
   static-paths worker can die, 500ing `/products/*` until restarted). `next build && next start`
   serves the same pages in ~0.1–0.3 s. A dynamic route's `revalidate` is ignored unless it
   also exports `generateStaticParams` (empty array = ISR on first visit).
+- **Design studio**: `/customize?piece=<handle>` is the photo studio for any product in
+  `lib/configurator/studio-areas.ts` (measured engraving areas; cut-outs in `public/images/studio/`);
+  `achievement`, `ascent` and `plaque` are the only true 3D pieces. `draw-photo.ts` renders both the
+  live view and the proof sent with the order. Choices live on line metadata `configuration`.
 - **Design mapping**: a piece is one physical trophy (sum of quantities). Images are designs,
   capped at `min(pieces, 50)`, and each must be on at least one piece. PDFs and office files
   are whole-order documents (≤10) and are never mapped. The pool is cart metadata

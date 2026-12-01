@@ -1,4 +1,4 @@
-import { checkOrderDesigns, collectOrderFiles, renderOwnerOrderEmail } from "../order-files"
+import { collectCustomizations, checkOrderDesigns, collectOrderFiles, renderOwnerOrderEmail } from "../order-files"
 
 const file = (name: string) => ({
   url: `http://localhost:9000/static/${name}`,
@@ -63,5 +63,43 @@ describe("order files", () => {
     expect(html).toContain('href="http://localhost:9000/static/names.xlsx"')
     expect(html).toContain("&lt;b&gt;Cup&lt;/b&gt;")
     expect(html).toContain("Sticker: Team A")
+  })
+})
+
+describe("collectCustomizations", () => {
+  const item = {
+    title: "Gold Statuette",
+    quantity: 2,
+    metadata: {
+      preview_url: "https://x.test/static/proof.jpg",
+      configuration: {
+        plate: "Gold",
+        font: "Editorial serif",
+        engraving: { title: "Best <b>Actor</b>", name: "Ananya Rao", detail: "" },
+      },
+    },
+  }
+
+  it("lists the lines, spec and proof, and skips plain items", () => {
+    expect(collectCustomizations([item, { title: "Cup", quantity: 1, metadata: {} }])).toEqual([
+      {
+        title: "Gold Statuette",
+        quantity: 2,
+        lines: ["Best <b>Actor</b>", "Ananya Rao"],
+        spec: [
+          { label: "Plate", value: "Gold" },
+          { label: "Lettering", value: "Editorial serif" },
+        ],
+        proof: "https://x.test/static/proof.jpg",
+      },
+    ])
+  })
+
+  it("ignores proofs that are not links, and escapes text in the owner's email", () => {
+    const js = { ...item, metadata: { ...item.metadata, preview_url: "javascript:alert(1)" } }
+    expect(collectCustomizations([js])[0]!.proof).toBeNull()
+    const { html } = renderOwnerOrderEmail({ orderRef: 7, items: [item], files: [] })
+    expect(html).toContain("Best &lt;b&gt;Actor&lt;/b&gt;<br>Ananya Rao")
+    expect(html).toContain("proof.jpg")
   })
 })

@@ -3,7 +3,9 @@ import { Design3DState } from "@trophy-heaven/schemas"
 import {
   AWARD_SAFE_AREA,
   STUDIO_PIECES,
-  initialStudioPiece,
+  DEFAULT_PHOTO_PIECE,
+  studioChoice,
+  studioPieceParam,
   studioPieceForHandle,
 } from "./studio-pieces"
 import { buildDesignState, cartMetadata, DEFAULT_CONFIG } from "./plaque"
@@ -12,10 +14,19 @@ import { clearLayout, readLayout, writeLayout } from "./layout-store"
 describe("photo-referenced trophy studio", () => {
   beforeEach(() => sessionStorage.clear())
 
-  it("opens the new trophy by default and preserves legacy plaque links", () => {
-    expect(initialStudioPiece({})).toBe("achievement")
-    expect(initialStudioPiece({ form: "arch", name: "Ada" })).toBe("plaque")
-    expect(initialStudioPiece({ piece: "ascent", mode: "2d" })).toBe("ascent")
+  it("opens an owner's piece by default and preserves legacy plaque links", () => {
+    expect(studioChoice({})).toMatchObject({ kind: "photo", handle: DEFAULT_PHOTO_PIECE })
+    expect(studioChoice({ utm_source: "x" })).toMatchObject({ kind: "photo" })
+    expect(studioChoice({ form: "arch", name: "Ada" })).toEqual({ kind: "3d", id: "plaque" })
+    expect(studioChoice({ piece: "ascent", mode: "2d" })).toEqual({ kind: "3d", id: "ascent" })
+    expect(studioChoice({ piece: "heritage-silver-cup" })).toMatchObject({
+      kind: "photo",
+      handle: "heritage-silver-cup",
+    })
+    expect(studioChoice({ piece: "constructor" })).toMatchObject({ handle: DEFAULT_PHOTO_PIECE })
+    expect(studioPieceParam("engraved-wooden-plaque")).toBe("plaque")
+    expect(studioPieceParam("gold-statuette")).toBe("gold-statuette")
+    expect(studioPieceParam("not-ours")).toBeUndefined()
     expect(studioPieceForHandle("ascent-figure-award")?.id).toBe("ascent")
     expect(studioPieceForHandle("unrelated-table")).toBeUndefined()
   })
