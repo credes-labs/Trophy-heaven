@@ -323,6 +323,9 @@ Product page and configurator take an uploaded design (image/PDF) instead of sti
 ## 2026-11-14 - Pre-client-testing pass: direct cart upload, forms reach the owner, /about tightened
 Cart drawer button opens the file picker directly; quote and return forms now actually send, and contact/quote/return messages go to the owner inbox instead of the customer; empty-cart recommendations load; /about hero loses its empty top. See L2 WP-99.
 
+## 2026-12-02 - The shop is on trophyheaven.com
+The server answers on trophyheaven.com and api.trophyheaven.com with HTTPS; www redirects. Still in client-test mode. See L2 WP-128.
+
 ## 2026-12-02 - Pushes to main deploy themselves
 A green push to `main` builds the images in GitHub and swaps them in on the server. See L2 WP-127.
 

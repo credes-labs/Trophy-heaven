@@ -24,6 +24,7 @@ that matches how much you need to know.
 | 071 | [The owner's own catalogue](L3/071-owner-catalogue.md) | WP-115 |
 | 072 | [Shop photos in Medusa, edits that stick](L3/072-shop-photos-in-medusa.md) | WP-116 |
 | 073 | [Wooden price list and a warmer palette](L3/073-wooden-price-list-and-colour.md) | WP-118, WP-119 |
+| 080 | [The shop moves to trophyheaven.com](L3/080-trophyheaven-domain.md) | WP-128 |
 | 079 | [Automatic deploys from GitHub](L3/079-github-deploys.md) | WP-127 |
 | 078 | [The shop runs on the Hostinger server](L3/078-hostinger-server.md) | WP-126 |
 | 077 | [Design studio for the whole catalogue](L3/077-photo-studio.md) | WP-125 |

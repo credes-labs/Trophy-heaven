@@ -69,7 +69,7 @@ pnpm build                                  # before merging
   stay relative.
 - **VPS** (Hostinger, chosen 2026-12-01): `deploy/` + `docs/deployment-vps.md`. Deploy from `main` with
   `deploy/deploy.sh <tag>`, never plain `docker compose up -d`. Live since 2026-12-02 on 189.72.190.38
-  (temporary domain `189-72-190-38.sslip.io`); nightly `deploy/backup.sh`. On the server `BACKEND_URL` is an
+  (`trophyheaven.com`, API `api.trophyheaven.com`); nightly `deploy/backup.sh`. On the server `BACKEND_URL` is an
   internal address (`MEDUSA_INTERNAL_URL`) in server code: fetch with it, never render it.
 - **Client-test site**: `OTP_TEST_MODE=true` shows sign-in codes in production (ignored with
   `rzp_live_` keys) and `ALLOW_TEST_PAYMENTS=true` places unpaid orders. Clear both for launch.

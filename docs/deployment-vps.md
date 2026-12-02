@@ -77,9 +77,9 @@ own backup restores the whole server only.
 
 Hostinger KVM 2, Mumbai, `189.72.190.38`, Ubuntu 24.04. Code in `/opt/trophy-heaven/src`, stack in
 `/opt/trophy-heaven/deploy`, backups in `/opt/trophy-heaven/backups`. SSH as root with the
-`trophy-heaven-deploy` key only. Temporary domains `189-72-190-38.sslip.io` and
-`api.189-72-190-38.sslip.io` until the real domain exists: then change both domains in `.env`,
-rebuild the storefront with the new `NEXT_PUBLIC_*` URLs and redeploy.
+`trophy-heaven-deploy` key only. Domains `trophyheaven.com` (www redirects) and
+`api.trophyheaven.com` since 2026-12-02 (before that `189-72-190-38.sslip.io`; see
+`docs/changes/L3/080-trophyheaven-domain.md` for moving domains).
 
 ## Automatic deploys
 
