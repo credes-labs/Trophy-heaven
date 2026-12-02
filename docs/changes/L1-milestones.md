@@ -323,6 +323,9 @@ Product page and configurator take an uploaded design (image/PDF) instead of sti
 ## 2026-11-14 - Pre-client-testing pass: direct cart upload, forms reach the owner, /about tightened
 Cart drawer button opens the file picker directly; quote and return forms now actually send, and contact/quote/return messages go to the owner inbox instead of the customer; empty-cart recommendations load; /about hero loses its empty top. See L2 WP-99.
 
+## 2026-12-02 - The shop runs on the Hostinger server
+The whole site (shop, studio, admin API, database, search) runs on the client's Hostinger VPS in Mumbai over HTTPS on a temporary address, with nightly backups. See L2 WP-126.
+
 ## 2026-12-01 - The studio covers the whole catalogue
 Every trophy opens in the design studio with its own photo, real sizes and prices, live engraving and a logo. The design reaches the cart, the owner's email and the admin, and phones get a new layout. See L2 WP-125.
 

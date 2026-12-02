@@ -65,6 +65,36 @@ Set `ROBOTS_TAG=all`, clear `OTP_TEST_MODE` and `ALLOW_TEST_PAYMENTS`, add the R
 `docker compose exec medusa medusa exec ./src/scripts/enable-razorpay.js`. A `www` redirect needs
 its own block in the Caddyfile.
 
+## Backups
+
+`deploy/backup.sh` runs from root's crontab at 02:30 and writes `/opt/trophy-heaven/backups`
+(7 daily, 4 weekly). Each run checks the dump with `pg_restore --list`. For an off-site copy, run
+`rclone config` on the server and create a remote named `offsite` (R2, B2 or Google Drive); the
+next run uploads to it and keeps 30 days. Restore commands are in the script's header. Hostinger's
+own backup restores the whole server only.
+
+## The live server (2026-12-02)
+
+Hostinger KVM 2, Mumbai, `189.72.190.38`, Ubuntu 24.04. Code in `/opt/trophy-heaven/src`, stack in
+`/opt/trophy-heaven/deploy`, backups in `/opt/trophy-heaven/backups`. SSH as root with the
+`trophy-heaven-deploy` key only. Temporary domains `189-72-190-38.sslip.io` and
+`api.189-72-190-38.sslip.io` until the real domain exists: then change both domains in `.env`,
+rebuild the storefront with the new `NEXT_PUBLIC_*` URLs and redeploy.
+
+Until CI publishes images, build on the server and deploy without pulling:
+
+```bash
+cd /opt/trophy-heaven/src && git pull && TAG=$(git rev-parse --short=7 HEAD)
+docker build -f apps/medusa/Dockerfile -t ghcr.io/credes-labs/trophy-heaven-medusa:$TAG .
+set -a; . ../deploy/.env; set +a
+docker build -f apps/storefront/Dockerfile -t ghcr.io/credes-labs/trophy-heaven-storefront:$TAG \
+  --build-arg NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://$API_DOMAIN \
+  --build-arg NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=<key> \
+  --build-arg NEXT_PUBLIC_BASE_URL=https://$SITE_DOMAIN \
+  --secret id=storefront_server_key,env=STOREFRONT_SERVER_KEY .
+cd ../deploy && SKIP_PULL=1 ./deploy.sh $TAG
+```
+
 ## Not set up yet
 
-CI image builds, nightly database and uploads backups, and the server itself (Phase 2).
+CI image builds and an off-site backup target.
