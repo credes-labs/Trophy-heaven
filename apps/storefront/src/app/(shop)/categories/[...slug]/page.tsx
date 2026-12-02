@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import Link from "next/link"
 import { getCategoryByHandle, listProducts } from "@/lib/data/catalog"
 import { ProductCard } from "@/components/features/catalog/product-card"
-import { categoryKeyFromHandle, CATEGORY_CONFIG } from "@/lib/category-config"
+import { categoryKeyFromHandle, CATEGORY_CONFIG, hrefForCategoryHandle } from "@/lib/category-config"
 import { sortProducts } from "@/lib/product-filters"
 
 export const revalidate = 300
@@ -13,29 +13,22 @@ type Props = {
   searchParams: Promise<{ page?: string; order?: string }>
 }
 
-/** Top-level Medusa handles → branded category routes */
-const TOP_LEVEL_REDIRECTS: Record<string, string> = {
-  trophies: "/trophies",
+function categoryPageNumber(page?: string): number {
+  const number = Number(page)
+  return Number.isSafeInteger(number) && number > 1 ? number : 1
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const handle = slug[slug.length - 1]
-  const key = categoryKeyFromHandle(handle)
-  if (slug.length === 1 && key) {
-    const config = CATEGORY_CONFIG[key]
-    return {
-      title: config.headline,
-      description: config.description,
-      alternates: { canonical: config.href },
-    }
-  }
-  const category = await getCategoryByHandle(handle).catch(() => null)
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const [{ slug }, { page, order }] = await Promise.all([params, searchParams])
+  const category = await getCategoryByHandle(slug[slug.length - 1])
   if (!category) return { title: "Category" }
+  const path = hrefForCategoryHandle(category.handle)
+  const currentPage = categoryPageNumber(page)
   return {
     title: category.name,
     description: category.description ?? `Shop ${category.name} at Trophy Heaven.`,
-    alternates: { canonical: `/categories/${slug.join("/")}` },
+    alternates: { canonical: currentPage > 1 ? `${path}?page=${currentPage}` : path },
+    ...(order && order !== "-created_at" ? { robots: { index: false, follow: false } } : {}),
   }
 }
 
@@ -52,14 +45,11 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
   const { page = "1", order = "-created_at" } = await searchParams
   const handle = slug[slug.length - 1]
 
-  if (slug.length === 1 && TOP_LEVEL_REDIRECTS[handle]) {
-    redirect(TOP_LEVEL_REDIRECTS[handle])
-  }
-
   const category = await getCategoryByHandle(handle).catch(() => null)
   if (!category) notFound()
 
-  const currentPage = Math.max(1, Number(page) || 1)
+  const currentPage = categoryPageNumber(page)
+  const path = hrefForCategoryHandle(category.handle)
   const categoryIds = [
     category.id,
     ...(category.category_children?.map((c) => c.id) ?? []),
@@ -123,7 +113,7 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
           {category.category_children.map((child) => (
             <Link
               key={child.id}
-              href={`/categories/${slug[0]}/${child.handle}`}
+              href={hrefForCategoryHandle(child.handle)}
               className="rounded-full border border-[#131111]/15 px-3 py-1 font-outfit text-xs text-[#131111] hover:bg-white"
             >
               {child.name}
@@ -145,7 +135,7 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                 <Link
                   key={n}
-                  href={`/categories/${slug.join("/")}?page=${n}&order=${order}`}
+                  href={`${path}?page=${n}${order === "-created_at" ? "" : `&order=${encodeURIComponent(order)}`}`}
                   className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-[#131111]/15 px-3 font-outfit text-sm ${
                     n === currentPage ? "bg-[#131111] text-[#F2F1EF]" : "text-[#6B635C] hover:text-[#131111]"
                   }`}

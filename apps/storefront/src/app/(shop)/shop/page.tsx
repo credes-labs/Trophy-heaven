@@ -17,9 +17,9 @@ import { cheapestPricedVariant } from "@/lib/product-filters"
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: "Shop All Products — Trophy Heaven",
+  title: "Shop Trophies, Awards & Engraved Plaques",
   description:
-    "Browse our collection of handcrafted trophies, awards, and engraved plaques.",
+    "Browse handcrafted sports trophies, corporate awards and engraved plaques in crystal, metal, wood and acrylic.",
   alternates: { canonical: "/shop" },
 }
 

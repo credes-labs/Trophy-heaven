@@ -14,32 +14,12 @@ import { ShareButtons } from "@/components/features/blog/share-buttons"
 import "../../../app/(shop)/products/[handle]/pdp.css"
 import { cn } from "@/lib/utils"
 import { formatMoney, isCustomizable } from "@/lib/format"
-import { cheapestInStockVariant, variantInStock } from "@/lib/product-filters"
+import { firstOptionSelection, selectedProductVariant, variantInStock } from "@/lib/product-filters"
 import { useCartStore } from "@/stores/cart-store"
 import { useWishlist } from "@/hooks/use-wishlist"
 import { track } from "@/lib/analytics"
 import { LINE_DESIGN_KEY, type DesignFile } from "@/lib/design-uploads"
 import { DesignDropzone } from "@/components/features/cart/design-dropzone"
-
-function firstOptionSelection(
-  options: HttpTypes.StoreProductOption[],
-  variants: HttpTypes.StoreProductVariant[]
-): Record<string, string> {
-  const selected: Record<string, string> = {}
-  for (const option of options) {
-    if (!option.id) continue
-    const values = option.values ?? []
-    const preferred =
-      values.find((val) => {
-        const matching = variants.filter((v) =>
-          (v.options ?? []).some((o) => o.option_id === option.id && o.value === val.value)
-        )
-        return matching.length === 0 || matching.some(variantInStock)
-      }) ?? values[0]
-    if (preferred?.value) selected[option.id] = preferred.value
-  }
-  return selected
-}
 
 export function ProductActions({ product }: { product: HttpTypes.StoreProduct }) {
   const options = product.options ?? []
@@ -55,13 +35,7 @@ export function ProductActions({ product }: { product: HttpTypes.StoreProduct })
   const { wishlisted, toggle: toggleWishlist, busy: wishlistBusy } = useWishlist(product.id)
   const atcRef = useRef<HTMLDivElement>(null)
 
-  const activeVariant = useMemo(() => {
-    if (!options.length) return cheapestInStockVariant(product) ?? variants[0]
-    if (!options.every((o) => o.id && selected[o.id])) return undefined
-    return variants.find((v) =>
-      (v.options ?? []).every((o) => selected[o.option_id ?? ""] === o.value)
-    )
-  }, [options, variants, selected, product])
+  const activeVariant = useMemo(() => selectedProductVariant(product, selected), [product, selected])
 
   const outOfStockValues = useMemo(() => {
     const set = new Set<string>()

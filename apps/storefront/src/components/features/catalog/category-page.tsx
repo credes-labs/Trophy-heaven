@@ -18,7 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 export async function buildCategoryMetadata(key: CategoryKey): Promise<Metadata> {
   const config = CATEGORY_CONFIG[key]
   const titles: Record<CategoryKey, string> = {
-    trophies: "Custom Trophies & Awards — Trophy Heaven",
+    trophies: "Custom Trophies & Awards",
   }
   return {
     title: titles[key],

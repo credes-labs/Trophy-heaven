@@ -17,6 +17,7 @@ that matches how much you need to know.
 
 | # | Title | Layer-2 anchor |
 |---|-------|----------------|
+| 081 | [Search indexing readiness](L3/081-search-indexing.md) | WP-130 |
 | 058 | [Trophy Heaven rebrand: trophy-only fork](L3/058-trophy-heaven-rebrand.md) | WP-87 |
 | 059 | [Editorial poster homepage, trophy cut-outs, Urbanist](L3/059-editorial-homepage-urbanist.md) | WP-88 |
 | 060 | [OTP sign-in, cart designs, 10% advance + COD](L3/060-otp-designs-advance-cod.md) | WP-94 |

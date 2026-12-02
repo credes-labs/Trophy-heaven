@@ -30,6 +30,7 @@ const WEBP_DIRS = "products|catalog|blog|about|footer|hero"
 const RETIRED_CATEGORY_PATHS = [
   "/furniture",
   "/artwork",
+  "/categories/trophies",
   "/categories/furniture/:path*",
   "/categories/home-decor/:path*",
 ]

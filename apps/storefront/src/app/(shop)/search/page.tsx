@@ -5,6 +5,7 @@ import { getRegion } from "@/lib/regions"
 export const metadata: Metadata = {
   title: "Search",
   description: "Search Trophy Heaven trophies, awards, and engraved plaques.",
+  robots: { index: false, follow: false },
 }
 
 export default async function SearchPage() {

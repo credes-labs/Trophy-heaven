@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-02 - Search indexing readiness
+Identified the live site-wide client-test `noindex` header and improved the storefront's sitemap, canonical URLs and structured data. See [L3/081](L3/081-search-indexing.md).
+
 ## 2026-10-29 - New photography placed: hero, sculpture collection, campaign set
 The new hero frame now backs the homepage poster (mirrored so the navy wall sits under the headline), 18 catalog frames became 12 sculpture SKUs under a new Home Decor > Sculptures leaf, and 6 baked-copy ad creatives were moved to `campaign/` rather than mounted on the site. All 26 files lost their doubled `.jpg.jpeg` extension, one exact duplicate was deleted, and every asset was registered in `manifest.json`. → L2 WP-70 · [L3/049](L3/049-new-photography.md)
 

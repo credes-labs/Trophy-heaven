@@ -1,66 +1,87 @@
 import type { MetadataRoute } from "next"
-import { listProducts, listCategories } from "@/lib/data/catalog"
 import { listPosts } from "@/lib/blog"
+import { hrefForCategoryHandle } from "@/lib/category-config"
+import { medusa } from "@/lib/medusa"
 import { getSiteUrl } from "@/lib/site-url"
 
-const BASE = getSiteUrl()
+export const revalidate = 300
 
-/** Dynamic sitemap (NFR-3, FR-SRCH-7). */
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE}/`, changeFrequency: "daily", priority: 1 },
-    { url: `${BASE}/shop`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/trophies`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/customize`, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${BASE}/blog`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${BASE}/about`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/faq`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/contact`, changeFrequency: "yearly", priority: 0.5 },
-    { url: `${BASE}/shipping-returns`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${BASE}/returns`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${BASE}/track`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${BASE}/gift-cards`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/terms`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/privacy`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/corporate`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${BASE}/corporate/quote`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${BASE}/corporate/bulk`, changeFrequency: "weekly", priority: 0.65 },
-    { url: `${BASE}/press`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/careers`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/trade`, changeFrequency: "monthly", priority: 0.55 },
-    { url: `${BASE}/guides/size`, changeFrequency: "monthly", priority: 0.45 },
-    { url: `${BASE}/guides/care`, changeFrequency: "monthly", priority: 0.45 },
-    { url: `${BASE}/guides/customization`, changeFrequency: "monthly", priority: 0.45 },
-    { url: `${BASE}/sitemap`, changeFrequency: "monthly", priority: 0.3 },
-  ]
+const baseUrl = getSiteUrl()
+const pageSize = 50
+const publicPaths = [
+  "/",
+  "/shop",
+  "/trophies",
+  "/customize",
+  "/blog",
+  "/about",
+  "/faq",
+  "/contact",
+  "/shipping-returns",
+  "/gift-cards",
+  "/terms",
+  "/privacy",
+  "/corporate",
+  "/corporate/quote",
+  "/corporate/bulk",
+  "/press",
+  "/careers",
+  "/trade",
+  "/guides/size",
+  "/guides/care",
+  "/guides/customization",
+  "/sitemap",
+]
 
-  try {
-    const [{ products }, categories, { posts }] = await Promise.all([
-      listProducts({ limit: 100 }),
-      listCategories(),
-      listPosts({ limit: 100 }).catch(() => ({ posts: [], count: 0 })),
-    ])
-
-    return [
-      ...staticRoutes,
-      ...categories.map((c) => ({
-        url: `${BASE}/categories/${c.handle}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      })),
-      ...products.map((p) => ({
-        url: `${BASE}/products/${p.handle}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.6,
-      })),
-      ...posts.map((post) => ({
-        url: `${BASE}/blog/${post.slug}`,
-        lastModified: post.published_at ? new Date(post.published_at) : undefined,
-        changeFrequency: "weekly" as const,
-        priority: 0.6,
-      })),
-    ]
-  } catch {
-    return staticRoutes
+async function collectPages<T>(
+  readPage: (offset: number) => Promise<{ entries: T[]; count: number }>
+): Promise<T[]> {
+  const all: T[] = []
+  while (true) {
+    const { entries, count } = await readPage(all.length)
+    all.push(...entries)
+    if (!entries.length || all.length >= count) return all
   }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // CI can build without Medusa. A failure in one source still leaves the other URLs available.
+  const [products, categories, posts] = await Promise.all([
+    collectPages(async (offset) => {
+      const { products, count } = await medusa.store.product.list({
+        fields: "id,handle,updated_at",
+        order: "id",
+        limit: pageSize,
+        offset,
+      })
+      return { entries: products, count }
+    }).catch(() => []),
+    collectPages(async (offset) => {
+      const { product_categories, count } = await medusa.store.category.list({
+        fields: "id,handle",
+        order: "id",
+        limit: pageSize,
+        offset,
+      })
+      return { entries: product_categories, count }
+    }).catch(() => []),
+    collectPages(async (offset) => {
+      const { posts, count } = await listPosts({ limit: pageSize, offset })
+      return { entries: posts, count }
+    }).catch(() => []),
+  ])
+
+  const paths = new Set([
+    ...publicPaths,
+    ...categories.map((category) => hrefForCategoryHandle(category.handle)),
+    ...posts.map((post) => `/blog/${encodeURIComponent(post.slug)}`),
+  ])
+
+  return [
+    ...Array.from(paths, (path) => ({ url: `${baseUrl}${path}` })),
+    ...products.map((product) => ({
+      url: `${baseUrl}/products/${encodeURIComponent(product.handle)}`,
+      lastModified: product.updated_at ?? undefined,
+    })),
+  ]
 }

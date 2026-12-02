@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { getImageProps } from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getProductByHandle, listProducts } from "@/lib/data/catalog"
@@ -8,10 +9,10 @@ import { ProductTabs } from "@/components/features/catalog/product-tabs"
 import { RelatedProducts } from "@/components/features/catalog/related-products"
 import { CATEGORIES, hrefForCategoryHandle, type CategoryKey } from "@/lib/category-config"
 import { getReviewSummary } from "@/lib/reviews"
-import { cheapestPricedVariant } from "@/lib/product-filters"
+import { firstOptionSelection, selectedProductVariant, variantInStock } from "@/lib/product-filters"
 import "./pdp.css"
 import { getSiteUrl } from "@/lib/site-url"
-import { shareImages } from "@/lib/images"
+import { localizeImageUrl, shareImages } from "@/lib/images"
 
 export const revalidate = 300
 
@@ -25,6 +26,7 @@ export async function generateStaticParams() {
 }
 
 const BASE_URL = getSiteUrl()
+const PUBLIC_MEDUSA_ORIGIN = URL.parse(process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL ?? "")?.origin
 
 type Props = { params: Promise<{ handle: string }> }
 
@@ -76,12 +78,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { handle } = await params
   const product = await getProductByHandle(handle).catch(() => null)
   if (!product) return { title: "Product" }
+  const description = productExcerpt(product.description, 160) ?? undefined
+  const path = `/products/${encodeURIComponent(handle)}`
   return {
     title: product.title,
-    description: product.description ?? undefined,
-    alternates: { canonical: `/products/${handle}` },
+    description,
+    alternates: { canonical: path },
     openGraph: {
       title: product.title,
+      description,
+      url: path,
       images: shareImages(product.thumbnail),
     },
   }
@@ -118,24 +124,46 @@ export default async function ProductPage({ params }: Props) {
       .map((img) => ({ id: img.id, url: img.url, alt: product.title })),
   ]
 
-  const price = cheapestPricedVariant(product)?.calculated_price
   const reviewSummary = await getReviewSummary(product.id)
   const summary = reviewSummary && reviewSummary.count > 0 ? reviewSummary : null
+  const productUrl = `${BASE_URL}/products/${encodeURIComponent(handle)}`
+  const variants = product.variants ?? []
+  const initialVariant = selectedProductVariant(
+    product,
+    firstOptionSelection(product.options ?? [], variants)
+  )
+  const price = initialVariant?.calculated_price
+  const offers =
+    initialVariant && price?.calculated_amount != null && price.currency_code
+      ? {
+          "@type": "Offer",
+          url: productUrl,
+          priceCurrency: price.currency_code.toUpperCase(),
+          price: price.calculated_amount,
+          availability: `https://schema.org/${variantInStock(initialVariant) ? "InStock" : "OutOfStock"}`,
+          seller: { "@type": "Organization", name: "Trophy Heaven" },
+        }
+      : undefined
+  const productImages = galleryImages.flatMap(({ url }) => {
+    const image = url ? URL.parse(localizeImageUrl(url), BASE_URL) : null
+    if (!image || (image.protocol !== "https:" && image.protocol !== "http:")) return []
+    // The API host uses noindex for uploads. Use the public storefront image
+    // optimizer for the same product photos customers see in the gallery.
+    if (image.origin !== PUBLIC_MEDUSA_ORIGIN) return [image.href]
+    const { props } = getImageProps({ src: image.href, alt: product.title, width: 640, height: 640 })
+    return [new URL(props.src, BASE_URL).href]
+  })
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
+    url: productUrl,
     description: product.description ?? undefined,
-    image: galleryImages.map((i) => i.url).filter(Boolean),
+    image: [...new Set(productImages)],
     brand: { "@type": "Brand", name: "Trophy Heaven" },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: price?.currency_code?.toUpperCase() ?? "INR",
-      price: price?.calculated_amount ?? undefined,
-      availability: "https://schema.org/InStock",
-      seller: { "@type": "Organization", name: "Trophy Heaven" },
-    },
+    sku: initialVariant?.sku || undefined,
+    offers,
     ...(summary
       ? {
           aggregateRating: {
@@ -162,7 +190,7 @@ export default async function ProductPage({ params }: Props) {
         "@type": "ListItem",
         position: 3,
         name: product.title,
-        item: `${BASE_URL}/products/${handle}`,
+        item: productUrl,
       },
     ],
   }
@@ -172,11 +200,11 @@ export default async function ProductPage({ params }: Props) {
       <div className="pdp-shell">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
         />
 
         <nav aria-label="Breadcrumb">

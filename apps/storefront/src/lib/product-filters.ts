@@ -117,3 +117,36 @@ export function isCustomizableProduct(product: HttpTypes.StoreProduct): boolean 
     isCustomizable((product.metadata?.customization_level as string) ?? "none")
   )
 }
+
+export function firstOptionSelection(
+  options: HttpTypes.StoreProductOption[],
+  variants: HttpTypes.StoreProductVariant[]
+): Record<string, string> {
+  const selected: Record<string, string> = {}
+  for (const option of options) {
+    if (!option.id) continue
+    const values = option.values ?? []
+    const preferred =
+      values.find((val) => {
+        const matching = variants.filter((v) =>
+          (v.options ?? []).some((o) => o.option_id === option.id && o.value === val.value)
+        )
+        return matching.length === 0 || matching.some(variantInStock)
+      }) ?? values[0]
+    if (preferred?.value) selected[option.id] = preferred.value
+  }
+  return selected
+}
+
+export function selectedProductVariant(
+  product: Pick<HttpTypes.StoreProduct, "options" | "variants">,
+  selected: Record<string, string>
+): HttpTypes.StoreProductVariant | undefined {
+  const options = product.options ?? []
+  const variants = product.variants ?? []
+  if (!options.length) return cheapestInStockVariant(product) ?? variants[0]
+  if (!options.every((o) => o.id && selected[o.id])) return undefined
+  return variants.find((v) =>
+    (v.options ?? []).every((o) => selected[o.option_id ?? ""] === o.value)
+  )
+}

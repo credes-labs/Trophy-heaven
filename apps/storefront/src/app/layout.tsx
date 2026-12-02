@@ -78,7 +78,7 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const baseUrl = getSiteUrl()
+  const baseUrl = siteUrl
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -94,31 +94,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       addressCountry: "IN",
     },
   }
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Trophy Heaven",
-    url: baseUrl,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${baseUrl}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-  }
 
   return (
     <html lang="en" className={`${urbanist.variable} ${marcellus.variable} ${inter.variable} ${playfair.variable}`}>
       <body className="font-sans bg-background text-foreground antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
         />
         <Providers>
           <a

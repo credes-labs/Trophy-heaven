@@ -65,6 +65,14 @@ Set `ROBOTS_TAG=all`, clear `OTP_TEST_MODE` and `ALLOW_TEST_PAYMENTS`, add the R
 `docker compose exec medusa medusa exec ./src/scripts/enable-razorpay.js`. `www.SITE_DOMAIN`
 redirects to the bare domain (its DNS record must point at the server too).
 
+After deploy, verify the homepage and a product return HTTP 200 with no `noindex` in
+response headers or page metadata. Check that `/robots.txt` points at the public
+`/sitemap.xml` and that the sitemap lists the public product and category URLs.
+Verify the domain property in [Google Search Console](https://search.google.com/search-console)
+using the DNS TXT record Google provides. Submit the sitemap in Sitemaps, then use
+URL Inspection to test the live homepage and request indexing. Check the Page
+Indexing report after Google processes the sitemap.
+
 ## Backups
 
 `deploy/backup.sh` runs from root's crontab at 02:30 and writes `/opt/trophy-heaven/backups`

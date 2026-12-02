@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Start a Return",
   description: "Start a return or exchange with Trophy Heaven. See shipping-returns for policy details.",
   alternates: { canonical: "/returns" },
+  robots: { index: false, follow: false },
 }
 
 export default function ReturnsPage() {

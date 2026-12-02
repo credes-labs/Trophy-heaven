@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Track Order",
   description: "Track a Trophy Heaven order with your order number and email.",
   alternates: { canonical: "/track" },
+  robots: { index: false, follow: false },
 }
 
 export default function TrackPage() {
