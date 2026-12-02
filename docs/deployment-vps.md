@@ -62,8 +62,8 @@ need a new storefront image.
 
 Set `ROBOTS_TAG=all`, clear `OTP_TEST_MODE` and `ALLOW_TEST_PAYMENTS`, add the Razorpay values
 (also `NEXT_PUBLIC_RAZORPAY_*` in the storefront build) and run
-`docker compose exec medusa medusa exec ./src/scripts/enable-razorpay.js`. A `www` redirect needs
-its own block in the Caddyfile.
+`docker compose exec medusa medusa exec ./src/scripts/enable-razorpay.js`. `www.SITE_DOMAIN`
+redirects to the bare domain (its DNS record must point at the server too).
 
 ## Backups
 
@@ -81,7 +81,33 @@ Hostinger KVM 2, Mumbai, `189.72.190.38`, Ubuntu 24.04. Code in `/opt/trophy-hea
 `api.189-72-190-38.sslip.io` until the real domain exists: then change both domains in `.env`,
 rebuild the storefront with the new `NEXT_PUBLIC_*` URLs and redeploy.
 
-Until CI publishes images, build on the server and deploy without pulling:
+## Automatic deploys
+
+Every push to `main` that passes lint, typecheck, tests, build and integration runs the `deploy`
+job in `.github/workflows/ci.yml`: it builds both images, pushes them to GHCR tagged with the
+short commit SHA, then runs `ssh root@VPS_HOST deploy <sha>`. The CI key in `authorized_keys` is
+forced to `/opt/trophy-heaven/ci-deploy.sh` (from `deploy/ci-deploy.sh`), which can do nothing
+else: it checks out that commit, copies `compose.yml`, `deploy.sh`, `backup.sh` and the Caddyfile
+into `/opt/trophy-heaven/deploy`, logs in to GHCR with the job's short-lived token and runs
+`deploy.sh`. Runs on `main` are never cancelled by a newer push.
+
+Repository settings (Settings → Secrets and variables → Actions). The job is skipped while
+`SITE_DOMAIN` is unset.
+
+| Kind | Name | Value |
+|------|------|-------|
+| Secret | `VPS_SSH_KEY` | private half of the `trophy-heaven-ci` key |
+| Secret | `STOREFRONT_SERVER_KEY` | same as in the server's `.env` |
+| Variable | `VPS_HOST` | server IP |
+| Variable | `VPS_KNOWN_HOSTS` | `ssh-keyscan -t ed25519 <ip>` output line |
+| Variable | `SITE_DOMAIN`, `API_DOMAIN` | as in `.env` |
+| Variable | `MEDUSA_PUBLISHABLE_KEY` | printed by `medusa-migrate` |
+| Variable | `RAZORPAY_ENABLED`, `RAZORPAY_KEY_ID` | at launch |
+
+Rollback: re-run an older successful run's deploy job, or on the server
+`cd /opt/trophy-heaven/deploy && ./deploy.sh <older sha>`.
+
+Without CI (or when it is down), build on the server and deploy without pulling:
 
 ```bash
 cd /opt/trophy-heaven/src && git pull && TAG=$(git rev-parse --short=7 HEAD)
@@ -97,4 +123,4 @@ cd ../deploy && SKIP_PULL=1 ./deploy.sh $TAG
 
 ## Not set up yet
 
-CI image builds and an off-site backup target.
+An off-site backup target.

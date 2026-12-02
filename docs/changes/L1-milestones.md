@@ -323,6 +323,9 @@ Product page and configurator take an uploaded design (image/PDF) instead of sti
 ## 2026-11-14 - Pre-client-testing pass: direct cart upload, forms reach the owner, /about tightened
 Cart drawer button opens the file picker directly; quote and return forms now actually send, and contact/quote/return messages go to the owner inbox instead of the customer; empty-cart recommendations load; /about hero loses its empty top. See L2 WP-99.
 
+## 2026-12-02 - Pushes to main deploy themselves
+A green push to `main` builds the images in GitHub and swaps them in on the server. See L2 WP-127.
+
 ## 2026-12-02 - The shop runs on the Hostinger server
 The whole site (shop, studio, admin API, database, search) runs on the client's Hostinger VPS in Mumbai over HTTPS on a temporary address, with nightly backups. See L2 WP-126.
 
