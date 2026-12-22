@@ -1,4 +1,4 @@
-import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises"
+import { copyFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { readdirSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
@@ -6,7 +6,7 @@ import { WOODEN_PRICE_LIST } from "../data/wooden-price-list"
 import { trophyCollectionProducts } from "../trophy-collection"
 import fingerprints from "../../lib/catalog-photo-fingerprints.json"
 import { neutralCataloguePath } from "../../lib/catalog-photo-path"
-import { legacyLocalCataloguePhoto } from "../../lib/legacy-catalog-photo"
+import { legacyLocalCataloguePhoto, verifyLocalCatalogueUpload } from "../../lib/legacy-catalog-photo"
 
 const publicDir = resolve(__dirname, "../../../../storefront/public")
 
@@ -46,6 +46,9 @@ describe("neutral catalogue photos", () => {
     const name = "1795617006424-crystal-laurel-award-2.webp"
     const path = `${backend}/static/${name}`
     try {
+      await expect(legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir, { requireFile: true }))
+        .rejects.toMatchObject({ code: "ENOENT" })
+      expect(await legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir)).toBeNull()
       await copyFile(join(publicDir, "images/collection/crystal-laurel-award-2.webp"), join(dir, name))
       expect(await legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir)).toBe(
         "/images/collection/neutral/crystal-laurel-award-2.webp",
@@ -54,7 +57,22 @@ describe("neutral catalogue photos", () => {
       expect(await legacyLocalCataloguePhoto(path.replace(backend, "https://elsewhere.test"), "crystal-laurel-award", backend, dir)).toBeNull()
       await writeFile(join(dir, name), "different photo")
       expect(await legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir)).toBeNull()
-      await copyFile(join(publicDir, "images/collection/neutral/crystal-laurel-award-2.webp"), join(dir, name))
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it("verifies the uploaded replacement bytes before allowing a product URL swap", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "catalogue-upload-test-"))
+    const backend = "https://api.example.test"
+    const name = "1795617006424-crystal-laurel-award-2.webp"
+    const path = `${backend}/static/${name}`
+    const bytes = await readFile(join(publicDir, "images/collection/neutral/crystal-laurel-award-2.webp"))
+    try {
+      await writeFile(join(dir, name), "different photo")
+      await expect(verifyLocalCatalogueUpload(path, backend, dir, bytes)).rejects.toThrow("replacement bytes")
+      await writeFile(join(dir, name), bytes)
+      await expect(verifyLocalCatalogueUpload(path, backend, dir, bytes)).resolves.toBeUndefined()
       expect(await legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir)).toBeNull()
     } finally {
       await rm(dir, { recursive: true, force: true })

@@ -5,6 +5,7 @@ import type { MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { updateProductsWorkflow, uploadFilesWorkflow } from "@medusajs/medusa/core-flows"
 import { neutralCataloguePath } from "./catalog-photo-path"
+import { repointCatalogPhotoReferences } from "./catalog-photo-references"
 
 /**
  * The seed points product photos at the storefront's own static files
@@ -107,10 +108,12 @@ type ProductRow = {
   handle?: string | null
   thumbnail?: string | null
   images?: Array<ProductImageRow | null> | null
+  variants?: Array<{ thumbnail?: string | null } | null> | null
 }
 
 type RefreshOptions = {
   resolveLegacy: (url: string, handle: ProductRow["handle"]) => Promise<string | null>
+  verifyUpload: (url: string, bytes: Buffer) => Promise<void>
   dryRun: boolean
 }
 
@@ -135,10 +138,12 @@ export async function importCatalogImages(
   let files = 0
   const failed: string[] = []
   const limit = 100
+  const fields = ["id", "handle", "thumbnail", "images.id", "images.url", "images.rank"]
+  if (refresh) fields.push("variants.thumbnail")
   for (let skip = 0; ; skip += limit) {
     const { data } = await query.graph({
       entity: "product",
-      fields: ["id", "handle", "thumbnail", "images.id", "images.url", "images.rank"],
+      fields,
       pagination: { skip, take: limit, order: { id: "ASC" } },
     })
     for (const product of data as ProductRow[]) {
@@ -147,6 +152,9 @@ export async function importCatalogImages(
         .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
       const urls = new Set(gallery.map(({ url }) => url))
       if (product.thumbnail) urls.add(product.thumbnail)
+      for (const variant of product.variants ?? []) {
+        if (variant?.thumbnail) urls.add(variant.thumbnail)
+      }
 
       // Resolve and read every replacement first. If one file is missing, leave
       // the entire product as-is and let a later run retry it.
@@ -182,17 +190,22 @@ export async function importCatalogImages(
           },
         })
         const moved = new Map(sources.map((s, i) => [s.url, result[i].url]))
-        const swap = (url: string) => moved.get(url) ?? url
-        await updateProductsWorkflow(container).run({
-          input: {
-            selector: { id: product.id },
-            update: {
-              thumbnail: product.thumbnail ? swap(product.thumbnail) : undefined,
-              // Keep image identities and their attached variant links intact.
-              images: gallery.map(({ id, url }) => ({ id, url: swap(url) })),
+        if (refresh) {
+          await Promise.all(sources.map((s, i) => refresh.verifyUpload(result[i].url, s.bytes)))
+          await repointCatalogPhotoReferences(container, product, moved)
+        } else {
+          const swap = (url: string) => moved.get(url) ?? url
+          await updateProductsWorkflow(container).run({
+            input: {
+              selector: { id: product.id },
+              update: {
+                thumbnail: product.thumbnail ? swap(product.thumbnail) : undefined,
+                // Keep image identities and their attached variant links intact.
+                images: gallery.map(({ id, url }) => ({ id, url: swap(url) })),
+              },
             },
-          },
-        })
+          })
+        }
       }
       files += sources.length
       products++
