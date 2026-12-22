@@ -1,39 +1,63 @@
-import { existsSync } from "node:fs"
-import { resolve } from "node:path"
+import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises"
+import { readdirSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join, resolve } from "node:path"
 import { WOODEN_PRICE_LIST } from "../data/wooden-price-list"
-import { stagePhotoPath } from "../catalog-updates"
+import { trophyCollectionProducts } from "../trophy-collection"
+import fingerprints from "../../lib/catalog-photo-fingerprints.json"
+import { neutralCataloguePath } from "../../lib/catalog-photo-path"
+import { legacyLocalCataloguePhoto } from "../../lib/legacy-catalog-photo"
 
-const STORED = "https://x.app/static/1795617006424"
+const publicDir = resolve(__dirname, "../../../../storefront/public")
 
-describe("stagePhotoPath", () => {
-  it("maps our seeded photos, stored or static, to the spotlight file", () => {
-    expect(stagePhotoPath("crystal-laurel-award", `${STORED}-crystal-laurel-award-2.webp`)).toBe(
-      "/images/collection/stage/crystal-laurel-award-2.webp"
+describe("neutral catalogue photos", () => {
+  it("matches the exact catalogue handles, view numbers, and legacy aliases", () => {
+    const side = "/images/collection/stage/crystal-laurel-award-2.webp"
+    expect(neutralCataloguePath(side, "crystal-laurel-award")).toBe(
+      "/images/collection/neutral/crystal-laurel-award-2.webp",
     )
-    expect(
-      stagePhotoPath(
-        "arched-gold-memento",
-        "http://localhost:3000/images/collection/wooden/arched-gold-memento-1.webp"
+    expect(neutralCataloguePath(side, "crystal-halo-award")).toBe(side)
+    const missing = "/images/collection/stage/crystal-laurel-award-9.webp"
+    expect(neutralCataloguePath(missing, "crystal-laurel-award")).toBe(missing)
+    expect(neutralCataloguePath("/images/catalog/plaque-engraved.webp", "engraved-wooden-plaque")).toBe(
+      "/images/collection/neutral/engraved-wooden-plaque-1.webp",
+    )
+  })
+
+  it("covers every seeded product view with a matching recovered studio file", () => {
+    const collection = trophyCollectionProducts({ salesChannelId: "test", categoryByName: {}, storefrontUrl: "" })
+    const expected = [
+      ...collection.flatMap((p) => (p.images ?? []).map(({ url }) => {
+        expect(url).toMatch(new RegExp(`^/images/collection/neutral/${p.handle}-[1-9]\\.webp$`))
+        return url?.split("/").pop()
+      })),
+      ...WOODEN_PRICE_LIST.filter((item) => !item.existing).map((item) => `${item.handle}-1.webp`),
+      "engraved-wooden-plaque-1.webp",
+    ].sort()
+    expect(expected).toHaveLength(129)
+    expect(readdirSync(join(publicDir, "images/collection/neutral")).sort()).toEqual(expected)
+    expect(readdirSync(join(publicDir, "images/studio")).sort()).toEqual(expected)
+    expect(Object.keys(fingerprints).sort()).toEqual(expected)
+  })
+
+  it("replaces a verified archived upload but leaves same-name owner and external files alone", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "catalogue-photo-test-"))
+    const backend = "https://api.example.test"
+    const name = "1795617006424-crystal-laurel-award-2.webp"
+    const path = `${backend}/static/${name}`
+    try {
+      await copyFile(join(publicDir, "images/collection/crystal-laurel-award-2.webp"), join(dir, name))
+      expect(await legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir)).toBe(
+        "/images/collection/neutral/crystal-laurel-award-2.webp",
       )
-    ).toBe("/images/collection/stage/arched-gold-memento-1.webp")
-    expect(stagePhotoPath("engraved-wooden-plaque", `${STORED}-plaque-engraved.webp`)).toBe(
-      "/images/collection/stage/engraved-wooden-plaque-1.webp"
-    )
-  })
-
-  it("leaves owner uploads and already swapped photos alone", () => {
-    expect(stagePhotoPath("crystal-laurel-award", `${STORED}-IMG_2031.jpg`)).toBeNull()
-    expect(stagePhotoPath("crystal-laurel-award", `${STORED}-crystal-halo-award-1.webp`)).toBeNull()
-    expect(
-      stagePhotoPath("crystal-laurel-award", "/images/collection/stage/crystal-laurel-award-1.webp")
-    ).toBeNull()
-    expect(stagePhotoPath("crystal-laurel-award", null)).toBeNull()
-  })
-
-  it("has a spotlight file for every wooden item", () => {
-    const dir = resolve(__dirname, "../../../../storefront/public/images/collection/stage")
-    for (const item of WOODEN_PRICE_LIST) {
-      expect(existsSync(resolve(dir, `${item.handle}-1.webp`))).toBe(true)
+      expect(await legacyLocalCataloguePhoto(path, "gold-statuette", backend, dir)).toBeNull()
+      expect(await legacyLocalCataloguePhoto(path.replace(backend, "https://elsewhere.test"), "crystal-laurel-award", backend, dir)).toBeNull()
+      await writeFile(join(dir, name), "different photo")
+      expect(await legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir)).toBeNull()
+      await copyFile(join(publicDir, "images/collection/neutral/crystal-laurel-award-2.webp"), join(dir, name))
+      expect(await legacyLocalCataloguePhoto(path, "crystal-laurel-award", backend, dir)).toBeNull()
+    } finally {
+      await rm(dir, { recursive: true, force: true })
     }
   })
 })

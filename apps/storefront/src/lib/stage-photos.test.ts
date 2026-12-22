@@ -3,27 +3,37 @@ import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
 import { localizeImageUrl } from "./images"
 
-const OLD = "https://medusa.example/static/1795617001372-"
-
 describe("stage photos", () => {
-  it("maps old stored copies of seeded photos to files that exist", () => {
-    for (const [name, file] of [
-      ["ruby-gold-plate-memento-1.webp", "ruby-gold-plate-memento-1.webp"],
-      ["gold-statuette-2.webp", "gold-statuette-2.webp"],
-      ["plaque-engraved.webp", "engraved-wooden-plaque-1.webp"],
+  it("maps known older storefront seed paths to files that exist", () => {
+    for (const [path, file] of [
+      ["/images/collection/wooden/ruby-gold-plate-memento-1.webp", "ruby-gold-plate-memento-1.webp"],
+      ["/images/collection/gold-statuette-2.webp", "gold-statuette-2.webp"],
+      ["/images/catalog/plaque-engraved.webp", "engraved-wooden-plaque-1.webp"],
     ]) {
-      const out = localizeImageUrl(`${OLD}${name}`)
-      expect(out).toBe(`/images/collection/stage/${file}`)
+      const out = localizeImageUrl(path)
+      expect(out).toBe(`/images/collection/neutral/${file}`)
       expect(existsSync(resolve(__dirname, "../../public" + out))).toBe(true)
     }
   })
 
-  it("leaves owner uploads, unknown views and newer files alone", () => {
+  it("uses a cache-distinct white asset for old storefront URLs", () => {
+    const target = "/images/collection/neutral/ruby-gold-plate-memento-1.webp"
+    expect(localizeImageUrl("http://localhost:3000/images/collection/stage/ruby-gold-plate-memento-1.webp?v=2#piece"))
+      .toBe(`${target}?v=2#piece`)
+    expect(localizeImageUrl("/images/collection/wooden/ruby-gold-plate-memento-1.webp")).toBe(target)
+    expect(localizeImageUrl(target)).toBe(target)
+    expect(localizeImageUrl("/images/catalog/trophy-figure-award.png")).toBe(
+      "/images/collection/neutral/ascent-figure-award-1.webp",
+    )
+  })
+
+  it("leaves all File-module photos and unknown views alone", () => {
     for (const url of [
-      `${OLD}IMG_2031.jpg`,
-      `${OLD}my-own-cup-1.webp`,
-      `${OLD}gold-statuette-9.webp`,
+      "https://medusa.example/static/1795617001372-IMG_2031.jpg",
+      "https://medusa.example/static/1795617001372-gold-statuette-1.webp",
       "https://medusa.example/static/1796200000000-gold-statuette-1.webp",
+      "https://external.example/images/collection/stage/gold-statuette-1.webp",
+      "/images/collection/stage/gold-statuette-9.webp",
     ]) {
       expect(localizeImageUrl(url)).toBe(url)
     }

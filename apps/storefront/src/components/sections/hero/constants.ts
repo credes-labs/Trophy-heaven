@@ -30,22 +30,6 @@ export const HERO_NAV_COL_2 = [
 
 export const HERO_NAV_LINKS = [...HERO_NAV_COL_1, ...HERO_NAV_COL_2]
 
-/* ── Editorial poster hero (white, Urbanist, cut-out trophies) ── */
-
-export const HERO_TAGLINE = {
-  lead: "Trophies designed",
-  rest: "as objects of recognition.",
-} as const
-
-/** Tiny caps row under the wordmark; `col` places each label on the 12-col grid. */
-export const HERO_FEATURES = [
-  { label: "Form & finish", href: "/shop", col: "col-span-3" },
-  { label: "Material & craft", href: "/about#story", col: "col-start-4 col-span-2" },
-  { label: "Engraving", href: "/customize", col: "col-start-6 col-span-2" },
-  { label: "Presentation", href: "/corporate", col: "col-start-10 col-span-2" },
-  { label: "Our story", href: "/about", col: "col-start-12 text-right" },
-] as const
-
 /**
  * Cut-outs (backgrounds removed) of the workshop's own pieces, from the owner's photos
  * (`public/images/cutouts/gold/`). Heights are % of the stage.

@@ -1,4 +1,4 @@
-import { stagePhotoFor } from "./stage-photos"
+import { neutralStorefrontPhoto } from "./stage-photos"
 
 /**
  * Product imagery in dev is seeded with absolute URLs pointing at the
@@ -46,8 +46,6 @@ export function shareImages(url?: string | null) {
 
 export function localizeImageUrl<T extends string | null | undefined>(url: T): T {
   if (!url) return url
-  const staged = stagePhotoFor(url)
-  if (staged) return staged as T
   const origins = [
     process.env.NEXT_PUBLIC_BASE_URL,
     "http://localhost:3000",
@@ -60,5 +58,5 @@ export function localizeImageUrl<T extends string | null | undefined>(url: T): T
       break
     }
   }
-  return recodeToWebp(next) as T
+  return neutralStorefrontPhoto(recodeToWebp(next)) as T
 }

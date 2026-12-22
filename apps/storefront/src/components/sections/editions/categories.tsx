@@ -5,7 +5,7 @@ import { CUTOUTS, HOME_CATEGORIES } from "./constants"
 
 const count = String(HOME_CATEGORIES.length).padStart(2, "0")
 
-/** "(04) CATEGORIES" row: cut-out trophies on the crimson stage, label underneath. */
+/** Category tiles show the catalogue cutouts on white, with labels underneath. */
 export function HomeCategories() {
   return (
     <section aria-labelledby="home-categories" className="bg-white text-[#1A1A1A]">
@@ -49,12 +49,12 @@ export function HomeCategories() {
                         width={cut.width}
                         height={cut.height}
                         sizes="(min-width: 1024px) 24vw, 48vw"
-                        className="h-[78%] w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="h-[78%] w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(51,18,7,0.16)] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     ) : (
                       <span className="flex flex-col items-center gap-3 text-center">
-                        <Emblem className="w-[clamp(5rem,11vw,10rem)] text-gold-soft transition-transform duration-500 group-hover:scale-[1.04]" />
-                        <span className="text-[11px] tracking-[0.04em] text-[#F6EFE4]/85 uppercase">
+                        <Emblem className="w-[clamp(5rem,11vw,10rem)] text-maroon transition-transform duration-500 group-hover:scale-[1.04]" />
+                        <span className="text-[11px] font-semibold tracking-[0.04em] text-gold-dark uppercase">
                           Open the studio →
                         </span>
                       </span>

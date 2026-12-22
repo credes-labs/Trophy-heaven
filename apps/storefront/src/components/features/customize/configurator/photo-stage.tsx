@@ -18,7 +18,10 @@ const TOP = 52
 export const stageButton =
   "flex size-10 items-center justify-center rounded-full bg-white/90 text-maroon shadow-[0_4px_14px_rgba(0,0,0,0.25)] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 
-/** The real photo on the crimson stage with the engraving drawn live on its own plate. */
+export const photoStageButton =
+  "flex size-10 items-center justify-center rounded-full border border-maroon/20 bg-white/95 text-maroon shadow-sm transition-colors hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
+
+/** The real photo on white with the engraving drawn live on its own plate. */
 export function PhotoStage({
   title,
   views,
@@ -103,7 +106,7 @@ export function PhotoStage({
     <div
       ref={frame}
       data-photo-stage
-      className="relative h-full w-full overflow-hidden bg-[#12020a] bg-[url('/images/brand/stage-studio.webp')] bg-cover bg-bottom"
+      className="relative h-full w-full overflow-hidden bg-white"
     >
       <div
         role="img"
@@ -137,7 +140,7 @@ export function PhotoStage({
       </div>
 
       {/* Keeps the logo and cart link readable when the piece is zoomed under them. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white to-transparent" />
 
       {views.length > 1 ? (
         <div role="group" aria-label="Views" className="absolute bottom-3 left-3 flex flex-col gap-2 lg:bottom-5 lg:left-5 lg:flex-row">
@@ -152,8 +155,8 @@ export function PhotoStage({
                 if (i !== area.view - 1) onZoomChange(false)
               }}
               className={cn(
-                "relative h-12 w-[38px] overflow-hidden rounded-md bg-black/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-                i === view ? "ring-2 ring-white" : "ring-1 ring-white/35"
+                "relative h-12 w-[38px] overflow-hidden rounded-md bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon",
+                i === view ? "ring-2 ring-maroon" : "ring-1 ring-maroon/25"
               )}
             >
               <Image src={src} alt="" fill sizes="40px" className="object-cover" />
@@ -168,7 +171,7 @@ export function PhotoStage({
           aria-label={zoom ? "Show the whole trophy" : "Zoom to the engraving"}
           title={zoom ? "Show the whole trophy" : "Zoom to the engraving"}
           onClick={() => onZoomChange(!zoom)}
-          className={stageButton}
+          className={photoStageButton}
         >
           {zoom ? <ZoomOut className="size-[18px]" strokeWidth={1.5} aria-hidden /> : <ZoomIn className="size-[18px]" strokeWidth={1.5} aria-hidden />}
         </button>

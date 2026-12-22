@@ -19,14 +19,14 @@ export type CatalogProduct = {
 }
 
 /**
- * Trophy photography in `public/images/catalog/`. Every card opens a PDP the
+ * Trophy photography in `public/images/collection/neutral/`. Every card opens a PDP the
  * seed creates — handles here must match `apps/medusa/src/scripts/seed.ts` and
  * `trophy-collection.ts`. Extend this as new trophy photography lands.
  */
 const IMG = {
-  statuette: "/images/collection/stage/achievement-statuette-1.webp",
-  figure: "/images/collection/stage/ascent-figure-award-1.webp",
-  plaque: "/images/collection/stage/engraved-wooden-plaque-1.webp",
+  statuette: "/images/collection/neutral/achievement-statuette-1.webp",
+  figure: "/images/collection/neutral/ascent-figure-award-1.webp",
+  plaque: "/images/collection/neutral/engraved-wooden-plaque-1.webp",
 } as const
 
 const PDP = {

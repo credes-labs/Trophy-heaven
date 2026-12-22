@@ -1,5 +1,5 @@
 /**
- * Background-removed photos, shown on the crimson stage tiles. `cutouts/gold/` holds the
+ * Background-removed photos, shown on neutral tiles. `cutouts/gold/` holds the
  * workshop's own pieces (owner photography); the two figures are the 3D studio awards.
  * Handles must match `apps/medusa/src/scripts/trophy-collection.ts`.
  */

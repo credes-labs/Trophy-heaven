@@ -1,5 +1,6 @@
 import { ProductStatus } from "@medusajs/framework/utils"
 import type { CreateProductWorkflowInputDTO } from "@medusajs/framework/types"
+import { NEUTRAL_CATALOGUE } from "../lib/catalog-photo-path"
 import { generateSku } from "../lib/sku"
 
 /**
@@ -23,9 +24,8 @@ type Trophy = {
   finish: string
 }
 
-const COLLECTION_PATH = "/images/collection"
 const shots = (handle: string, count: number) =>
-  Array.from({ length: count }, (_, i) => `${COLLECTION_PATH}/${handle}-${i + 1}.webp`)
+  Array.from({ length: count }, (_, i) => `${NEUTRAL_CATALOGUE}/${handle}-${i + 1}.webp`)
 
 type Piece = Omit<Trophy, "images" | "customization" | "material"> & {
   views: number
@@ -306,7 +306,7 @@ const STUDIO: Trophy[] = [
     description:
       "A gilded figure in a classic stance, standing on a black marble plinth over a mahogany foot.",
     categories: ["Corporate"],
-    images: ["/images/catalog/trophy-achievement-statuette.webp"],
+    images: shots("achievement-statuette", 1),
     inr: 15300,
     material: "brass",
     customization: "full_3d",
@@ -318,7 +318,7 @@ const STUDIO: Trophy[] = [
     description:
       "An open-shouldered figure rising through a ring, cast in brass and set on an octagonal mahogany base.",
     categories: ["Corporate"],
-    images: ["/images/catalog/trophy-figure-award.webp"],
+    images: shots("ascent-figure-award", 1),
     inr: 20400,
     material: "brass",
     customization: "full_3d",

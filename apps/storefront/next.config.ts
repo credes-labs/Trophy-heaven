@@ -76,6 +76,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       {
+        source: "/images/collection/stage/:file.webp",
+        destination: "/images/collection/neutral/:file.webp",
+        permanent: true,
+      },
+      {
         source: `/images/:dir(${WEBP_DIRS})/:file.:ext(jpg|jpeg|png)`,
         destination: "/images/:dir/:file.webp",
         permanent: true,

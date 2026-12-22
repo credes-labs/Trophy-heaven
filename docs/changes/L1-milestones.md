@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-22 - White catalogue photography and home poster
+Rebuilt 129 workshop views on white and refreshed the landing poster while keeping the outlined wordmark. → L2 WP-131 · [L3/082](L3/082-neutral-catalogue-home-poster.md)
+
 ## 2026-12-02 - Search indexing readiness
 Identified the live site-wide client-test `noindex` header and improved the storefront's sitemap, canonical URLs and structured data. See [L3/081](L3/081-search-indexing.md).
 
