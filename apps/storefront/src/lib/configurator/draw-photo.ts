@@ -170,15 +170,14 @@ export async function renderProof(
   config: PhotoConfig,
   logo: HTMLImageElement | null
 ): Promise<Blob> {
-  const [backdrop, piece] = await Promise.all([loadImage("/images/brand/stage-studio.webp"), loadImage(cutout)])
+  const piece = await loadImage(cutout)
   const canvas = document.createElement("canvas")
   canvas.width = FRAME_W
   canvas.height = FRAME_H
   const ctx = canvas.getContext("2d")
   if (!ctx) throw new Error("No canvas")
-  const s = FRAME_H / backdrop.naturalHeight
-  const bw = backdrop.naturalWidth * s
-  ctx.drawImage(backdrop, (FRAME_W - bw) / 2, 0, bw, FRAME_H)
+  ctx.fillStyle = "#ffffff"
+  ctx.fillRect(0, 0, FRAME_W, FRAME_H)
   ctx.drawImage(piece, 0, 0, FRAME_W, FRAME_H)
   drawPhotoEngraving(ctx, area, config, logo)
   return new Promise((resolve, reject) =>

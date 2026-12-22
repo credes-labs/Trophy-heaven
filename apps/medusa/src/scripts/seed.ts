@@ -15,7 +15,7 @@ import {
 } from "@medusajs/medusa/core-flows"
 import { Modules, ContainerRegistrationKeys, ProductStatus } from "@medusajs/framework/utils"
 import type { CreateProductWorkflowInputDTO, ExecArgs } from "@medusajs/framework/types"
-import { storefrontImagePath } from "../lib/catalog-images"
+import { NEUTRAL_CATALOGUE } from "../lib/catalog-photo-path"
 import { generateSku } from "../lib/sku"
 import { RETIRED_DEMO_HANDLES, trophyCollectionProducts } from "./trophy-collection"
 
@@ -24,7 +24,7 @@ import { RETIRED_DEMO_HANDLES, trophyCollectionProducts } from "./trophy-collect
 // apps/storefront/public/images/manifest.json).
 const STOREFRONT_URL = process.env.STOREFRONT_URL ?? "http://localhost:3000"
 const productImage = (file: string) => `${STOREFRONT_URL}/images/products/${file}`
-const catalogImage = (file: string) => `${STOREFRONT_URL}/images/catalog/${file}`
+const plaqueImage = `${STOREFRONT_URL}${NEUTRAL_CATALOGUE}/engraved-wooden-plaque-1.webp`
 
 /**
  * Soft-deleted on each seed so they do not return in admin / store.
@@ -499,8 +499,8 @@ export default async function seed({ container }: ExecArgs) {
       category_ids: [categoryByName["Academic"]].filter(Boolean),
       description:
         "Solid hardwood plaque with a brass engraving plate, laid out in the design studio and cut to order.",
-      thumbnail: catalogImage("plaque-engraved.webp"),
-      images: [{ url: catalogImage("plaque-engraved.webp") }],
+      thumbnail: plaqueImage,
+      images: [{ url: plaqueImage }],
       sales_channels: [{ id: defaultSalesChannel.id }],
       metadata: {
         customization_level: "text_only",
@@ -544,32 +544,6 @@ export default async function seed({ container }: ExecArgs) {
     logger.info(`Created ${productsToCreate.length} sample product(s).`)
   } else {
     logger.info("Sample products already present; skipping product create.")
-  }
-
-  // ── Refresh imagery that still points at retired sample assets ─────────────
-  // Products seeded before the photography change keep their first gallery for
-  // ever otherwise, so the plaque is repointed while it still shows an old
-  // storefront asset. Once its photos are on file storage (the owner's to edit,
-  // see lib/catalog-images.ts) it is left alone.
-  const productModule = container.resolve(Modules.PRODUCT)
-  const IMAGE_BY_HANDLE: Record<string, string> = {
-    "engraved-wooden-plaque": catalogImage("plaque-engraved.webp"),
-  }
-  const { data: imageryProducts } = await query.graph({
-    entity: "product",
-    fields: ["id", "handle", "thumbnail"],
-  })
-  for (const p of imageryProducts as Array<{
-    id: string
-    handle?: string | null
-    thumbnail?: string | null
-  }>) {
-    const url = p.handle ? IMAGE_BY_HANDLE[p.handle] : undefined
-    if (!url || p.thumbnail === url) continue
-    const current = storefrontImagePath(p.thumbnail)
-    if (!current || current === storefrontImagePath(url)) continue
-    await productModule.updateProducts(p.id, { thumbnail: url, images: [{ url }] })
-    logger.info(`Updated imagery for product: ${p.handle}`)
   }
 
   // ── Inventory levels at the workshop (so manage_inventory variants sell) ────

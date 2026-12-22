@@ -45,7 +45,7 @@ export const getStudioCatalog = unstable_cache(
         entries.push({
           piece: threeD?.id ?? p.handle,
           title: p.title ?? p.handle,
-          image: `/images/collection/stage/${p.handle}-${area?.view ?? 1}.webp`,
+          image: `/images/collection/neutral/${p.handle}-${area?.view ?? 1}.webp`,
           price: low && new Set(amounts).size > 1 ? `From ${low}` : low,
           groups: (p.categories ?? []).map((c) => c.name).filter(Boolean),
           has3d: Boolean(threeD),
@@ -56,6 +56,6 @@ export const getStudioCatalog = unstable_cache(
     // The owner's photographed pieces first; the three older 3D models close the list.
     return entries.sort((a, b) => Number(a.has3d) - Number(b.has3d))
   },
-  ["studio-catalog"],
+  ["studio-catalog-neutral"],
   { revalidate: 300 }
 )

@@ -14,6 +14,11 @@ describe("storefrontImagePath", () => {
     expect(storefrontImagePath("https://api.example.com/static/1795-cup.webp")).toBeNull()
     expect(storefrontImagePath("https://cdn.example.com/images/x.webp", ["cdn.example.com"])).toBeNull()
     expect(storefrontImagePath(null)).toBeNull()
+    expect(storefrontImagePath("https://owner.example/images/cup.webp", [], ["https://shop.example"])).toBeNull()
+    expect(storefrontImagePath("//owner.example/images/cup.webp", [], ["https://shop.example"])).toBeNull()
+    expect(storefrontImagePath("https://shop.example/images/cup.webp", [], ["https://shop.example"])).toBe(
+      "/images/cup.webp",
+    )
   })
 
   it("refuses path traversal", () => {

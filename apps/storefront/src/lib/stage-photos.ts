@@ -1,9 +1,6 @@
 /**
- * Our seeded photos that have a crimson-stage version in `public/images/collection/stage/`
- * (handle → number of views). Until the backend's `stage-photos` catalogue update has run,
- * product URLs still point at the older grey-tile copies in file storage; this maps those to
- * the stage version. Only files stored before the stage photos existed are mapped, so any
- * photo the owner uploads later always wins, and the map is inert after the update.
+ * The seeded catalogue's photographed views, shared by storefront photo
+ * compatibility and the engraving studio.
  */
 const STAGE_VIEWS: Record<string, number> = {
   "achievement-statuette": 1,
@@ -106,15 +103,17 @@ const LEGACY_NAMES: Record<string, string> = {
   "trophy-achievement-statuette.webp": "achievement-statuette-1.webp",
 }
 
-/** 2026-11-30 09:05 UTC, when the stage photos were published. */
-const STAGE_PUBLISHED_MS = 1796029551000
-
-/** `/images/collection/stage/…` for an old stored copy of a seeded photo, else null. */
-export function stagePhotoFor(url: string): string | null {
-  const match = /\/static\/(\d{13})-([a-z0-9-]+\.webp)(?:[?#]|$)/.exec(url)
-  if (!match || Number(match[1]) >= STAGE_PUBLISHED_MS) return null
-  const file = LEGACY_NAMES[match[2]!] ?? match[2]!
+const knownView = (file: string): boolean => {
   const parts = /^(.+)-([1-9])\.webp$/.exec(file)
-  if (!parts || Number(parts[2]) > (STAGE_VIEWS[parts[1]!] ?? 0)) return null
-  return `/images/collection/stage/${file}`
+  return Boolean(parts && Number(parts[2]) <= (STAGE_VIEWS[parts[1]!] ?? 0))
+}
+
+/** Repoint retired storefront assets without touching an external File-module URL. */
+export function neutralStorefrontPhoto(path: string): string {
+  const suffixAt = path.search(/[?#]/)
+  const pathname = suffixAt === -1 ? path : path.slice(0, suffixAt)
+  const suffix = suffixAt === -1 ? "" : path.slice(suffixAt)
+  const file = /^\/images\/collection\/(?:(?:stage|wooden)\/)?([^/]+)$/.exec(pathname)?.[1]
+    ?? LEGACY_NAMES[/^\/images\/catalog\/([^/]+)$/.exec(pathname)?.[1] ?? ""]
+  return file && knownView(file) ? `/images/collection/neutral/${file}${suffix}` : path
 }

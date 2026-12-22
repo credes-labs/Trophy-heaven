@@ -4,6 +4,10 @@ A paragraph per work package: what, why, key files, verification. Deep detail in
 linked L3 files. Newest first; anchor IDs (WP-NN) are stable — reference them from L1
 and L3.
 
+### WP-131 - White catalogue photography and home poster (2026-12-22)
+
+The 129 baked-red views for 89 products are now white WebPs from the matching original studio cutouts; their colours and identity are unchanged. Shop surfaces, the photographic engraving preview and new proofs match. The landing poster keeps the outlined wordmark and adds an ivory display, a visible heading, and both shop and studio actions. Fresh seeds/imports use the new assets. Already imported files have an opt-in, byte-verified local File-provider rollout; arbitrary admin uploads and historical proofs are unaffected. See [L3/082](L3/082-neutral-catalogue-home-poster.md) for asset provenance, rollout and verification.
+
 ### WP-130 - Search indexing readiness (2026-12-02)
 
 The live storefront served both crawler files and returned `X-Robots-Tag: noindex, nofollow` on public pages. Storefront metadata, sitemap generation and the VPS launch runbook now document and support an indexable storefront with canonical category URLs, crawlable indexing directives for utility pages, and product offers that match the initial storefront selection. Verification records are in [L3/081](L3/081-search-indexing.md).

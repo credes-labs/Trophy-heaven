@@ -126,7 +126,7 @@ function EditionTile({ product, large = false }: { product: EditionProduct; larg
           width={cut.width}
           height={cut.height}
           sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-          className={`w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+          className={`w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(51,18,7,0.16)] transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
             large ? "h-[88%] lg:absolute lg:bottom-[5%] lg:h-[86%]" : "h-[84%]"
           }`}
         />

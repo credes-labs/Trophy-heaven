@@ -33,7 +33,7 @@ import type { StudioEntry } from "@/lib/data/studio"
 import { formatMoney } from "@/lib/format"
 import { track } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
-import { PhotoStage, stageButton } from "./photo-stage"
+import { PhotoStage, photoStageButton } from "./photo-stage"
 import { StudioCatalog } from "./studio-catalog"
 import { StudioFooter } from "./studio-footer"
 import { StudioTabs } from "./studio-tabs"
@@ -424,19 +424,19 @@ export function PhotoStudio({
           onZoomChange={setZoom}
           actions={
             <>
-              <button type="button" onClick={save} disabled={busy !== null || !product} aria-label="Save design" title="Save design" className={cn(stageButton, "disabled:opacity-50")}>
+              <button type="button" onClick={save} disabled={busy !== null || !product} aria-label="Save design" title="Save design" className={cn(photoStageButton, "disabled:opacity-50")}>
                 <Bookmark className="size-[17px]" strokeWidth={1.5} aria-hidden />
               </button>
-              <button type="button" onClick={share} aria-label="Copy share link" title="Copy share link" className={stageButton}>
+              <button type="button" onClick={share} aria-label="Copy share link" title="Copy share link" className={photoStageButton}>
                 <Link2 className="size-[17px]" strokeWidth={1.5} aria-hidden />
               </button>
-              <button type="button" onClick={reset} aria-label="Clear design" title="Clear design" className={stageButton}>
+              <button type="button" onClick={reset} aria-label="Clear design" title="Clear design" className={photoStageButton}>
                 <RotateCcw className="size-[17px]" strokeWidth={1.5} aria-hidden />
               </button>
             </>
           }
         />
-        <StudioTopBar mode="3d" tone="dark" />
+        <StudioTopBar mode="3d" />
       </div>
 
       <div className="flex min-h-0 flex-col overflow-hidden bg-white lg:border-l lg:border-[#131111]/10">
