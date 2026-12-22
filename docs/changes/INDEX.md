@@ -17,6 +17,7 @@ that matches how much you need to know.
 
 | # | Title | Layer-2 anchor |
 |---|-------|----------------|
+| 083 | [Live catalogue photo rollout](L3/083-live-catalogue-photo-rollout.md) | WP-132 |
 | 082 | [White catalogue photography and home poster](L3/082-neutral-catalogue-home-poster.md) | WP-131 |
 | 081 | [Search indexing readiness](L3/081-search-indexing.md) | WP-130 |
 | 058 | [Trophy Heaven rebrand: trophy-only fork](L3/058-trophy-heaven-rebrand.md) | WP-87 |

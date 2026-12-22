@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-22 - Live catalogue photo rollout
+Added the one-time production File-module refresh for previously imported red stock photos. → L2 WP-132 · [L3/083](L3/083-live-catalogue-photo-rollout.md)
+
 ## 2026-12-22 - White catalogue photography and home poster
 Rebuilt 129 workshop views on white and refreshed the landing poster while keeping the outlined wordmark. → L2 WP-131 · [L3/082](L3/082-neutral-catalogue-home-poster.md)
 

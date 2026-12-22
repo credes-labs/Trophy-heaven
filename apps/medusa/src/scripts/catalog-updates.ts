@@ -10,6 +10,7 @@ import {
 } from "@medusajs/medusa/core-flows"
 import { NEUTRAL_CATALOGUE } from "../lib/catalog-photo-path"
 import { WOODEN_PRICE_LIST, type WoodenItem, type WoodenSize } from "./data/wooden-price-list"
+import { rollOutNeutralCatalogPhotos } from "./refresh-catalog-photos"
 
 /**
  * One-off changes to an already seeded catalogue, applied by `bootstrap` once each and
@@ -17,14 +18,27 @@ import { WOODEN_PRICE_LIST, type WoodenItem, type WoodenSize } from "./data/wood
  * what is missing on a first run), an update may change existing products, so each one
  * must leave products the owner has since edited alone.
  */
-export const CATALOG_UPDATES: Array<{ id: string; run: (container: MedusaContainer) => Promise<void> }> = [
+export const CATALOG_UPDATES: Array<{
+  id: string
+  run: (container: MedusaContainer) => Promise<void>
+  enabled?: () => boolean
+}> = [
   { id: "2026-11-25-wooden-price-list", run: applyWoodenPriceList },
+  {
+    id: "2026-12-22-neutral-catalogue-photos",
+    run: rollOutNeutralCatalogPhotos,
+    enabled: () =>
+      process.env.MEDUSA_BACKEND_URL === "https://api.trophyheaven.com" &&
+      process.env.ALLOW_LOCAL_FILE_STORAGE === "true" &&
+      !process.env.S3_ENDPOINT,
+  },
 ]
 
 export async function applyCatalogUpdates(container: MedusaContainer) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const storeModule = container.resolve(Modules.STORE)
   for (const update of CATALOG_UPDATES) {
+    if (update.enabled && !update.enabled()) continue
     const [store] = await storeModule.listStores()
     const done = Array.isArray(store?.metadata?.catalog_updates)
       ? (store.metadata.catalog_updates as string[])
