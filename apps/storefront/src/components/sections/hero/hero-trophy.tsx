@@ -69,11 +69,11 @@ export function HeroTrophy() {
         <Image
           src="/images/hero/hero-award-cup.webp"
           alt="Antique brass trophy cup on a mahogany base"
-          width={508}
-          height={690}
+          width={548}
+          height={691}
           priority
-          sizes="(min-width: 1024px) 42vw, 70vw"
-          className="h-auto max-h-[34svh] w-auto max-w-[min(100%,18rem)] object-contain drop-shadow-[0_28px_40px_rgba(33,9,11,0.45)] sm:max-h-[38svh] sm:max-w-[22rem] lg:max-h-[min(72vh,38rem)] lg:max-w-[min(100%,30rem)]"
+          sizes="(min-width: 1024px) 38vw, 70vw"
+          className="h-auto max-h-[32svh] w-auto max-w-[min(100%,17rem)] object-contain sm:max-h-[36svh] sm:max-w-[20rem] lg:h-[68svh] lg:max-h-[68svh] lg:w-auto lg:max-w-none"
           style={
             reduceMotion
               ? undefined

@@ -32,7 +32,7 @@ export function PosterHero() {
         aria-hidden
         fill
         sizes="100vw"
-        className="pointer-events-none z-0 object-cover opacity-90 max-lg:opacity-45"
+        className="pointer-events-none z-0 object-cover opacity-100 max-lg:opacity-60"
       />
       <div
         aria-hidden
@@ -41,8 +41,8 @@ export function PosterHero() {
         <Emblem className="w-full" />
       </div>
 
-      <div className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-[1600px] grid-cols-1 items-center gap-4 px-[6vw] pt-[4.75rem] pb-6 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,0.5fr)] lg:gap-4 lg:px-[6.5vw] lg:pt-[5.5rem] lg:pb-10">
-        <div className="hero-copy order-2 self-center lg:order-1 lg:translate-y-[3%]">
+      <div className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-[1600px] grid-cols-1 items-center gap-4 px-[6vw] pt-[4.75rem] pb-6 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:items-end lg:gap-4 lg:px-[6.5vw] lg:pt-[5.25rem] lg:pb-[7vh]">
+        <div className="hero-copy order-2 self-center lg:order-1 lg:mb-[6vh] lg:self-center">
           <p className="mb-3 text-[12px] font-medium tracking-[0.2em] text-[#D9B46C] uppercase sm:mb-4 sm:text-[13px]">
             {HERO_EYEBROW}
           </p>
@@ -76,7 +76,7 @@ export function PosterHero() {
           </div>
         </div>
 
-        <div className="relative order-1 flex items-end justify-center lg:order-2 lg:min-h-[34rem] lg:items-center">
+        <div className="relative order-1 flex items-end justify-center lg:order-2 lg:h-[78svh] lg:items-end">
           <HeroTrophy />
         </div>
       </div>
