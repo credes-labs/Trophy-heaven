@@ -38,7 +38,10 @@ export function SiteCartControl({
           ) : null}
         </span>
       ) : (
-        `CART (${count})`
+        <span className="inline-flex items-center gap-2">
+          <ShoppingBag className="size-4" strokeWidth={1.5} aria-hidden />
+          {`CART (${count})`}
+        </span>
       )}
     </button>
   )

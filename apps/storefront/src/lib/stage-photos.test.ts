@@ -27,11 +27,21 @@ describe("stage photos", () => {
     )
   })
 
-  it("leaves all File-module photos and unknown views alone", () => {
+  it("repoints File-module copies of known catalogue views to the white assets", () => {
+    expect(localizeImageUrl("https://api.trophyheaven.com/static/1797904825508-ruby-star-wave-plaque-1.webp"))
+      .toBe("/images/collection/neutral/ruby-star-wave-plaque-1.webp")
+    expect(localizeImageUrl("https://medusa.example/static/1795617001372-gold-statuette-1.webp"))
+      .toBe("/images/collection/neutral/gold-statuette-1.webp")
+    expect(
+      existsSync(
+        resolve(__dirname, "../../public/images/collection/neutral/ruby-star-wave-plaque-1.webp"),
+      ),
+    ).toBe(true)
+  })
+
+  it("leaves custom File-module photos and unknown views alone", () => {
     for (const url of [
       "https://medusa.example/static/1795617001372-IMG_2031.jpg",
-      "https://medusa.example/static/1795617001372-gold-statuette-1.webp",
-      "https://medusa.example/static/1796200000000-gold-statuette-1.webp",
       "https://external.example/images/collection/stage/gold-statuette-1.webp",
       "/images/collection/stage/gold-statuette-9.webp",
     ]) {

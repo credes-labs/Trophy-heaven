@@ -1,86 +1,83 @@
 import Image from "next/image"
 import Link from "next/link"
-import { SiteNavPoster } from "@/components/layout/site-nav/site-nav"
-import type { NavCategory } from "@/components/layout/site-nav/constants"
-import { Wordmark } from "@/components/brand/wordmark"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { Emblem } from "@/components/brand/emblem"
 import {
+  HERO_COPY,
   HERO_CTA,
   HERO_CTA_HREF,
   HERO_CTA_SECONDARY,
   HERO_CTA_SECONDARY_HREF,
-  HERO_TROPHIES,
+  HERO_EYEBROW,
+  HERO_HEADLINE,
+  HERO_HEADLINE_LINES,
 } from "./constants"
-
-const linkClass =
-  "inline-flex min-h-12 items-center justify-center px-4 py-2 text-center text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon sm:px-6"
+import { HeroTrophy } from "./hero-trophy"
 
 /**
- * The home poster pairs the original outlined wordmark with a still life of the
- * workshop's own awards. Inner pages use the regular site chrome.
+ * Full-viewport homepage hero on the burgundy studio. The shared site header
+ * sits over this surface; later homepage sections start below the fold.
  */
-export function PosterHero({ categories }: { categories: NavCategory[] }) {
+export function PosterHero() {
   return (
     <section
       data-poster-hero
       data-home-hero
       aria-labelledby="home-hero-title"
-      className="relative isolate bg-background text-foreground"
+      className="hero-studio relative isolate min-h-[100svh] overflow-hidden text-[#F8F0DF]"
     >
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-10 lg:pt-4">
-        <div className="hidden lg:block">
-          <SiteNavPoster categories={categories} />
-        </div>
-        <div aria-hidden className="h-16 lg:hidden" />
+      <Image
+        src="/images/hero/hero-velvet-drapes.webp"
+        alt=""
+        aria-hidden
+        fill
+        sizes="100vw"
+        className="pointer-events-none z-0 object-cover opacity-90 max-lg:opacity-45"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-[16%] right-[-2%] z-0 w-[min(48vw,34rem)] text-[#F8F0DF] opacity-[0.045] lg:right-[8%]"
+      >
+        <Emblem className="w-full" />
+      </div>
 
-        <div className="grid gap-y-6 border-y border-maroon/15 pt-5 pb-7 sm:gap-y-8 sm:pt-7 lg:grid-cols-[1.02fr_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-[5vw] lg:py-10">
-          <div className="self-end lg:col-start-1 lg:row-start-1">
-            <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-gold-dark uppercase sm:mb-5">
-              Trophies · Awards · Plaques
-            </p>
-            <Wordmark title="Trophy Heaven" className="w-full max-w-[42rem] text-maroon select-none" />
-          </div>
-          <div
-            aria-hidden
-            className="relative flex h-[clamp(12.5rem,62vw,24rem)] flex-col justify-end rounded-sm border border-maroon/10 bg-[radial-gradient(ellipse_at_50%_42%,white_22%,var(--color-ivory)_100%)] px-4 pt-6 pb-3.5 sm:px-7 sm:pb-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[clamp(25rem,39vw,36rem)]"
+      <div className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-[1600px] grid-cols-1 items-center gap-4 px-[6vw] pt-[4.75rem] pb-6 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,0.5fr)] lg:gap-4 lg:px-[6.5vw] lg:pt-[5.5rem] lg:pb-10">
+        <div className="hero-copy order-2 self-center lg:order-1 lg:translate-y-[3%]">
+          <p className="mb-3 text-[12px] font-medium tracking-[0.2em] text-[#D9B46C] uppercase sm:mb-4 sm:text-[13px]">
+            {HERO_EYEBROW}
+          </p>
+          <h1
+            id="home-hero-title"
+            aria-label={HERO_HEADLINE}
+            className="m-0 font-[family-name:var(--font-editorial)] text-[clamp(2.25rem,9vw,3rem)] leading-[1.02] font-normal tracking-[-0.02em] text-[#F8F0DF] lg:text-[clamp(3rem,4.7vw,4.75rem)] lg:leading-[0.98]"
           >
-            <div className="flex h-[92%] items-end justify-center gap-1 pb-3 sm:gap-3 sm:pb-5 lg:gap-5">
-              {HERO_TROPHIES.map((trophy, index) => (
-                <div key={trophy.src} className="flex min-w-0 items-end" style={{ height: trophy.height }}>
-                  <Image
-                    src={trophy.src}
-                    alt=""
-                    width={trophy.width}
-                    height={trophy.intrinsicHeight}
-                    loading="eager"
-                    fetchPriority={index === 1 ? "high" : "auto"}
-                    sizes="(min-width: 1024px) 13vw, (min-width: 640px) 19vw, 27vw"
-                    className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_8px_9px_rgba(51,18,7,0.19)]"
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="flex justify-between gap-2 border-t border-maroon/15 pt-2.5 text-[0.625rem] font-semibold tracking-[0.16em] text-gold-dark uppercase sm:text-xs">
-              <span>From the collection</span>
-              <span>01 — 03</span>
-            </div>
+            <span className="lg:whitespace-nowrap">{HERO_HEADLINE_LINES[0]}</span>{" "}
+            <br />
+            {HERO_HEADLINE_LINES[1]}
+          </h1>
+          <p className="mt-4 max-w-[31.25rem] text-[1.0625rem] leading-[1.5] text-[#E4D5CF] sm:mt-5 sm:text-[1.125rem] lg:text-[1.1875rem]">
+            {HERO_COPY}
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link
+              href={HERO_CTA_HREF}
+              className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-[7px] bg-[#F8F0DF] px-6 text-[15px] font-medium text-[#481D1B] transition-colors hover:bg-[#efe4cc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F0DF]"
+            >
+              {HERO_CTA}
+              <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
+            </Link>
+            <Link
+              href={HERO_CTA_SECONDARY_HREF}
+              className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-[7px] border border-[#F8F0DF]/70 bg-transparent px-6 text-[15px] font-medium text-[#F8F0DF] transition-colors hover:bg-[#F8F0DF]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F0DF]"
+            >
+              {HERO_CTA_SECONDARY}
+              <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden />
+            </Link>
           </div>
+        </div>
 
-          <div className="lg:col-start-1 lg:row-start-2 lg:pb-4">
-            <h1 id="home-hero-title" className="m-0 text-[clamp(1.65rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-tight text-maroon">
-              Trophies designed for recognition.
-            </h1>
-            <p className="mt-2 max-w-[34ch] text-base leading-snug text-foreground/80 sm:mt-3 sm:text-lg">
-              Crystal, metal and hardwood awards, made to mark the moment and engraved to make it yours.
-            </p>
-            <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 lg:mt-6">
-              <Link href={HERO_CTA_HREF} className={`${linkClass} bg-maroon text-white hover:bg-accent`}>
-                {HERO_CTA}
-              </Link>
-              <Link href={HERO_CTA_SECONDARY_HREF} className={`${linkClass} border border-maroon/30 text-maroon hover:bg-ivory`}>
-                {HERO_CTA_SECONDARY}
-              </Link>
-            </div>
-          </div>
+        <div className="relative order-1 flex items-end justify-center lg:order-2 lg:min-h-[34rem] lg:items-center">
+          <HeroTrophy />
         </div>
       </div>
     </section>

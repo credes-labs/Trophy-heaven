@@ -75,6 +75,7 @@
   --font-display: var(--font-sans);
   /* Wordmark only (logo lettering) — never body or UI text. */
   --font-brand: var(--font-marcellus), "Marcellus", ui-serif, Georgia, serif;
+  --font-editorial: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
 
   /* ── Fluid Type Scale ── */
@@ -685,6 +686,11 @@
   padding-top: var(--site-header-h);
 }
 
+/* Homepage hero is full-viewport under the overlay header. */
+[data-site-header][data-home-header] ~ #main {
+  padding-top: 0;
+}
+
 /* Page roots with their own surface colour paint it behind the nav instead of a body-colour strip. */
 [data-site-header] ~ #main > .under-site-header {
   margin-top: calc(-1 * var(--site-header-h));
@@ -797,3 +803,48 @@
   background-color: var(--color-background);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-maroon) 12%, transparent);
 }
+
+/* Homepage studio hero: oxblood field, warm trophy light, edge falloff. */
+.hero-studio {
+  background-color: #481d1b;
+  background-image:
+    radial-gradient(ellipse 54% 50% at 74% 46%, #702c29 0%, transparent 62%),
+    radial-gradient(ellipse 70% 28% at 72% 86%, rgba(217, 180, 108, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 92% 42% at 50% 112%, rgba(112, 44, 41, 0.62) 0%, transparent 58%),
+    radial-gradient(ellipse 78% 86% at 50% 48%, transparent 38%, #21090b 100%),
+    linear-gradient(180deg, #2a0e10 0%, #481d1b 46%, #21090b 100%);
+}
+
+.hero-trophy::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 4%;
+  height: 18%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(217, 180, 108, 0.22), transparent 70%);
+  filter: blur(10px);
+}
+
+.hero-trophy-image {
+  animation: hero-trophy-in 1.5s ease-out both;
+}
+
+@keyframes hero-trophy-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-trophy-image {
+    animation: none;
+  }
+}
+

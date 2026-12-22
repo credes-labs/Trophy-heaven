@@ -2,24 +2,22 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import Link from "next/link"
-import { Menu } from "lucide-react"
+import { Menu, Search } from "lucide-react"
 import dynamic from "next/dynamic"
 import { SiteCartControl } from "./site-cart-control"
-import { HeroWordmark } from "@/components/sections/hero/hero-wordmark"
+import { SiteCurrency } from "./site-currency"
 import { Emblem } from "@/components/brand/emblem"
-import { siteNavColumns, siteNavLinks, type NavCategory, type SiteNavItem } from "./constants"
+import { siteNavLinks, type NavCategory, type SiteNavItem } from "./constants"
 import { useHoverIntent } from "./use-hover-intent"
 
 export const siteNavItemClass =
-  "font-outfit text-[12px] leading-none font-normal tracking-[0.04em] text-white uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#F2F1EF] lg:text-[13px]"
+  "inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium tracking-[0.14em] text-[#F8F0DF] uppercase underline-offset-[6px] transition-[text-decoration-color,opacity] hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#F8F0DF]"
 
-/** `light` = white type for the dark homepage poster; `ink` = dark type for light inner pages. */
+/** `light` = ivory type for the burgundy homepage; `ink` = dark type for light inner pages. */
 export type SiteNavTone = "light" | "ink"
 
 const siteNavInkItemClass =
-  "font-outfit text-[12px] leading-none font-normal tracking-[0.04em] text-[#131111] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#131111] lg:text-[13px]"
-
-const inkWordmarkClass = "text-maroon focus-visible:outline-maroon"
+  "inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium tracking-[0.14em] text-[#331207] uppercase underline-offset-[6px] transition-[text-decoration-color,opacity] hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#331207]"
 
 function focusMenuItem(panel: HTMLElement | null, index: number | "next" | "prev") {
   const items = Array.from(panel?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
@@ -195,7 +193,7 @@ function NavFlyout({
   )
 }
 
-/** Single-row header: wordmark, links, search, and cart. Flyouts still open under each label. */
+/** Single-row header: links, centred monogram, search, cart, currency. */
 export function SiteNav({
   categories,
   tone = "light",
@@ -206,6 +204,7 @@ export function SiteNav({
   const links = useMemo(() => siteNavLinks(categories), [categories])
   const { openId, open, close, pointerEnter, pointerLeave } = useHoverIntent()
   const itemClass = tone === "ink" ? siteNavInkItemClass : siteNavItemClass
+  const markClass = tone === "ink" ? "text-maroon" : "text-[#F8F0DF]"
 
   useEffect(() => {
     if (!openId) return
@@ -217,10 +216,9 @@ export function SiteNav({
   }, [openId, close])
 
   return (
-    <div className="flex items-center justify-between gap-6">
-      <HeroWordmark className={tone === "ink" ? inkWordmarkClass : undefined} />
-      <nav aria-label="Primary" className="flex items-center gap-5 xl:gap-8">
-        <ul className="m-0 flex list-none items-center gap-4 p-0 xl:gap-6">
+    <div className="grid h-[4.75rem] grid-cols-[1fr_auto_1fr] items-center gap-4 lg:h-20">
+      <nav aria-label="Primary" className="justify-self-start">
+        <ul className="m-0 flex list-none items-center gap-5 p-0 xl:gap-7">
           {links.map((item) => (
             <NavFlyout
               key={item.id}
@@ -234,75 +232,23 @@ export function SiteNav({
             />
           ))}
         </ul>
-        <Link href="/search" aria-label="Search" className={itemClass}>
-          SEARCH
-        </Link>
-        <SiteCartControl className={itemClass} />
       </nav>
-    </div>
-  )
-}
-
-const sitePosterItemClass =
-  "block text-[11px] leading-[1.45] font-normal tracking-[0.02em] text-[#1A1A1A] uppercase transition-opacity hover:opacity-60 focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
-
-/**
- * Landing-page poster layout of the same primary nav: identical items, flyout
- * menus and routes as SiteNav, set as stacked tiny caps on a 12-column grid
- * (the giant hero wordmark stands in for the logo).
- */
-export function SiteNavPoster({ categories }: { categories?: NavCategory[] }) {
-  const { col1, col2 } = useMemo(() => siteNavColumns(categories), [categories])
-  const { openId, open, close, pointerEnter, pointerLeave } = useHoverIntent()
-
-  useEffect(() => {
-    if (!openId) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close()
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [openId, close])
-
-  const renderColumn = (items: SiteNavItem[], className: string) => (
-    <ul className={`m-0 flex list-none flex-col items-start gap-0.5 p-0 ${className}`}>
-      {items.map((item) => (
-        <NavFlyout
-          key={item.id}
-          item={item}
-          open={openId === item.id}
-          onOpen={() => open(item.id)}
-          onClose={close}
-          onPointerEnter={() => pointerEnter(item.id)}
-          onPointerLeave={pointerLeave}
-          itemClass={sitePosterItemClass}
-          stacked
-        />
-      ))}
-    </ul>
-  )
-
-  return (
-    <nav aria-label="Primary" className="relative z-40 grid grid-cols-12 items-start gap-x-4">
-      {renderColumn(col1, "col-span-3")}
-      {renderColumn(col2, "col-start-4 col-span-3")}
       <Link
         href="/"
         aria-label="Trophy Heaven home"
-        className="absolute top-0 left-1/2 -translate-x-1/2 text-maroon focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-maroon"
+        className={`${markClass} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current`}
       >
-        <Emblem className="w-14" />
+        <Emblem className="w-11" />
       </Link>
-      <div className="col-start-8 col-span-3">
-        <Link href="/search" aria-label="Search" className={sitePosterItemClass}>
+      <div className="flex items-center justify-end gap-5 xl:gap-7">
+        <Link href="/search" aria-label="Search" className={itemClass}>
+          <Search className="size-4" strokeWidth={1.5} aria-hidden />
           SEARCH
         </Link>
+        <SiteCartControl className={itemClass} />
+        <SiteCurrency className={itemClass} tone={tone} />
       </div>
-      <div className="col-start-11 col-span-2 flex justify-end gap-8">
-        <SiteCartControl className={sitePosterItemClass} />
-        <span className={sitePosterItemClass}>INR</span>
-      </div>
-    </nav>
+    </div>
   )
 }
 
@@ -336,23 +282,28 @@ export function SiteNavMobile({
   return (
     <>
       <header
-        className={`relative flex items-center justify-between ${tone === "ink" ? "text-[#131111]" : "text-white"}`}
+        className={`relative grid h-16 grid-cols-[1fr_auto_1fr] items-center ${tone === "ink" ? "text-[#331207]" : "text-[#F8F0DF]"}`}
       >
-        <HeroWordmark className={tone === "ink" ? inkWordmarkClass : undefined} />
-        <div className="flex items-center gap-1">
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls={open ? menuId : undefined}
+          className={`${controlClass} justify-self-start`}
+        >
+          <Menu className="size-6" strokeWidth={1.5} aria-hidden />
+        </button>
+        <Link href="/" aria-label="Trophy Heaven home" className="justify-self-center">
+          <Emblem className="w-10" />
+        </Link>
+        <div className="flex items-center justify-self-end gap-1">
+          <Link href="/search" aria-label="Search" className={controlClass}>
+            <Search className="size-5" strokeWidth={1.5} aria-hidden />
+          </Link>
           <SiteCartControl icon className={controlClass} />
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            aria-haspopup="dialog"
-            aria-expanded={open}
-            aria-controls={open ? menuId : undefined}
-            className={controlClass}
-          >
-            <Menu className="size-6" strokeWidth={1.5} aria-hidden />
-          </button>
         </div>
       </header>
       {open ? <MobileMenu id={menuId} links={links} onClose={close} /> : null}

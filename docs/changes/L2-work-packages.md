@@ -4,6 +4,10 @@ A paragraph per work package: what, why, key files, verification. Deep detail in
 linked L3 files. Newest first; anchor IDs (WP-NN) are stable — reference them from L1
 and L3.
 
+### WP-133 - Homepage hero, shared header, workshop white photos (2026-12-22)
+
+The recent-work section still loaded Medusa File-module thumbnails, so it could keep showing whichever file the store held after shop paths moved to white. Known catalogue views now remap to `images/collection/neutral/`. The homepage hero is a 100svh burgundy studio with the owner copy and trophy, and the shared header uses the reference layout on every page. See [L3/084](L3/084-hero-nav-workshop-white.md).
+
 ### WP-132 - Live catalogue photo rollout (2026-12-22)
 
 The production catalogue still held imported red composites after the white storefront assets went live. The VPS bootstrap now runs the same byte-verified refresh once for Trophy Heaven's local File provider: preview, apply, verify zero remaining matches, and then record completion. The migration keeps image IDs and leaves custom uploads alone. Rollout tests cover provider/host gating, retries and failure handling; live spot checks confirmed the motivating old files matched the stock fingerprints. See [L3/083](L3/083-live-catalogue-photo-rollout.md).

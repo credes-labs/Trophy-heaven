@@ -17,6 +17,7 @@ that matches how much you need to know.
 
 | # | Title | Layer-2 anchor |
 |---|-------|----------------|
+| 084 | [Homepage hero, shared header, workshop white photos](L3/084-hero-nav-workshop-white.md) | WP-133 |
 | 083 | [Live catalogue photo rollout](L3/083-live-catalogue-photo-rollout.md) | WP-132 |
 | 082 | [White catalogue photography and home poster](L3/082-neutral-catalogue-home-poster.md) | WP-131 |
 | 081 | [Search indexing readiness](L3/081-search-indexing.md) | WP-130 |

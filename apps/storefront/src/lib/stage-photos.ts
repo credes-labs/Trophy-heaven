@@ -108,12 +108,26 @@ const knownView = (file: string): boolean => {
   return Boolean(parts && Number(parts[2]) <= (STAGE_VIEWS[parts[1]!] ?? 0))
 }
 
-/** Repoint retired storefront assets without touching an external File-module URL. */
+const catalogueViewFromName = (name: string): string | null => {
+  const file = name.replace(/^\d{10,}-/, "")
+  return knownView(file) ? file : null
+}
+
+/**
+ * Repoint retired storefront assets and Medusa File-module copies of the seeded
+ * catalogue views onto the white `images/collection/neutral/` files. Custom
+ * uploads keep their original URL.
+ */
 export function neutralStorefrontPhoto(path: string): string {
   const suffixAt = path.search(/[?#]/)
   const pathname = suffixAt === -1 ? path : path.slice(0, suffixAt)
   const suffix = suffixAt === -1 ? "" : path.slice(suffixAt)
-  const file = /^\/images\/collection\/(?:(?:stage|wooden)\/)?([^/]+)$/.exec(pathname)?.[1]
+  const storefrontFile = /^\/images\/collection\/(?:(?:stage|wooden)\/)?([^/]+)$/.exec(pathname)?.[1]
     ?? LEGACY_NAMES[/^\/images\/catalog\/([^/]+)$/.exec(pathname)?.[1] ?? ""]
-  return file && knownView(file) ? `/images/collection/neutral/${file}${suffix}` : path
+  if (storefrontFile && knownView(storefrontFile)) {
+    return `/images/collection/neutral/${storefrontFile}${suffix}`
+  }
+  const staticName = /\/static\/([^/]+)$/.exec(pathname)?.[1]
+  const file = staticName ? catalogueViewFromName(staticName) : null
+  return file ? `/images/collection/neutral/${file}${suffix}` : path
 }

@@ -37,8 +37,8 @@ const marcellus = Marcellus({
 })
 
 /**
- * Engraving faces only: the plaque configurator offers these as lettering
- * styles for the customer's plate. Not preloaded — the site never uses them.
+ * Playfair Display is the homepage hero headline face (owner request) and an
+ * engraving style in the plaque configurator. Inter stays engraving-only.
  */
 const inter = Inter({
   subsets: ["latin"],
@@ -50,11 +50,10 @@ const inter = Inter({
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "700"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
-  preload: false,
 })
 
 const siteUrl = getSiteUrl()
