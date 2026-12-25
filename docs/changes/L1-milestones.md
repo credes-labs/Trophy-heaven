@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-25 - Design skills installed, storefront cleanup waiting on approval
+Five design skills are in the repo skill folders. The storefront audit is recorded, and layout changes wait for approval. → L2 WP-135 · [L3/086](L3/086-design-skills-install.md)
+
 ## 2026-12-22 - Hero trophy full base and studio floor
 The homepage trophy now shows the full cup and mahogany plinth on the lit studio floor, at about 68% of the hero height. → L2 WP-134 · [L3/085](L3/085-hero-trophy-full-base.md)
 
