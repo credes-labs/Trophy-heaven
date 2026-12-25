@@ -4,6 +4,10 @@ A paragraph per work package: what, why, key files, verification. Deep detail in
 linked L3 files. Newest first; anchor IDs (WP-NN) are stable — reference them from L1
 and L3.
 
+### WP-138 - Design skills kept as instructions only (2026-12-25)
+
+The Quieter Workshop pull request targets `main`, so the earlier design-skill install was part of the diff: about 3,931 files, mostly the Taste Skill tree. The five design skills remain as Markdown instructions and their license files. Scripts, photo libraries, HTML demos, videos, and the duplicate Impeccable copy under `.cursor/skills/` are removed. The storefront layout and the approved copy cleanup are unchanged. Key files: `.agents/skills/`, `.cursor/skills/impeccable`. See [L3/089](L3/089-skill-instructions-only.md).
+
 ### WP-137 - Quieter Workshop storefront (2026-12-25)
 
 The approved Quieter Workshop direction is on the storefront. Homepage catalogue modules use shared 4/5 tiles, the wooden marquee is a still maroon band, and the footer orbit is a still photo row. Buttons are 7px maroon, page ink is walnut, and `//` kickers stay gold-dark. The contact globe is a photograph. Watermarks no longer render. Brand marks, About 40+ and 5k+, The Trophy Heaven Journal, and the removal of named testimonials stay. Routes and commerce logic are unchanged. Key files: `page.tsx`, `globals.css`, `button.tsx`, `categories.tsx`, `selected-editions.tsx`, `wooden-feature/index.tsx`, `cta-band.tsx`, `contact/page.tsx`. Verified with the root lint, typecheck, and unit tests, and in the browser at 1440×900 and 390×844 with Medusa running. Live search results were not checked because Meilisearch was not running. See [L3/088](L3/088-quieter-workshop.md).

@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-25 - Design skills kept as instructions only
+The design skills stay in the repo as readable Markdown. Full upstream clones, photo libraries, scripts, and the duplicate Impeccable tree are removed so the storefront pull request stays reviewable. → L2 WP-138 · [L3/089](L3/089-skill-instructions-only.md)
+
 ## 2026-12-25 - Quieter Workshop storefront
 The storefront uses the Quieter Workshop layout: still catalogue tiles, a still wooden band, a still footer photo row, and 7px maroon buttons. Brand marks, `//` kickers, About 40+ and 5k+, and The Trophy Heaven Journal stay. → L2 WP-137 · [L3/088](L3/088-quieter-workshop.md)
 
