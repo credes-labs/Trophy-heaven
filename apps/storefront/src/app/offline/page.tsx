@@ -24,7 +24,7 @@ export default function OfflinePage() {
           </p>
           <div className="mt-[2em] flex flex-col items-start gap-[1.25em]">
             <EditorialCtaLink href="/cart">View saved cart</EditorialCtaLink>
-            <EditorialTextLink href="/">Return home →</EditorialTextLink>
+            <EditorialTextLink href="/">Return home</EditorialTextLink>
           </div>
         </div>
       </EditorialFrame>

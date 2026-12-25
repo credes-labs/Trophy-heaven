@@ -199,7 +199,7 @@ export function CategoryStage() {
                 }}
               >
                 <span
-                  className={`origin-center font-outfit leading-none font-light tracking-[-0.02em] uppercase text-balance transition-[font-size,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`origin-center font-outfit leading-none font-light tracking-[-0.02em] text-balance transition-[font-size,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isActive
                       ? "text-[2.5em] text-[#331207] sm:text-[3.25em] lg:text-[4.25em]"
                       : "text-[2.25em] text-[#6B635C] hover:text-[#331207] sm:text-[3em] lg:text-[3.5em]"
@@ -208,7 +208,7 @@ export function CategoryStage() {
                   {category.label}
                 </span>
                 <span
-                  className={`mt-[0.15em] font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] uppercase transition-colors duration-300 ${
+                  className={`mt-[0.15em] font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] transition-colors duration-300 ${
                     isActive ? "text-[#331207]" : "text-[#6B635C]"
                   }`}
                 >

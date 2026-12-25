@@ -14,7 +14,7 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
     <div className="border-y border-[#CDCDCD] py-[clamp(2em,4vw,3.5em)]">
       <div className="grid grid-cols-1 gap-[3em] lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
+          <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207]">
             Estimate
           </p>
           <p className="mt-[0.75em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
@@ -22,7 +22,7 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
           </p>
 
           <div className="mt-[2em] flex items-end justify-between gap-4">
-            <label htmlFor="bulk-qty" className="font-outfit text-[0.875em] tracking-[-0.02em] uppercase">
+            <label htmlFor="bulk-qty" className="font-outfit text-[0.875em] tracking-[-0.02em]">
               Quantity
             </label>
             <span className="font-outfit text-[2em] leading-none font-light tracking-[-0.04em] text-[#331207] tabular-nums">
@@ -52,7 +52,7 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
               <p
                 key={t.label}
                 className={cn(
-                  "m-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase",
+                  "m-0 font-outfit text-[0.875em] tracking-[-0.02em]",
                   quote.tierLabel === t.label ? "text-[#331207] underline underline-offset-[0.2em]" : "text-[#6B635C]"
                 )}
               >

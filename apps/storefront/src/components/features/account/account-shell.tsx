@@ -30,7 +30,7 @@ function isActive(pathname: string, href: string, exact?: boolean) {
 }
 
 const navLinkClass =
-  "font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] uppercase no-underline"
+  "font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] no-underline"
 
 export function AccountShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()

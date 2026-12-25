@@ -34,7 +34,7 @@ export function JournalSubscribe() {
 
   return (
     <div className="border-t border-[#CDCDCD] pt-[clamp(2em,4vw,3.5em)]">
-      <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
+      <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207]">
         The journal, by email
       </p>
       <p className="mt-[0.75em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">

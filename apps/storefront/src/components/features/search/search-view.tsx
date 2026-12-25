@@ -115,7 +115,7 @@ export function SearchView({ regionId }: { regionId?: string }) {
                 aria-expanded={filtersOpen}
                 aria-controls="search-filters"
                 onClick={() => setFiltersOpen((open) => !open)}
-                className="flex min-h-11 w-full cursor-pointer items-center justify-between border-x-0 border-y border-[#CDCDCD] bg-transparent px-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207] uppercase lg:hidden"
+                className="flex min-h-11 w-full cursor-pointer items-center justify-between border-x-0 border-y border-[#CDCDCD] bg-transparent px-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207] lg:hidden"
               >
                 {activeFilters ? `Filters (${activeFilters})` : "Filters"}
                 <ChevronDown
@@ -133,7 +133,7 @@ export function SearchView({ regionId }: { regionId?: string }) {
               >
                 {facetGroups.map(([attr, values]) => (
                   <section key={attr} className="border-b border-[#CDCDCD] py-[1.25em]">
-                    <h2 className="m-0 mb-[0.9em] font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-[#331207] uppercase">
+                    <h2 className="m-0 mb-[0.9em] font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-[#331207]">
                       {FACET_LABELS[attr] ?? attr}
                     </h2>
                     <ul className="m-0 flex list-none flex-col gap-[0.75em] p-0">

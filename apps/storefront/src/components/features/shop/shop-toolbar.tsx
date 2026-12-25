@@ -58,18 +58,22 @@ export function ShopFilterBanner({ category }: { category: CategoryKey | null })
         sizes="(min-width: 1024px) 85em, 100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-[#331207]/60 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#331207]/70 sm:via-[#331207]/35 sm:to-transparent" />
-      <div className="absolute inset-0 flex flex-col justify-end px-[clamp(1.25rem,3vw,2.5em)] py-[clamp(1.25rem,3vw,2em)]">
-        <p className="m-0 font-outfit text-[0.875em] tracking-[0.14em] text-[#F2F1EF]/80 uppercase">
-          {cfg?.label ?? "Collection"}
-        </p>
-        <h1 className="mt-[0.35em] m-0 max-w-[18em] font-outfit text-[clamp(1.5rem,3.5vw,2.25em)] leading-[1.15] font-normal tracking-[-0.03em] text-[#F2F1EF] text-balance">
-          {cfg?.headline ?? "The collection"}
-        </h1>
-        <p className="mt-[0.5em] m-0 max-w-[32em] font-outfit text-[0.9375em] leading-[1.45] font-light tracking-[-0.02em] text-[#F2F1EF]/80 text-pretty">
-          {cfg?.description ?? "Handcrafted trophies, awards, and engraved plaques."}
-        </p>
-      </div>
+      {cfg ? (
+        <>
+          <div className="absolute inset-0 bg-[#331207]/60 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#331207]/70 sm:via-[#331207]/35 sm:to-transparent" />
+          <div className="absolute inset-0 flex flex-col justify-end px-[clamp(1.25rem,3vw,2.5em)] py-[clamp(1.25rem,3vw,2em)]">
+            <p className="m-0 font-sans text-[0.875em] tracking-[-0.02em] text-[#F6EFE4]/80">
+              {cfg.label}
+            </p>
+            <h1 className="mt-[0.35em] m-0 max-w-[18em] font-sans text-[clamp(1.5rem,3.5vw,2.25em)] leading-[1.15] font-normal tracking-[-0.03em] text-[#F6EFE4] text-balance">
+              {cfg.headline}
+            </h1>
+            <p className="mt-[0.5em] m-0 max-w-[32em] font-sans text-[0.9375em] leading-[1.45] font-normal tracking-[-0.02em] text-[#F6EFE4]/80 text-pretty">
+              {cfg.description}
+            </p>
+          </div>
+        </>
+      ) : null}
     </div>
   )
 }
@@ -109,7 +113,7 @@ export function ShopToolbar({
         type="button"
         aria-pressed={filtersOpen}
         onClick={onToggleFilters}
-        className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
+        className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207]"
       >
         {filtersOpen ? SHOP_HIDE_FILTERS_LABEL : SHOP_FILTER_LABEL}
       </button>
@@ -146,7 +150,7 @@ export function ShopToolbar({
           type="button"
           aria-expanded={sortOpen}
           aria-haspopup="listbox"
-          className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
+          className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207]"
           onClick={onToggleSort}
         >
           {active?.label ?? "Newest"}
@@ -179,7 +183,7 @@ export function ShopToolbar({
         ) : null}
       </div>
 
-      <p className="m-0 w-full font-outfit text-[0.8125em] tracking-[0.08em] text-[#6B635C] uppercase sm:ml-auto sm:w-auto">
+      <p className="m-0 w-full font-outfit text-[0.8125em] tracking-[-0.02em] text-[#6B635C] sm:ml-auto sm:w-auto">
         Showing {showingFrom}–{showingTo} of {total} results
       </p>
     </div>
@@ -213,7 +217,7 @@ export function ShopModeToolbar({
         type="button"
         aria-pressed={filtersOpen}
         onClick={onToggleFilters}
-        className="relative z-10 inline-flex min-h-6 shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
+        className="relative z-10 inline-flex min-h-6 shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207]"
       >
         {filtersOpen ? SHOP_HIDE_FILTERS_LABEL : SHOP_FILTER_LABEL}
       </button>
@@ -270,7 +274,7 @@ export function ShopModeToolbar({
             aria-expanded={sortOpen}
             aria-haspopup="listbox"
             tabIndex={filtersOpen ? 0 : -1}
-            className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
+            className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207]"
             onClick={onToggleSort}
           >
             {active?.label ?? "Newest"}
@@ -303,7 +307,7 @@ export function ShopModeToolbar({
           ) : null}
         </div>
 
-        <p className="m-0 font-outfit text-[0.8125em] tracking-[0.08em] text-[#6B635C] uppercase max-lg:hidden">
+        <p className="m-0 font-outfit text-[0.8125em] tracking-[-0.02em] text-[#6B635C] max-lg:hidden">
           Showing {showingFrom}–{showingTo} of {total} results
         </p>
         </div>
@@ -323,7 +327,7 @@ export function ShopBrowseToolbar({
       <button
         type="button"
         onClick={onOpenFilters}
-        className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase sm:relative sm:z-10"
+        className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] sm:relative sm:z-10"
       >
         {SHOP_FILTER_LABEL}
       </button>

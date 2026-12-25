@@ -3,7 +3,7 @@ import { HERO_COPY, HERO_EYEBROW, HERO_HEADLINE_LINES } from "./constants"
 /** Poster headline. Line breaks match the reference stack; the words are the existing tagline. */
 export function HeroHeadline() {
   return (
-    <h1 className="m-0 font-outfit text-[clamp(2.15rem,10.2vw,7.5rem)] leading-[0.84] font-medium tracking-[-0.045em] text-[#F4F1EA] uppercase">
+    <h1 className="m-0 font-outfit text-[clamp(2.15rem,10.2vw,7.5rem)] leading-[0.84] font-medium tracking-[-0.045em] text-[#F4F1EA]">
       {HERO_HEADLINE_LINES.map((line, index) => (
         <span key={line}>
           {index > 0 ? <br /> : null}

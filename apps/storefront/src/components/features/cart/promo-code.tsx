@@ -60,7 +60,7 @@ export function PromoCode() {
               key={appliedCode}
               className="flex items-center gap-2 border border-[#331207]/15 px-2.5 py-1"
             >
-              <span className="font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase">
+              <span className="font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207]">
                 {appliedCode}
               </span>
               <button
@@ -95,7 +95,7 @@ export function PromoCode() {
           type="button"
           disabled={busy}
           onClick={() => void handleApply()}
-          className="shrink-0 rounded-[0.125em] border border-[#331207] px-[1.1em] py-[0.45em] font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase transition-opacity hover:opacity-70 disabled:opacity-50"
+          className="shrink-0 rounded-[var(--radius-control)] border border-[#4A1F1B] px-[1.1em] py-[0.45em] font-sans text-[13px] font-medium tracking-[-0.02em] text-[#4A1F1B] transition-colors hover:bg-[#4A1F1B] hover:text-[#F6EFE4] disabled:opacity-50"
         >
           Apply
         </button>

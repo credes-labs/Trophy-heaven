@@ -39,7 +39,7 @@ export type CategoryPageClientProps = {
   initialProducts: HttpTypes.StoreProduct[]
   initialCount: number
   parentCategoryId: string | null
-  /** Subcategory name → Medusa category id */
+  /** Subcategory name Medusa category id */
   subcategoryIds: Record<string, string>
   regionId?: string
   /** Overrides the story CTA href (e.g. resolved customizer product link) */
@@ -288,7 +288,7 @@ export function CategoryPageClient({
                 <div className="absolute inset-0 bg-gradient-to-t from-walnut/30 to-transparent" />
               </div>
               <div className="md:col-span-2">
-                <p className="m-0 text-[11px] font-normal tracking-[0.04em] text-[#331207]/60 uppercase">
+                <p className="m-0 text-[11px] font-normal tracking-[0.04em] text-[#331207]/60">
                   {config.story.eyebrow}
                 </p>
                 <h2 className="mt-2 font-outfit text-3xl font-normal tracking-[-0.03em] whitespace-pre-line text-balance text-[#331207]">
@@ -307,7 +307,7 @@ export function CategoryPageClient({
                 </ul>
                 <Link
                   href={storyCtaHref ?? config.story.ctaHref}
-                  className="mt-6 inline-flex h-14 w-full max-w-[22rem] items-center justify-center border border-[#331207]/35 text-[11px] font-medium tracking-[0.06em] text-[#331207] uppercase transition-colors hover:bg-[#331207] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+                  className="mt-6 inline-flex h-[3.25rem] w-full max-w-[22rem] items-center justify-center rounded-[var(--radius-control)] border-0 bg-maroon px-6 text-[15px] font-medium text-[#F6EFE4] transition-colors hover:bg-[#8A2D25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                 >
                   {config.story.ctaLabel}
                 </Link>
@@ -337,7 +337,7 @@ export function CategoryPageClient({
                   variant="outline"
                   loading={loading}
                   onClick={loadMore}
-                  className="min-h-11 rounded-full border-0 bg-[#331207] text-[#F2F1EF] hover:bg-[#331207]"
+                  className="min-h-11 rounded-[var(--radius-control)] border-0 bg-maroon text-[#F6EFE4] hover:bg-[#8A2D25]"
                 >
                   Show more ({remaining} remaining)
                 </Button>

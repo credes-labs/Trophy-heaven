@@ -24,7 +24,7 @@ export function ArtworkPlacement({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="m-0 font-outfit text-[0.6875em] font-medium tracking-[0.14em] text-[#331207] uppercase">Artwork</p>
+      <p className="m-0 font-outfit text-[0.6875em] font-medium tracking-[-0.02em] text-[#331207]">Artwork</p>
       <div role="radiogroup" aria-label="Artwork placement" className="flex gap-2.5">
         {ARTWORKS.map((option) => {
           const on = option.id === value

@@ -8,7 +8,7 @@ export function HeroCrest() {
       aria-hidden
       className="pointer-events-none absolute top-[96px] left-0 z-[1] flex h-[682px] w-[688px] items-center overflow-hidden"
     >
-      <span className="-ml-[12%] font-serif text-[760px] leading-none font-semibold text-[#F2F1EF]/25 mix-blend-luminosity select-none">
+      <span className="-ml-[12%] font-sans text-[760px] leading-none font-semibold text-[#F2F1EF]/25 mix-blend-luminosity select-none">
         T
       </span>
     </div>

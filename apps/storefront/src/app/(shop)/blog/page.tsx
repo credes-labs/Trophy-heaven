@@ -111,27 +111,27 @@ export default async function BlogPage({ searchParams }: Props) {
                 {page > 1 ? (
                   <Link
                     href={hrefFor({ page: page - 1 })}
-                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]"
+                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em]"
                   >
                     Previous
                   </Link>
                 ) : (
-                  <span className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                  <span className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#6B635C]">
                     Previous
                   </span>
                 )}
-                <span className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                <span className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
                   {page} / {totalPages}
                 </span>
                 {page < totalPages ? (
                   <Link
                     href={hrefFor({ page: page + 1 })}
-                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]"
+                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em]"
                   >
                     Next
                   </Link>
                 ) : (
-                  <span className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                  <span className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#6B635C]">
                     Next
                   </span>
                 )}
@@ -157,7 +157,7 @@ function CategoryFilter({
     <Link
       href={href}
       className={cn(
-        "font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] uppercase no-underline",
+        "font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] no-underline",
         active ? "text-[#331207] underline underline-offset-[0.2em]" : "text-[#6B635C] hover:text-[#331207]"
       )}
     >

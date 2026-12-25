@@ -20,7 +20,7 @@ function FileRows({
   if (!files.length) return null
   return (
     <div>
-      <p className="m-0 font-outfit text-[0.6875em] tracking-[0.12em] text-[#6B635C] uppercase tabular-nums">
+      <p className="m-0 font-outfit text-[0.6875em] tracking-[-0.02em] text-[#6B635C] tabular-nums">
         {title}
       </p>
       <ul className="mt-1.5 m-0 flex list-none flex-col gap-1 p-0">
@@ -144,7 +144,7 @@ export function OrderDocumentsButton({ docs }: { docs: OrderDocuments }) {
         onClick={() => inputRef.current?.click()}
         disabled={!docs.ready || docs.busy}
         title="Images, one per trophy. PDFs, Word and Excel files for the whole order."
-        className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[0.125em] border border-[#331207]/25 px-3 font-outfit text-[0.6875em] tracking-[0.12em] text-[#331207] uppercase transition-colors hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
+        className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[0.125em] border border-[#331207]/25 px-3 font-outfit text-[0.6875em] tracking-[-0.02em] text-[#331207] transition-colors hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
       >
         <Upload className="size-3.5" strokeWidth={1.5} aria-hidden />
         {docs.busy ? "Uploading…" : "Upload designs"}

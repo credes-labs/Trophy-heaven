@@ -1169,7 +1169,7 @@ export function LayoutStage({ className }: { className?: string }) {
       </div>
 
       <div className="absolute inset-x-0 bottom-[0.75em] flex items-center justify-between gap-3 px-[1em] sm:px-[1.25em]">
-        <p className="m-0 hidden font-outfit text-[0.75em] tracking-[0.08em] text-[#6B635C] uppercase sm:block">
+        <p className="m-0 hidden font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] sm:block">
           {editor.plaque && artworkOnWood(editor.plaque)
             ? "Photo is engraved across the wood"
             : "Engraving stays inside the dashed area"}
@@ -1196,7 +1196,7 @@ export function LayoutStage({ className }: { className?: string }) {
           <button
             type="button"
             onClick={() => editor.validate()}
-            className="h-[2.5em] rounded-full border border-[#331207]/15 bg-white/85 px-[1em] font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase backdrop-blur-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+            className="h-[2.5em] rounded-full border border-[#331207]/15 bg-white/85 px-[1em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] backdrop-blur-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           >
             Validate
           </button>
@@ -1277,7 +1277,7 @@ function PhotoEngraveControls({ params }: { params: EngraveParams }) {
               disabled={!params.enabled}
               onClick={() => editor.setEngrave({ style: s.id })}
               className={cn(
-                "h-[2.3em] flex-1 rounded-full border font-outfit text-[0.75em] tracking-[0.06em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+                "h-[2.3em] flex-1 rounded-full border font-outfit text-[0.75em] tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                 on
                   ? "border-[#331207] bg-[#331207] text-[#F2F1EF]"
                   : "border-[#331207]/20 text-[#331207] hover:bg-[#331207]/5"
@@ -1332,9 +1332,9 @@ const LAYERS_PER_PAGE = 3
 const smallButton =
   "flex size-[2.25em] shrink-0 items-center justify-center rounded-full border border-[#331207]/20 text-[#331207] hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 const groupLabel =
-  "m-0 font-outfit text-[0.6875em] font-medium tracking-[0.14em] text-[#331207] uppercase"
+  "m-0 font-outfit text-[0.6875em] font-medium tracking-[-0.02em] text-[#331207]"
 const pillButton =
-  "relative flex h-[2.5em] flex-1 items-center justify-center gap-[0.5em] rounded-full border border-[#331207]/25 font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase transition-colors hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+  "relative flex h-[2.5em] flex-1 items-center justify-center gap-[0.5em] rounded-full border border-[#331207]/25 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] transition-colors hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 /** Text, logo and layer tools — sized to sit in the panel without scrolling. */
 export function LayoutComposePanel() {

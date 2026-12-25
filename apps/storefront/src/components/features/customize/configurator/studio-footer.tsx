@@ -62,7 +62,7 @@ export function StudioFooter({
           onClick={onAdd}
           disabled={disabled}
           loading={loading}
-          className="h-12 min-w-[9.5rem] shrink-0 rounded-full px-6 font-outfit text-[14px] tracking-[0.02em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11"
+          className="h-12 min-w-[9.5rem] shrink-0 px-6 text-[15px] tracking-[-0.02em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11"
           style={{ backgroundColor: "var(--color-maroon)", color: "#FFFFFF" }}
         >
           {label}

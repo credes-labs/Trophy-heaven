@@ -26,7 +26,7 @@ export default function NotFound() {
           <EditorialCtaLink href="/shop">Shop the collection</EditorialCtaLink>
           <Link
             href="/"
-            className="font-outfit text-[1.125em] uppercase underline underline-offset-[0.15em] text-[#331207]"
+            className="font-outfit text-[1.125em] underline underline-offset-[0.15em] text-[#331207]"
           >
             Back home
           </Link>

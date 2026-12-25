@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { EditorialEyebrow } from "@/components/layout/editorial/editorial-eyebrow"
 import { EditorialFrame, EditorialShell } from "@/components/layout/editorial/editorial-shell"
-import { EditorialCtaLink, EditorialTextLink } from "@/components/layout/editorial/editorial-cta"
+import { EditorialCtaLink } from "@/components/layout/editorial/editorial-cta"
 import { EditorialWatermark } from "@/components/layout/editorial/editorial-watermark"
 import { BRAND, BRAND_STATS } from "@/lib/brand-facts"
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
                 ceremonies, teams, and achievements that deserve permanence.
               </p>
               <div className="mt-[2em]">
-                <EditorialTextLink href="/shop">Shop the collection →</EditorialTextLink>
+                <EditorialCtaLink href="/shop">Shop the collection</EditorialCtaLink>
               </div>
             </div>
 
@@ -128,7 +128,7 @@ export default function AboutPage() {
 
       <section id="sustainability" className="scroll-mt-[7rem] border-b border-[#331207]/10">
         <EditorialFrame className="pt-[clamp(2.5rem,5vw,4.25em)] pb-[clamp(2.5rem,5vw,4.25em)]">
-          <p className="m-0 font-outfit text-[clamp(0.875em,1.39vw,1.25em)] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase">
+          <p className="m-0 font-outfit text-[clamp(0.875em,1.39vw,1.25em)] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207]">
             //Materials
           </p>
           <div className="mt-[1.5em] grid grid-cols-1 gap-[2em] lg:grid-cols-12">
@@ -161,7 +161,7 @@ export default function AboutPage() {
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              <h3 className="mt-[1em] m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
+              <h3 className="mt-[1em] m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#331207]">
                 {item.title}
               </h3>
               <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">

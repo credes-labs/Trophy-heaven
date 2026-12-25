@@ -58,7 +58,7 @@ export function CartDrawer() {
       />
       <aside className="absolute right-0 top-0 flex h-full w-full max-w-[26rem] flex-col bg-white text-[#331207] shadow-xl">
         <div className="flex items-center justify-between border-b border-[#331207]/12 px-5 py-4">
-          <h2 className="m-0 font-outfit text-[1.125em] font-normal tracking-[0.14em] text-balance uppercase">
+          <h2 className="m-0 font-outfit text-[1.125em] font-normal tracking-[-0.02em] text-balance">
             Your cart
           </h2>
           <div className="flex items-center gap-1">
@@ -204,7 +204,7 @@ export function CartDrawer() {
           <Link
             href="/cart"
             onClick={() => setDrawerOpen(false)}
-            className="mt-[0.85em] block text-center font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase no-underline hover:text-[#331207]"
+            className="mt-[0.85em] block text-center font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] no-underline hover:text-[#331207]"
           >
             View full cart
           </Link>

@@ -50,7 +50,7 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
         <div className="mx-auto grid max-w-7xl grid-cols-4 gap-8 px-6 py-8">
           {/* Col 1: Categories */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-balance text-[#6B635C]">
+            <h3 className="text-xs font-semibold tracking-wider text-balance text-[#6B635C]">
               Categories
             </h3>
             <ul className="mt-4 space-y-1">
@@ -89,7 +89,7 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
                   href="/shop"
                   className="mt-2 inline-flex items-center gap-1 px-2 text-sm font-medium text-gold-dark transition-colors hover:text-gold-dark/80"
                 >
-                  View all →
+                  View all
                 </Link>
               </li>
             </ul>
@@ -97,7 +97,7 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
 
           {/* Col 2: Trophies */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-balance text-[#6B635C]">
+            <h3 className="text-xs font-semibold tracking-wider text-balance text-[#6B635C]">
               Trophies
             </h3>
             <ul className="mt-4 space-y-1">
@@ -116,7 +116,7 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
 
           {/* Col 3: By material */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-balance text-[#6B635C]">
+            <h3 className="text-xs font-semibold tracking-wider text-balance text-[#6B635C]">
               By material
             </h3>
             <ul className="mt-4 space-y-1">
@@ -135,7 +135,7 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
 
           {/* Col 4: Featured */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-balance text-[#6B635C]">
+            <h3 className="text-xs font-semibold tracking-wider text-balance text-[#6B635C]">
               Featured
             </h3>
             <div className="mt-4 space-y-4">

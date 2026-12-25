@@ -107,7 +107,7 @@ export function DesignUploadButton({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled || busy}
-          className="inline-flex items-center gap-1.5 font-outfit text-[0.75em] tracking-[0.06em] text-[#331207] uppercase underline-offset-[0.2em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] underline-offset-[0.2em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
         >
           <Upload className="size-3.5" strokeWidth={1.5} aria-hidden />
           {busy ? "Uploading…" : (children ?? label)}

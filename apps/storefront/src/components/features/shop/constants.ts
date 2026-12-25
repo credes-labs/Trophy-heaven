@@ -2,10 +2,10 @@
 
 export const SHOP_RECENT_HEADING = "Recent pieces"
 export const SHOP_LOAD_MORE = "Load more"
-export const SHOP_FILTER_LABEL = "filter"
-export const SHOP_HIDE_FILTERS_LABEL = "hide filters"
+export const SHOP_FILTER_LABEL = "Filter"
+export const SHOP_HIDE_FILTERS_LABEL = "Hide filters"
 export const SHOP_PAGE_SIZE = 12
-export const SHOP_CLEAR_LABEL = "clear filters"
+export const SHOP_CLEAR_LABEL = "Clear filters"
 
 export const SHOP_FEATURED_FALLBACK = [
   {

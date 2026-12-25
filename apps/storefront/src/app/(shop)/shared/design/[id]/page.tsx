@@ -62,7 +62,7 @@ export default async function SharedDesignPage({
       <EditorialFrame>
         {design ? (
           <div className="border border-[#331207]/10 p-[1.5em] max-w-[36em]">
-            <p className="m-0 font-outfit text-[0.875em] uppercase tracking-wide text-[#6B635C]">
+            <p className="m-0 font-outfit text-[0.875em] tracking-wide text-[#6B635C]">
               Status · {design.status ?? "shared"}
             </p>
             <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.5] text-[#331207]/75">
@@ -71,21 +71,21 @@ export default async function SharedDesignPage({
             {design.product_id ? (
               <Link
                 href={`/customize/${design.product_id}/2d`}
-                className="mt-[1.5em] inline-block font-outfit text-[0.875em] uppercase underline text-[#331207]"
+                className="mt-[1.5em] inline-block font-outfit text-[0.875em] underline text-[#331207]"
               >
                 Open related product studio
               </Link>
             ) : (
               <Link
                 href="/customize"
-                className="mt-[1.5em] inline-block font-outfit text-[0.875em] uppercase underline text-[#331207]"
+                className="mt-[1.5em] inline-block font-outfit text-[0.875em] underline text-[#331207]"
               >
                 Visit the design studio
               </Link>
             )}
           </div>
         ) : (
-          <Link href="/contact" className="font-outfit text-[1em] uppercase underline text-[#331207]">
+          <Link href="/contact" className="font-outfit text-[1em] underline text-[#331207]">
             Contact support
           </Link>
         )}

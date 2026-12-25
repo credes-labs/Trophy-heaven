@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-26 - Consistent type, buttons, and colours
+The storefront uses Urbanist everywhere except the Playfair homepage hero headline, sentence-case titles and buttons, and 7px maroon primary actions. Header uppercase, `//` kickers, About 40+ and 5k+, and The Trophy Heaven Journal stay. → L2 WP-139 · [L3/090](L3/090-unslop-type-button-colour.md)
+
 ## 2026-12-25 - Design skills kept as instructions only
 The design skills stay in the repo as readable Markdown. Full upstream clones, photo libraries, scripts, and the duplicate Impeccable tree are removed so the storefront pull request stays reviewable. → L2 WP-138 · [L3/089](L3/089-skill-instructions-only.md)
 

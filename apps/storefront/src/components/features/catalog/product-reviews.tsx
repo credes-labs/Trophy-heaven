@@ -310,7 +310,7 @@ export function ProductReviews({ productId }: { productId: string }) {
                 <li key={review.id} className="flex gap-[0.85em] border-b border-[#331207]/10 pb-[1.5em] last:border-0 last:pb-0">
                   <span
                     aria-hidden
-                    className="flex size-[2.5em] shrink-0 items-center justify-center rounded-full bg-[#D9D9D9] font-outfit text-[0.75em] tracking-[0.06em] text-[#331207]"
+                    className="flex size-[2.5em] shrink-0 items-center justify-center rounded-full bg-[#D9D9D9] font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207]"
                   >
                     {reviewInitial(review.title)}
                   </span>

@@ -45,7 +45,7 @@ export default function ContactPage() {
             <ContactForm />
           </div>
           <aside className="lg:col-span-5">
-            <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
+            <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207]">
               Bangalore
             </p>
             <address className="mt-[1.25em] not-italic">

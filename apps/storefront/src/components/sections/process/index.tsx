@@ -36,7 +36,7 @@ export function ProcessSection() {
       <ol className="mt-[clamp(1.75em,3.5vw,3em)] m-0 grid list-none grid-cols-1 gap-[1.25em] p-0 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((step) => (
           <li key={step.n} className="border-t border-[#331207] pt-[1em]">
-            <p className="m-0 font-outfit text-[0.75em] uppercase tracking-[0.14em] text-[#6B635C]">
+            <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
               {step.n}
             </p>
             <h3 className="mt-[0.75em] m-0 font-outfit text-[1.25em] font-normal tracking-[-0.02em] text-balance">

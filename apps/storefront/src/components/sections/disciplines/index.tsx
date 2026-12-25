@@ -69,7 +69,7 @@ export async function DisciplinesSection() {
                 className="flex h-full flex-col border border-[#331207]/10 p-[1.5em] transition-colors group-hover:border-[#331207]/30"
                 style={{ borderTopWidth: "0.25em", borderTopColor: ACCENTS[key] }}
               >
-                <p className="m-0 font-outfit text-[0.75em] uppercase tracking-[0.12em] text-[#6B635C]">
+                <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
                   {copy.label}
                   {count > 0 ? ` · ${count}` : ""}
                 </p>
@@ -79,7 +79,7 @@ export async function DisciplinesSection() {
                 <p className="mt-[0.75em] m-0 flex-1 font-outfit text-[1em] leading-[1.45] tracking-[-0.02em] text-pretty text-[#331207]/70">
                   {copy.body}
                 </p>
-                <span className="mt-[1.25em] font-outfit text-[0.875em] uppercase tracking-wide text-[#331207] underline underline-offset-[0.15em]">
+                <span className="mt-[1.25em] font-outfit text-[0.875em] tracking-wide text-[#331207] underline underline-offset-[0.15em]">
                   Shop {copy.label.toLowerCase()}
                 </span>
               </article>

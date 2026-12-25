@@ -39,7 +39,7 @@ export default function CorporatePage() {
               </p>
               <div className="mt-[2em] flex flex-col items-start gap-[1.25em]">
                 <EditorialCtaLink href="/corporate/bulk">Start a bulk order</EditorialCtaLink>
-                <EditorialTextLink href="/account/corporate">Corporate dashboard →</EditorialTextLink>
+                <EditorialTextLink href="/account/corporate">Corporate dashboard</EditorialTextLink>
               </div>
             </div>
             <div className="relative aspect-[5/4] w-full overflow-hidden rounded-[0.125em] bg-[#D9D9D9] lg:aspect-[6/5]">
@@ -63,7 +63,7 @@ export default function CorporatePage() {
         <div className="mt-[clamp(2em,4vw,3.5em)] grid grid-cols-1 gap-x-[3em] gap-y-[2.25em] sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((item) => (
             <div key={item.title}>
-              <h3 className="m-0 font-outfit text-[1.25em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
+              <h3 className="m-0 font-outfit text-[1.25em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#331207]">
                 {item.title}
               </h3>
               <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">

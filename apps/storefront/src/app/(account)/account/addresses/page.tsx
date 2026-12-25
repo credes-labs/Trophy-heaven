@@ -111,7 +111,7 @@ export default function AddressesPage() {
   }
 
   const textBtn =
-    "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase underline underline-offset-[0.15em]"
+    "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] underline underline-offset-[0.15em]"
 
   return (
     <div>
@@ -154,7 +154,7 @@ export default function AddressesPage() {
             return (
               <li key={address.id} className="border-b border-[#CDCDCD] py-[1.25em]">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-[1em] gap-y-[0.35em]">
-                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] uppercase">
+                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207]">
                     {label}
                     {address.is_default_shipping ? " · Default" : ""}
                   </p>

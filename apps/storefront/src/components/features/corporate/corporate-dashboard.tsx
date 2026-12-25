@@ -148,21 +148,21 @@ export function CorporateDashboard() {
           <h2 className="m-0 font-outfit text-[1.75em] leading-[1.2] font-normal tracking-[-0.03em] text-balance text-[#331207]">
             {profile.company_name}
           </h2>
-          <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">
+          <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
             {profile.is_verified ? "Verified" : "Pending verification"}
           </p>
         </div>
         <dl className="mt-[1.25em] grid gap-[1.25em] font-outfit text-[1em] tracking-[-0.02em] sm:grid-cols-3">
           <div>
-            <dt className="text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">GST / Tax ID</dt>
+            <dt className="text-[0.75em] tracking-[-0.02em] text-[#6B635C]">GST / Tax ID</dt>
             <dd className="mt-[0.25em] m-0">{profile.tax_id}</dd>
           </div>
           <div>
-            <dt className="text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">Payment terms</dt>
-            <dd className="mt-[0.25em] m-0 uppercase">{profile.payment_terms.replace("_", " ")}</dd>
+            <dt className="text-[0.75em] tracking-[-0.02em] text-[#6B635C]">Payment terms</dt>
+            <dd className="mt-[0.25em] m-0">{profile.payment_terms.replace("_", " ")}</dd>
           </div>
           <div>
-            <dt className="text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">Credit limit</dt>
+            <dt className="text-[0.75em] tracking-[-0.02em] text-[#6B635C]">Credit limit</dt>
             <dd className="mt-[0.25em] m-0 tabular-nums">{formatMoney(profile.credit_limit, "inr")}</dd>
           </div>
         </dl>
@@ -185,7 +185,7 @@ export function CorporateDashboard() {
               className="flex flex-wrap items-baseline justify-between gap-[0.75em] border-b border-[#CDCDCD] py-[0.85em]"
             >
               <span>{m.email}</span>
-              <span className="font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">
+              <span className="font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
                 {m.role} · {m.status}
               </span>
             </li>

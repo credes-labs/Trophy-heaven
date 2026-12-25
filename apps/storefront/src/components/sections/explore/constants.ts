@@ -5,16 +5,16 @@ export const EXPLORE_HEADLINE = "Explore the collection"
 export const EXPLORE_BODY =
   "Figure awards, statuettes, and engraved plaques from one Bengaluru workshop. Filter by collection, price, and finish."
 
-export const EXPLORE_FILTER_LABEL = "filter"
-export const EXPLORE_SORT_LABEL = "sort by"
-export const EXPLORE_CLEAR_LABEL = "clear filters"
+export const EXPLORE_FILTER_LABEL = "Filter"
+export const EXPLORE_SORT_LABEL = "Sort by"
+export const EXPLORE_CLEAR_LABEL = "Clear filters"
 
 export const EXPLORE_FILTERS = [
-  { id: "category", label: "category" },
-  { id: "price", label: "price" },
+  { id: "category", label: "Category" },
+  { id: "price", label: "Price" },
   { id: "color", label: "Colors" },
-  { id: "brand", label: "brand" },
-  { id: "rating", label: "rating" },
+  { id: "brand", label: "Brand" },
+  { id: "rating", label: "Rating" },
 ] as const
 
 export type ExploreFilterId = (typeof EXPLORE_FILTERS)[number]["id"]

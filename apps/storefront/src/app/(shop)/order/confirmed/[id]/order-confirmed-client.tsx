@@ -78,10 +78,10 @@ export function OrderConfirmedClient({ id }: { id: string }) {
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/15">
           <CheckCircle2 className="h-9 w-9 text-success" aria-hidden />
         </div>
-        <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-trophy">
+        <p className="mt-6 text-xs font-semibold tracking-widest text-trophy">
           Order confirmed
         </p>
-        <h1 className="mt-2 text-balance font-serif text-3xl font-semibold">Thank you for your order</h1>
+        <h1 className="mt-2 text-balance font-sans text-3xl font-medium">Thank you for your order</h1>
         <p className="mx-auto mt-3 max-w-[68ch] text-pretty text-muted-foreground">
           Your order has been placed and a confirmation email is on its way. Sign in to view full
           order details and tracking.
@@ -107,10 +107,10 @@ export function OrderConfirmedClient({ id }: { id: string }) {
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/15">
           <CheckCircle2 className="h-9 w-9 text-success" aria-hidden />
         </div>
-        <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-trophy">
+        <p className="mt-6 text-xs font-semibold tracking-widest text-trophy">
           Order confirmed
         </p>
-        <h1 className="mt-2 text-balance font-serif text-3xl font-semibold">Thank you for your order</h1>
+        <h1 className="mt-2 text-balance font-sans text-3xl font-medium">Thank you for your order</h1>
         <p className="mx-auto mt-3 max-w-[68ch] text-pretty text-muted-foreground">
           Order <span className="font-medium text-foreground">{label}</span> · Placed{" "}
           {formatDate(order.created_at)} · A confirmation email is on its way.

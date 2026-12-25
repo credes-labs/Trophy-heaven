@@ -1,6 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Emblem } from "@/components/brand/emblem"
 import {
   HERO_COPY,
@@ -64,14 +63,12 @@ export function PosterHero() {
               className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-[7px] bg-[#F8F0DF] px-6 text-[15px] font-medium text-[#481D1B] transition-colors hover:bg-[#efe4cc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F0DF]"
             >
               {HERO_CTA}
-              <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
             </Link>
             <Link
               href={HERO_CTA_SECONDARY_HREF}
               className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-[7px] border border-[#F8F0DF]/70 bg-transparent px-6 text-[15px] font-medium text-[#F8F0DF] transition-colors hover:bg-[#F8F0DF]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F0DF]"
             >
               {HERO_CTA_SECONDARY}
-              <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden />
             </Link>
           </div>
         </div>

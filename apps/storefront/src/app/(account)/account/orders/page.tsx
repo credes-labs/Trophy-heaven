@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 const textBtn =
-  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
+  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
 
 function orderLabel(order: HttpTypes.StoreOrder) {
   return order.display_id != null ? `#TH-${order.display_id}` : order.id.slice(0, 12)
@@ -131,7 +131,7 @@ export default function OrdersPage() {
               type="button"
               onClick={() => setFilter(f.id)}
               className={cn(
-                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                 filter === f.id
                   ? "text-[#331207] underline underline-offset-[0.2em]"
                   : "text-[#6B635C] hover:text-[#331207]"
@@ -176,7 +176,7 @@ export default function OrdersPage() {
                 <div>
                   <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                     {orderLabel(order)}
-                    <span className="ml-[0.75em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                    <span className="ml-[0.75em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
                       {(order.fulfillment_status || order.status).replaceAll("_", " ")}
                     </span>
                   </p>

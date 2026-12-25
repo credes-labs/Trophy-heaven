@@ -165,7 +165,6 @@ export function ProductActions({ product }: { product: HttpTypes.StoreProduct })
           disabled={!canAdd || loading}
           loading={loading}
           className="pdp-atc"
-          style={{ backgroundColor: "#4A1F1B", color: "#F6EFE4" }}
         >
           {added
             ? "Added"
@@ -220,7 +219,7 @@ export function ProductActions({ product }: { product: HttpTypes.StoreProduct })
         title={product.title}
         slug=""
         path={`/products/${product.handle}`}
-        className="[&_a]:rounded-[0.125em] [&_button]:rounded-[0.125em]"
+        className="[&_a]:rounded-[var(--radius-control)] [&_button]:rounded-[var(--radius-control)]"
       />
 
       <ul className="pdp-trust">

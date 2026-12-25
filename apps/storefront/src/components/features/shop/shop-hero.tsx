@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import type { HttpTypes } from "@medusajs/types"
+import { EditorialCtaLink } from "@/components/layout/editorial/editorial-cta"
 import { localizeImageUrl } from "@/lib/images"
 import { SHOP_FEATURED_FALLBACK } from "./constants"
 
@@ -50,24 +50,12 @@ export function ShopHero({ products }: { products: HttpTypes.StoreProduct[] }) {
     <section className="relative overflow-hidden border-b border-[#331207]/10">
       <div className="mx-auto grid w-full max-w-[90em] items-center gap-[2.5em] px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2.5rem,6vw,5em)] pb-[clamp(2.5rem,6vw,5em)] lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-16 lg:min-h-[32em]">
         <div className="relative z-10 max-w-[28em]">
-          <p
-            aria-hidden
-            className="pointer-events-none absolute -top-8 left-0 font-outfit text-[clamp(4rem,14vw,11rem)] leading-[0.8] font-light tracking-[-0.08em] text-[#331207]/[0.06] select-none"
-          >
-            heaven
-          </p>
-          <h1 className="relative m-0 font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#331207] text-balance">
+          <h1 className="relative m-0 font-sans text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#331207] text-balance">
             {slide.title}
           </h1>
-          <Link
-            href={slide.href}
-            className="mt-[1.75em] inline-flex items-center gap-[0.75em] font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase no-underline transition-opacity hover:opacity-70"
-          >
-            Shop this product
-            <span aria-hidden className="text-[1.25em] leading-none">
-              →
-            </span>
-          </Link>
+          <div className="mt-[1.75em]">
+            <EditorialCtaLink href={slide.href}>Shop this product</EditorialCtaLink>
+          </div>
         </div>
 
         <div className="w-full">
@@ -82,7 +70,7 @@ export function ShopHero({ products }: { products: HttpTypes.StoreProduct[] }) {
             />
           </div>
           {slides.length > 1 ? (
-            <div className="mt-[0.85em] flex items-center justify-end gap-[0.65em] font-outfit text-[0.8125em] tracking-[0.12em] text-[#6B635C] uppercase">
+            <div className="mt-[0.85em] flex items-center justify-end gap-[0.65em] font-sans text-[0.8125em] tracking-[-0.02em] text-[#6B635C]">
               <button
                 type="button"
                 aria-label="Previous featured piece"

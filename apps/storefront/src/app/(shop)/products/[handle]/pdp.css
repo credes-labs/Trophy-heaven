@@ -152,8 +152,7 @@
   background: #ffffff;
   color: #6b635c;
   font-size: 0.75em;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   pointer-events: none;
 }
 
@@ -200,7 +199,6 @@
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.03em;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -259,8 +257,7 @@
   margin: 0;
   color: #331207;
   font-size: 0.8125em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
 }
 
 .pdp-options-rule::before,
@@ -279,7 +276,7 @@
 .pdp-pill {
   padding: 0.5em 1em;
   border: 1px solid rgb(51 18 7 / 0.2);
-  border-radius: 0.125em;
+  border-radius: var(--radius-control);
   background: transparent;
   color: #331207;
   cursor: pointer;
@@ -293,9 +290,9 @@
 }
 
 .pdp-pill.is-active {
-  border-color: #331207;
-  background: #331207;
-  color: #f2f1ef;
+  border-color: var(--color-maroon);
+  background: var(--color-maroon);
+  color: #f6efe4;
 }
 
 .pdp-pill:disabled {
@@ -314,13 +311,13 @@
 
 .pdp-atc {
   min-height: 2.75em;
-  border-radius: 0.125em !important;
+  border-radius: var(--radius-control) !important;
   background: var(--color-maroon) !important;
   color: #f6efe4 !important;
   font-family: inherit;
-  font-size: 0.875em;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.9375em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .pdp-buy-row .pdp-atc {
@@ -341,7 +338,7 @@
   justify-content: center;
   padding: 0;
   border: 1px solid rgb(51 18 7 / 0.2);
-  border-radius: 0.125em;
+  border-radius: var(--radius-control);
   background: transparent;
   color: #331207;
   cursor: pointer;
@@ -362,12 +359,12 @@
   justify-content: center;
   padding: 0 1.25em;
   border: 1px solid rgb(51 18 7 / 0.2);
-  border-radius: 0.125em;
+  border-radius: var(--radius-control);
   color: #331207;
-  font-size: 0.875em;
-  letter-spacing: 0.08em;
+  font-size: 0.9375em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .pdp-customize:hover {
@@ -412,10 +409,9 @@
   padding: 1em 1.25em;
   color: #6b635c;
   font-family: inherit;
-  font-size: 0.8125em;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.9375em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .pdp-tab[data-state="active"] {
@@ -480,17 +476,16 @@
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.03em;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 
 .pdp-related-all {
   flex-shrink: 0;
   color: #6b635c;
-  font-size: 0.8125em;
-  letter-spacing: 0.12em;
+  font-size: 0.9375em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .pdp-related-all:hover {

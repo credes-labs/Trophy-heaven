@@ -1041,7 +1041,7 @@ export function PlaqueConfigurator({
                       type="button"
                       onClick={() => changeMode("2d")}
                       className={cn(
-                        "flex h-11 items-center justify-center gap-2 rounded-full border border-[#331207]/25 font-outfit text-[14px] text-[#331207] transition-colors hover:bg-[#331207]/5",
+                        "flex h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-[#331207]/25 font-sans text-[15px] font-medium text-[#331207] transition-colors hover:bg-[#331207]/5",
                         ringFocus
                       )}
                     >
@@ -1103,7 +1103,7 @@ export function PlaqueConfigurator({
                 onClick={handleSave}
                 disabled={saving || !product}
                 className={cn(
-                  "flex h-12 items-center justify-center rounded-full border border-[#331207]/25 px-4 font-outfit text-[14px] text-[#331207] transition-colors hover:bg-[#331207]/5 disabled:opacity-50 lg:h-11",
+                  "flex h-12 items-center justify-center rounded-[var(--radius-control)] border border-[#331207]/25 px-4 font-sans text-[15px] font-medium text-[#331207] transition-colors hover:bg-[#331207]/5 disabled:opacity-50 lg:h-11",
                   ringFocus
                 )}
               >

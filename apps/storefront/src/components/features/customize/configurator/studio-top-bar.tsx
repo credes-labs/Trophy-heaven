@@ -113,7 +113,7 @@ export function StudioTopBar({
         onClick={() => setDrawerOpen(true)}
         aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
         className={cn(
-          "pointer-events-auto flex h-11 shrink-0 items-center font-outfit text-[12px] leading-none font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2",
+          "pointer-events-auto flex h-11 shrink-0 items-center font-outfit text-[12px] leading-none font-medium tracking-[-0.02em] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2",
           tone === "dark" ? "text-[#F6EFE4] focus-visible:outline-[#F6EFE4]" : "text-[#331207] focus-visible:outline-[#331207]"
         )}
       >

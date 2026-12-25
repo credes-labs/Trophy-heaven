@@ -39,8 +39,8 @@ export function BlogCard({ post, categories = [], featured = false, className }:
                 {post.excerpt}
               </p>
             ) : null}
-            <span className="mt-[1.5em] inline-block font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]">
-              Read →
+            <span className="mt-[1.5em] inline-block font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em]">
+              Read
             </span>
           </div>
         </Link>
@@ -85,7 +85,7 @@ function MetaLine({
   return (
     <p
       className={cn(
-        "m-0 font-outfit text-[0.875em] leading-[1.25em] tracking-[-0.02em] text-[#6B635C] uppercase",
+        "m-0 font-outfit text-[0.875em] leading-[1.25em] tracking-[-0.02em] text-[#6B635C]",
         className
       )}
     >

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
-import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react"
+import { ChevronDown, Search, X } from "lucide-react"
 import { HeroWordmark } from "@/components/sections/hero/hero-wordmark"
 import type { SiteNavItem } from "./constants"
 import { SiteCartControl } from "./site-cart-control"
@@ -149,9 +149,9 @@ export function MobileMenu({
         <div className="shrink-0 border-t border-white/15 pt-[clamp(0.375rem,1.1dvh,0.875rem)] pb-[max(clamp(0.375rem,1.3dvh,1rem),env(safe-area-inset-bottom))]">
           <Link
             href="/customize"
-            className={`flex min-h-[clamp(2.5rem,5.6dvh,3rem)] items-center justify-between rounded-full bg-white px-5 font-outfit text-xs font-medium tracking-[0.1em] text-[#331207] uppercase ${linkFocus}`}
+            className={`flex min-h-[clamp(2.5rem,5.6dvh,3rem)] items-center justify-between rounded-[var(--radius-control)] bg-[#F6EFE4] px-5 font-sans text-sm font-medium tracking-[-0.02em] text-[#331207] ${linkFocus}`}
           >
-            Design a trophy <ArrowUpRight className="size-4" aria-hidden />
+            Design a trophy
           </Link>
         </div>
       </div>
