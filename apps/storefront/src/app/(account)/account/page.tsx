@@ -14,7 +14,7 @@ import { EditorialWatermark } from "@/components/layout/editorial/editorial-wate
 import { Skeleton } from "@/components/ui/skeleton"
 
 const textLink =
-  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 function orderLabel(order: HttpTypes.StoreOrder) {
   return order.display_id != null ? `#TH-${order.display_id}` : order.id.slice(0, 12)
@@ -102,7 +102,7 @@ export default function AccountDashboardPage() {
       <ul className="mt-[2.5em] m-0 grid list-none gap-[1.5em] border-y border-[#CDCDCD] p-0 sm:grid-cols-3">
         {stats.map((stat) => (
           <li key={stat.href} className="py-[1.25em] sm:px-[1em] sm:first:pl-0">
-            <p className="m-0 flex items-center gap-[0.5em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] uppercase">
+            <p className="m-0 flex items-center gap-[0.5em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207]">
               <stat.icon className="size-[1em] text-gold" aria-hidden />
               {stat.label}
             </p>
@@ -203,7 +203,7 @@ export default function AccountDashboardPage() {
                 <p className="mt-[0.75em] m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                   {design.name}
                 </p>
-                <p className="mt-[0.2em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                <p className="mt-[0.2em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
                   {design.mode}
                 </p>
               </li>

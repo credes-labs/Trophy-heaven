@@ -52,7 +52,7 @@ export default function CartPage() {
         >
           &lt; Back
         </button>
-        <h1 className="mt-[0.85em] m-0 font-outfit text-[clamp(2rem,4.5vw,3.25em)] leading-[1.1] font-light tracking-[0.08em] text-balance text-[#331207] uppercase">
+        <h1 className="mt-[0.85em] m-0 font-sans text-[clamp(2rem,4.5vw,3.25em)] leading-[1.1] font-normal tracking-[-0.03em] text-balance text-[#331207]">
           Your cart
         </h1>
 
@@ -67,9 +67,9 @@ export default function CartPage() {
             </p>
             <Link
               href="/shop"
-              className="mt-[1.5em] inline-block font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase no-underline hover:opacity-70"
+              className="mt-[1.5em] inline-flex h-[3.25rem] items-center justify-center rounded-[var(--radius-control)] bg-maroon px-6 font-sans text-[15px] font-medium text-[#F6EFE4] no-underline transition-colors hover:bg-[#8A2D25]"
             >
-              &lt; Continue shopping
+              Continue shopping
             </Link>
             <CartRecommendations items={[]} regionId={cart?.region_id} variant="popular" />
           </>
@@ -101,7 +101,7 @@ export default function CartPage() {
                       type="button"
                       onClick={() => void refresh()}
                       disabled={loading}
-                      className="flex items-center gap-2 self-end font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase transition-opacity hover:opacity-70 disabled:opacity-50"
+                      className="flex items-center gap-2 self-end font-sans text-[13px] font-medium tracking-[-0.02em] text-[#331207] transition-colors hover:text-maroon disabled:opacity-50"
                     >
                       <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
                       Update cart

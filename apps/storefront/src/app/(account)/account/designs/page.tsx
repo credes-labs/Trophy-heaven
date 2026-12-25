@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 const textBtn =
-  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
+  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
 
 type Tab = "all" | "2d" | "3d"
 
@@ -101,7 +101,7 @@ export default function DesignsPage() {
             aria-selected={tab === item.id}
             onClick={() => setTab(item.id)}
             className={cn(
-              "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+              "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
               tab === item.id
                 ? "text-[#331207] underline underline-offset-[0.2em]"
                 : "text-[#6B635C] hover:text-[#331207]"
@@ -144,7 +144,7 @@ export default function DesignsPage() {
               <p className="mt-[0.75em] m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                 {design.name}
               </p>
-              <p className="mt-[0.2em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">
+              <p className="mt-[0.2em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
                 {design.mode} · {design.status}
               </p>
               <div className="mt-[0.75em] flex flex-wrap gap-x-[1.25em] gap-y-[0.5em]">

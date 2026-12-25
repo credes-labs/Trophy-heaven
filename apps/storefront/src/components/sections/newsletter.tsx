@@ -48,7 +48,7 @@ export function Newsletter() {
       >
         <motion.h2
           variants={fadeUp}
-          className="font-serif text-3xl font-semibold text-cream"
+          className="font-sans text-3xl font-semibold text-cream"
         >
           Stay in the Loop
         </motion.h2>
@@ -59,7 +59,7 @@ export function Newsletter() {
         {submitted ? (
           <motion.p
             variants={fadeUp}
-            className="mt-8 font-serif text-xl text-gold"
+            className="mt-8 font-sans text-xl text-gold"
             role="status"
           >
             Thanks! You&apos;re on the list.

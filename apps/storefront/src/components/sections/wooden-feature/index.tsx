@@ -1,6 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { SectionEyebrow } from "@/components/sections/_editorial"
 import { BRAND } from "@/lib/brand-facts"
 
@@ -58,7 +57,6 @@ export function WoodenFeatureSection() {
               className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-[7px] bg-[#F8F0DF] px-6 text-[15px] font-medium text-[#481D1B] transition-colors hover:bg-[#efe4cc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft"
             >
               View the wooden collection
-              <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
             </Link>
           </div>
           <Image

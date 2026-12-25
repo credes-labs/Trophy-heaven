@@ -31,10 +31,10 @@ export function SilverDipFeature() {
     <section aria-labelledby="silver-dip-title" className="border-b border-[#331207]/10">
       <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] py-[clamp(2.5rem,5vw,4.5em)]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <p className="m-0 font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase">
+          <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207]">
             News · New finish
           </p>
-          <p className="m-0 font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase">
+          <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
             A visual story
           </p>
         </div>
@@ -67,7 +67,7 @@ export function SilverDipFeature() {
             </div>
             <Link
               href={`/blog/${SILVER_DIP_SLUG}`}
-              className="inline-flex h-[3em] w-fit items-center border border-[#331207] px-[1.5em] font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase no-underline transition-colors hover:bg-[#331207] hover:text-white"
+              className="inline-flex h-[3.25rem] w-fit items-center rounded-[var(--radius-control)] bg-maroon px-6 font-sans text-[15px] font-medium text-[#F6EFE4] no-underline transition-colors hover:bg-[#8A2D25]"
             >
               Read the story
             </Link>

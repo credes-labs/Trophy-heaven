@@ -106,10 +106,10 @@ export function ExploreSection() {
           />
           <div className="absolute inset-x-0 bottom-0 max-h-[85svh] overflow-y-auto rounded-t-[1em] bg-white px-[1.25em] pt-[1em] pb-[max(1.5em,env(safe-area-inset-bottom))]">
             <div className="mb-[1em] flex items-center justify-between">
-              <p className="m-0 font-outfit text-[1.25em] uppercase tracking-wide">Filters</p>
+              <p className="m-0 font-outfit text-[1.25em] tracking-wide">Filters</p>
               <button
                 type="button"
-                className="min-h-11 border-0 bg-transparent px-2 font-outfit text-[1em] uppercase"
+                className="min-h-11 border-0 bg-transparent px-2 font-outfit text-[1em]"
                 onClick={() => setSheetOpen(false)}
               >
                 Done

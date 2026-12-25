@@ -99,7 +99,7 @@ export function DesignDropzone({
 
   return (
     <div className={cn("min-w-0", className)}>
-      <p className="m-0 block font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase">
+      <p className="m-0 block font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207]">
         {label}
       </p>
       {description ? (
@@ -157,7 +157,7 @@ export function DesignDropzone({
           )}
         >
           <Upload className="size-5 text-[#331207]" strokeWidth={1.5} aria-hidden />
-          <span className="font-outfit text-[0.8125em] font-medium tracking-[0.06em] text-[#331207] uppercase">
+          <span className="font-outfit text-[0.8125em] font-medium tracking-[-0.02em] text-[#331207]">
             {busy ? "Uploading…" : max > 1 ? "Upload files" : "Upload your design"}
           </span>
           <span id={hintId} className="font-outfit text-[0.75em] text-[#6B635C]">

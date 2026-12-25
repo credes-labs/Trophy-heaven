@@ -60,7 +60,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-[1.75em] cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+          className="mt-[1.75em] cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           Send another
         </button>

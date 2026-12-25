@@ -49,9 +49,9 @@ export function ShopPagination({
             aria-current={n === page ? "page" : undefined}
             onClick={() => onPage(n)}
             className={cn(
-              "flex size-[2.5em] cursor-pointer items-center justify-center border bg-transparent font-outfit text-[0.875em] tracking-[0.06em]",
+              "flex size-[2.5em] cursor-pointer items-center justify-center rounded-[var(--radius-control)] border bg-transparent font-sans text-[0.875em] tracking-[-0.02em]",
               n === page
-                ? "border-[#331207] bg-[#331207] text-[#F2F1EF]"
+                ? "border-maroon bg-maroon text-[#F6EFE4]"
                 : "border-[#331207]/15 bg-transparent text-[#6B635C] hover:border-[#331207]/40 hover:text-[#331207]"
             )}
           >
@@ -69,7 +69,7 @@ export function ShopPagination({
         </button>
       </nav>
       {showing ? (
-        <p className="m-0 font-outfit text-[0.8125em] tracking-[0.08em] text-[#6B635C] uppercase">
+        <p className="m-0 font-outfit text-[0.8125em] tracking-[-0.02em] text-[#6B635C]">
           {showing}
         </p>
       ) : null}

@@ -56,7 +56,7 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
               type="button"
               onClick={() => setCategory(cat)}
               className={cn(
-                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                 category === cat
                   ? "text-[#331207] underline underline-offset-[0.2em]"
                   : "text-[#6B635C] hover:text-[#331207]"
@@ -76,9 +76,9 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
                 setCategory("All")
                 setQuery("")
               }}
-              className="cursor-pointer border-0 bg-transparent p-0 font-outfit uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+              className="cursor-pointer border-0 bg-transparent p-0 font-outfit underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             >
-              clear filters
+              Clear filters
             </button>
             .
           </p>
@@ -99,7 +99,7 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
       </div>
 
       <aside className="lg:col-span-4 lg:pt-[0.25em]">
-        <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
+        <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207]">
           Still looking
         </p>
         <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
@@ -108,7 +108,7 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
         </p>
         <div className="mt-[1.75em] flex flex-col items-start gap-[1.25em]">
           <EditorialCtaLink href="/contact">Write to the studio</EditorialCtaLink>
-          <EditorialTextLink href="/corporate">Corporate programs →</EditorialTextLink>
+          <EditorialTextLink href="/corporate">Corporate programs</EditorialTextLink>
         </div>
       </aside>
     </div>

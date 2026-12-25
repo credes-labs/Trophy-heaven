@@ -86,7 +86,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
     <div className="flex max-h-[inherit] flex-col font-outfit text-[#331207]">
       <header className="flex items-start justify-between gap-4 border-b border-[#331207]/12 px-5 py-4 sm:px-6">
         <div>
-          <h2 className="m-0 text-[1.125em] font-normal tracking-[0.1em] uppercase">
+          <h2 className="m-0 text-[1.125em] font-normal tracking-[-0.02em]">
             Match designs to trophies
           </h2>
           <p className="mt-1 m-0 text-[0.8125em] leading-[1.4] text-[#6B635C]">
@@ -104,7 +104,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6">
-        <p className="m-0 text-[0.6875em] tracking-[0.12em] text-[#6B635C] uppercase tabular-nums">
+        <p className="m-0 text-[0.6875em] tracking-[-0.02em] text-[#6B635C] tabular-nums">
           Your designs ({designs.length} of {limit})
         </p>
         <ul className="mt-2 m-0 flex list-none gap-2 overflow-x-auto p-0 pb-2">
@@ -204,7 +204,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="h-11 px-4 text-[0.75em] tracking-[0.12em] text-[#6B635C] uppercase hover:text-[#331207]"
+            className="h-11 px-4 text-[0.75em] tracking-[-0.02em] text-[#6B635C] hover:text-[#331207]"
           >
             Cancel
           </button>
@@ -212,7 +212,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={() => void save()}
             disabled={!canSave}
-            className="h-11 rounded-[0.125em] bg-[#331207] px-6 text-[0.75em] tracking-[0.14em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-85 disabled:opacity-40"
+            className="h-11 rounded-[var(--radius-control)] bg-maroon px-6 text-[15px] font-medium text-[#F6EFE4] transition-colors hover:bg-[#8A2D25] disabled:opacity-40"
           >
             {saving ? "Saving…" : "Save matching"}
           </button>

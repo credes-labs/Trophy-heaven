@@ -68,7 +68,7 @@ export default function TermsPage() {
           <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
             Terms of service
           </h1>
-          <p className="mt-[1em] m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#6B635C] uppercase">
+          <p className="mt-[1em] m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#6B635C]">
             Last updated 15 August 2026
           </p>
           <p className="mt-[1.25em] m-0 font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
@@ -80,7 +80,7 @@ export default function TermsPage() {
           <div className="divide-y divide-[#CDCDCD] border-y border-[#CDCDCD] lg:col-span-8">
             {SECTIONS.map((section, i) => (
               <article key={section.id} id={section.id} className="scroll-mt-28 py-[2em]">
-                <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
+                <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#331207]">
                   {String(i + 1).padStart(2, "0")} / {section.title}
                 </h2>
                 <p className="mt-[0.75em] m-0 max-w-[68ch] font-outfit text-[1em] leading-[1.6] tracking-[-0.02em] text-pretty text-[#331207]/70">
@@ -91,7 +91,7 @@ export default function TermsPage() {
           </div>
           <aside className="lg:col-span-4">
             <nav aria-label="On this page" className="lg:sticky lg:top-28">
-              <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207] uppercase">
+              <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                 Contents
               </p>
               <ul className="mt-[1em] flex flex-col gap-[0.75em]">
@@ -107,7 +107,7 @@ export default function TermsPage() {
                 ))}
               </ul>
               <div className="mt-[2em]">
-                <EditorialTextLink href="/privacy">Privacy policy →</EditorialTextLink>
+                <EditorialTextLink href="/privacy">Privacy policy</EditorialTextLink>
               </div>
             </nav>
           </aside>

@@ -13,7 +13,7 @@ import {
 import { useCartStore } from "@/stores/cart-store"
 
 const textBtn =
-  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 export default function CouponsPage() {
   const [promotions, setPromotions] = useState<StorePromotion[]>([])
@@ -93,7 +93,7 @@ export default function CouponsPage() {
         </p>
       ) : (
         <section className="mt-[2.5em]">
-          <h2 className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-balance text-[#6B635C] uppercase">
+          <h2 className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-balance text-[#6B635C]">
             Active
           </h2>
           <ul className="mt-[0.5em] m-0 list-none p-0">
@@ -101,7 +101,7 @@ export default function CouponsPage() {
               const expires = promotionExpiry(promotion)
               return (
                 <li key={promotion.code} className="border-b border-[#CDCDCD] py-[1.25em]">
-                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] uppercase">
+                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207]">
                     {promotion.code}
                   </p>
                   <p className="mt-[0.4em] m-0 font-outfit text-[1.25em] leading-[1.3] font-light tracking-[-0.02em] text-[#331207]">

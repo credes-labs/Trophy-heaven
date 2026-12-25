@@ -92,8 +92,7 @@
   background: #ffffff;
   color: #6b635c;
   font-size: 0.75em;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
   pointer-events: none;
 }
 

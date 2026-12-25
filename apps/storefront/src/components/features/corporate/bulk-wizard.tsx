@@ -172,7 +172,7 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
           <li
             key={label}
             className={cn(
-              "list-none font-outfit text-[0.875em] leading-[1.25em] tracking-[-0.02em] uppercase",
+              "list-none font-outfit text-[0.875em] leading-[1.25em] tracking-[-0.02em]",
               step === i + 1 ? "text-[#331207] underline underline-offset-[0.2em]" : "text-[#6B635C]"
             )}
           >
@@ -194,7 +194,7 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
               No corporate profile yet — prepaid checkout only.{" "}
               <Link
                 href="/account/corporate"
-                className="text-[#331207] uppercase underline underline-offset-[0.15em]"
+                className="text-[#331207] underline underline-offset-[0.15em]"
               >
                 Create one
               </Link>{" "}
@@ -278,7 +278,7 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
           </div>
 
           {summary ? (
-            <p className="mt-[1.5em] m-0 flex flex-wrap gap-x-[1.75em] font-outfit text-[0.875em] tracking-[-0.02em] uppercase text-[#331207]/70">
+            <p className="mt-[1.5em] m-0 flex flex-wrap gap-x-[1.75em] font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207]/70">
               <span>Total {summary.total}</span>
               <span>Valid {summary.valid}</span>
               <span className={summary.invalid > 0 ? "text-[#8A2D25]" : undefined}>
@@ -292,11 +292,11 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
               <table className="w-full border-y border-[#CDCDCD] text-left font-outfit text-[1em] tracking-[-0.02em]">
                 <thead>
                   <tr className="border-b border-[#CDCDCD]">
-                    <th className="py-[0.85em] pr-[1em] font-normal uppercase">#</th>
-                    <th className="py-[0.85em] pr-[1em] font-normal uppercase">Name</th>
-                    <th className="py-[0.85em] pr-[1em] font-normal uppercase">Designation</th>
-                    <th className="py-[0.85em] pr-[1em] font-normal uppercase">Award</th>
-                    <th className="py-[0.85em] font-normal uppercase">Status</th>
+                    <th className="py-[0.85em] pr-[1em] font-normal">#</th>
+                    <th className="py-[0.85em] pr-[1em] font-normal">Name</th>
+                    <th className="py-[0.85em] pr-[1em] font-normal">Designation</th>
+                    <th className="py-[0.85em] pr-[1em] font-normal">Award</th>
+                    <th className="py-[0.85em] font-normal">Status</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -360,8 +360,8 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
             <EditorialCtaLink href="/checkout">
               {confirmResult.net_terms ? "Checkout on account" : "Go to checkout"}
             </EditorialCtaLink>
-            <EditorialTextLink href="/cart">Review cart →</EditorialTextLink>
-            <EditorialTextLink href="/account/corporate">Corporate dashboard →</EditorialTextLink>
+            <EditorialTextLink href="/cart">Review cart</EditorialTextLink>
+            <EditorialTextLink href="/account/corporate">Corporate dashboard</EditorialTextLink>
           </div>
         </div>
       ) : null}

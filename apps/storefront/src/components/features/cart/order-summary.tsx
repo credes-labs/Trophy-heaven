@@ -32,7 +32,7 @@ export function OrderSummary({
 
   return (
     <aside className="cart-totals">
-      <h2 className="m-0 border-b border-[#331207]/15 pb-[0.65em] font-outfit text-[1.125em] font-normal tracking-[0.14em] text-balance text-[#331207] uppercase">
+      <h2 className="m-0 border-b border-[#331207]/15 pb-[0.65em] font-sans text-[1.125em] font-medium tracking-[-0.02em] text-balance text-[#331207]">
         Cart totals
       </h2>
 
@@ -87,7 +87,7 @@ export function OrderSummary({
       )}
       <Link
         href="/shop"
-        className="mt-[1em] block text-center font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase no-underline transition-colors hover:text-[#331207]"
+        className="mt-[1em] block text-center font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] no-underline transition-colors hover:text-[#331207]"
       >
         &lt; Continue shopping
       </Link>

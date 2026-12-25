@@ -68,7 +68,7 @@ function AccordionSection({
         className="flex w-full cursor-pointer items-center justify-between gap-[1em] border-0 bg-transparent py-[1em] text-left"
         onClick={() => onToggle(id)}
       >
-        <span className="font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
+        <span className="font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207]">
           {summary ?? label}
         </span>
         <ChevronDown
@@ -173,7 +173,7 @@ export function FilterSidebar({
       <div className="flex flex-col border-t border-[#CDCDCD]">
         <AccordionSection
           id="category"
-          label="category"
+          label="Category"
           summary={categorySummary}
           openId={openId}
           onToggle={toggle}
@@ -222,7 +222,7 @@ export function FilterSidebar({
 
         <AccordionSection
           id="price"
-          label="price"
+          label="Price"
           summary={priceSummary}
           openId={openId}
           onToggle={toggle}
@@ -275,7 +275,7 @@ export function FilterSidebar({
 
         <AccordionSection
           id="material"
-          label="material"
+          label="Material"
           summary={filters.material}
           openId={openId}
           onToggle={toggle}
@@ -296,7 +296,7 @@ export function FilterSidebar({
 
         <AccordionSection
           id="availability"
-          label="availability"
+          label="Availability"
           summary={
             filters.inStock || filters.customizable
               ? [filters.inStock ? "In stock" : null, filters.customizable ? "Customizable" : null]

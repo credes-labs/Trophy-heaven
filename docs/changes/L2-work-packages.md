@@ -4,6 +4,10 @@ A paragraph per work package: what, why, key files, verification. Deep detail in
 linked L3 files. Newest first; anchor IDs (WP-NN) are stable — reference them from L1
 and L3.
 
+### WP-139 - Consistent type, buttons, and colours (2026-12-26)
+
+The owner asked to unslop the storefront and make fonts, buttons, and colours consistent. Page titles and primary actions now use sentence case instead of tracked uppercase. Buttons share a 7px radius, maroon fill, cream type, and burgundy hover. Leftover black pills, decorative CTA arrows, and the oversized serif checkout title are gone. Header uppercase, `//` kickers, About 40+ and 5k+, and The Trophy Heaven Journal stay. Studio text controls now share the 7px radius and maroon active state; circular icon buttons and swatches stay round. Key files: `globals.css`, `button.tsx`, `editorial-cta.tsx`, PDP and checkout CSS, shop hero, cart, About, studio catalogue and layout editor. See [L3/090](L3/090-unslop-type-button-colour.md).
+
 ### WP-138 - Design skills kept as instructions only (2026-12-25)
 
 The Quieter Workshop pull request targets `main`, so the earlier design-skill install was part of the diff: about 3,931 files, mostly the Taste Skill tree. The five design skills remain as Markdown instructions and their license files. Scripts, photo libraries, HTML demos, videos, and the duplicate Impeccable copy under `.cursor/skills/` are removed. The storefront layout and the approved copy cleanup are unchanged. Key files: `.agents/skills/`, `.cursor/skills/impeccable`. See [L3/089](L3/089-skill-instructions-only.md).

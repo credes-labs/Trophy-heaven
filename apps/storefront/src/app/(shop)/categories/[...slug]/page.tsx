@@ -104,7 +104,7 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
               </option>
             ))}
           </select>
-          <button className="inline-flex min-h-11 items-center rounded-full border-0 bg-[#331207] px-5 text-sm text-[#F2F1EF]">Apply</button>
+          <button className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] border-0 bg-maroon px-5 text-sm font-medium text-[#F6EFE4] hover:bg-[#8A2D25]">Apply</button>
         </form>
       </div>
 
@@ -114,7 +114,7 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
             <Link
               key={child.id}
               href={hrefForCategoryHandle(child.handle)}
-              className="rounded-full border border-[#331207]/15 px-3 py-1 font-outfit text-xs text-[#331207] hover:bg-white"
+              className="rounded-[var(--radius-control)] border border-[#331207]/15 px-3 py-1 font-sans text-xs text-[#331207] hover:bg-white"
             >
               {child.name}
             </Link>
@@ -136,8 +136,8 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
                 <Link
                   key={n}
                   href={`${path}?page=${n}${order === "-created_at" ? "" : `&order=${encodeURIComponent(order)}`}`}
-                  className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-[#331207]/15 px-3 font-outfit text-sm ${
-                    n === currentPage ? "bg-[#331207] text-[#F2F1EF]" : "text-[#6B635C] hover:text-[#331207]"
+                  className={`inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] border border-[#331207]/15 px-3 font-sans text-sm ${
+                    n === currentPage ? "bg-maroon text-[#F6EFE4]" : "text-[#6B635C] hover:text-[#331207]"
                   }`}
                 >
                   {n}

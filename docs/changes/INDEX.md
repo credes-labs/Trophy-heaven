@@ -17,6 +17,7 @@ that matches how much you need to know.
 
 | # | Title | Layer-2 anchor |
 |---|-------|----------------|
+| 090 | [Consistent type, buttons, and colours](L3/090-unslop-type-button-colour.md) | WP-139 |
 | 089 | [Design skills kept as instructions only](L3/089-skill-instructions-only.md) | WP-138 |
 | 088 | [Quieter Workshop storefront](L3/088-quieter-workshop.md) | WP-137 |
 | 087 | [Storefront cleanup after approval](L3/087-storefront-cleanup-after-approval.md) | WP-136 |

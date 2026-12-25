@@ -46,8 +46,8 @@ export function FeaturedProducts({ products }: { products: HttpTypes.StoreProduc
           viewport={{ once: true, amount: 0.4 }}
         >
           <motion.div variants={fadeUp}>
-            <p className="text-xs font-medium uppercase tracking-widest text-gold-dark">Featured</p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-foreground sm:text-4xl">
+            <p className="text-xs font-medium tracking-widest text-gold-dark">Featured</p>
+            <h2 className="mt-2 font-sans text-3xl font-semibold text-foreground sm:text-4xl">
               Our Collection
             </h2>
           </motion.div>

@@ -104,6 +104,8 @@
   --radius-xl: 1.5rem;
   --radius-2xl: 2rem;
   --radius-full: 9999px;
+  /* Shared control radius. Quieter Workshop buttons already use 7px. */
+  --radius-control: 7px;
 
   /* ── Shadows ── */
 
@@ -147,7 +149,14 @@
   h4,
   h5,
   h6 {
+    font-family: var(--font-sans);
+    color: inherit;
     text-wrap: balance;
+  }
+
+  /* Homepage hero keeps Playfair; every other heading stays Urbanist. */
+  [data-home-hero] h1 {
+    font-family: var(--font-editorial);
   }
 
   p {
@@ -348,8 +357,7 @@
 .blog-prose h3 {
   font-size: 1.25em;
   line-height: 1.25;
-  font-weight: 300;
-  text-transform: uppercase;
+  font-weight: 400;
 }
 
 .blog-prose p {

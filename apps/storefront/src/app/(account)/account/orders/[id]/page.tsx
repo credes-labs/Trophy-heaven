@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 const textLink =
-  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 function orderLabel(order: HttpTypes.StoreOrder) {
   return order.display_id != null ? `#TH-${order.display_id}` : order.id.slice(0, 12)
@@ -67,7 +67,7 @@ function StatusTimeline({ order }: { order: HttpTypes.StoreOrder }) {
                 </span>
                 <span
                   className={cn(
-                    "font-outfit text-[0.75em] tracking-[-0.02em] whitespace-nowrap uppercase",
+                    "font-outfit text-[0.75em] tracking-[-0.02em] whitespace-nowrap",
                     reached ? "text-[#331207]" : "text-[#6B635C]"
                   )}
                 >
@@ -174,7 +174,7 @@ export default function OrderDetailPage() {
       </div>
 
       <section className="mt-[2.5em]">
-        <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
+        <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
           Items
         </h2>
         <ul className="mt-[0.5em] m-0 list-none p-0">
@@ -206,7 +206,7 @@ export default function OrderDetailPage() {
 
       <div className="mt-[2.5em] grid gap-[2.5em] md:grid-cols-2">
         <section>
-          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
+          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
             Shipping
           </h2>
           <div className="mt-[0.85em] font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#6B635C]">
@@ -228,7 +228,7 @@ export default function OrderDetailPage() {
         </section>
 
         <section>
-          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
+          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
             Payment summary
           </h2>
           <dl className="mt-[0.85em] font-outfit text-[1em] tracking-[-0.02em]">

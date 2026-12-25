@@ -29,7 +29,7 @@ export default function PressPage() {
             <p className="mt-[0.75em] m-0 font-outfit text-[1em] leading-[1.45] text-[#6B635C]">
               Logo, monogram, and colour guidance for editors and partners.
             </p>
-            <Link href="/contact" className="mt-[1em] inline-block font-outfit text-[0.875em] uppercase underline text-[#331207]">
+            <Link href="/contact" className="mt-[1em] inline-block font-outfit text-[0.875em] underline text-[#331207]">
               Request assets
             </Link>
           </li>
@@ -38,7 +38,7 @@ export default function PressPage() {
             <p className="mt-[0.75em] m-0 font-outfit text-[1em] leading-[1.45] text-[#6B635C]">
               Workshop notes and material stories from the bench.
             </p>
-            <Link href="/blog" className="mt-[1em] inline-block font-outfit text-[0.875em] uppercase underline text-[#331207]">
+            <Link href="/blog" className="mt-[1em] inline-block font-outfit text-[0.875em] underline text-[#331207]">
               Read the journal
             </Link>
           </li>

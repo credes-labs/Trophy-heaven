@@ -12,7 +12,7 @@ function NavColumn({
 }) {
   return (
     <div>
-      <h3 className="m-0 font-outfit text-balance text-[1.25em] leading-[1.4] font-normal tracking-[-0.02em] text-[#331207] uppercase">
+      <h3 className="m-0 font-outfit text-balance text-[1.25em] leading-[1.4] font-normal tracking-[-0.02em] text-[#331207]">
         {title}
       </h3>
       <ul className="mt-[1em] flex flex-col gap-[0.75em]">

@@ -45,7 +45,7 @@ export function StudioCatalog({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={`Search ${entries.length} trophies`}
           aria-label="Search trophies"
-          className="h-11 w-full rounded-full border border-[#331207]/20 bg-white pr-4 pl-10 font-outfit text-base text-[#331207] placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-10 lg:text-[14px]"
+          className="h-11 w-full rounded-[var(--radius-control)] border border-[#331207]/20 bg-white pr-4 pl-10 font-outfit text-base text-[#331207] placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-10 lg:text-[14px]"
         />
       </div>
       <div
@@ -60,7 +60,7 @@ export function StudioCatalog({
             aria-pressed={group === g}
             onClick={() => setGroup(g)}
             className={cn(
-              "h-9 shrink-0 rounded-full border px-3.5 font-outfit text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-8",
+              "h-9 shrink-0 rounded-[var(--radius-control)] border px-3.5 font-outfit text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-8",
               group === g
                 ? "border-maroon bg-maroon text-white"
                 : "border-[#331207]/20 text-[#331207] hover:border-[#331207]"

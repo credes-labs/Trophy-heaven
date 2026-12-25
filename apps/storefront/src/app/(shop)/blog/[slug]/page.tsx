@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: Props) {
               <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
                 {post.title}
               </h1>
-              <p className="mt-[1.25em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C] uppercase">
+              <p className="mt-[1.25em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
                 {post.author_name}
                 {meta ? ` · ${meta}` : ""}
               </p>
@@ -150,7 +150,7 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
 
               <div className="mt-[2.5em]">
-                <p className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                <p className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
                   Written by
                 </p>
                 <p className="mt-[0.5em] m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-[#331207]">
@@ -166,7 +166,7 @@ export default async function BlogPostPage({ params }: Props) {
             {toc.length > 1 ? (
               <aside className="lg:col-span-4">
                 <nav className="sticky top-24" aria-label="On this page">
-                  <p className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                  <p className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
                     Contents
                   </p>
                   <ul className="mt-[1em] m-0 flex list-none flex-col gap-[0.75em] p-0">
@@ -195,9 +195,9 @@ export default async function BlogPostPage({ params }: Props) {
                 {category ? (
                   <Link
                     href={`/blog?category=${category.slug}`}
-                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]"
+                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em]"
                   >
-                    More in {category.name} →
+                    More in {category.name}
                   </Link>
                 ) : null}
               </div>

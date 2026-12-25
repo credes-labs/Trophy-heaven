@@ -44,7 +44,7 @@ export function CategoryShowcase() {
                 <div className="flex flex-1 flex-col gap-2 p-5">
                   <h3
                     className={cn(
-                      "font-serif text-2xl font-semibold text-foreground transition-colors",
+                      "font-sans text-2xl font-semibold text-foreground transition-colors",
                       "group-hover:text-trophy"
                     )}
                   >
@@ -57,7 +57,7 @@ export function CategoryShowcase() {
                       cat.textClass
                     )}
                   >
-                    Shop Now →
+                    Shop Now
                   </span>
                 </div>
               </Link>

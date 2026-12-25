@@ -26,7 +26,7 @@ export function DragBadge({ dragging, x, y, reduced }: Props) {
         }
         transition={{ type: "spring", stiffness: 420, damping: 30, mass: 0.7 }}
       >
-        <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#F2F1EF] uppercase">
+        <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#F2F1EF]">
           drag me
         </p>
         <motion.div

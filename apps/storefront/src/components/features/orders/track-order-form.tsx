@@ -28,7 +28,7 @@ export function TrackOrderForm() {
         </p>
         <Link
           href="/account/orders"
-          className="mt-[1.25em] inline-block font-outfit text-[0.875em] uppercase underline underline-offset-[0.15em] text-[#331207]"
+          className="mt-[1.25em] inline-block font-outfit text-[0.875em] underline underline-offset-[0.15em] text-[#331207]"
         >
           Open my orders
         </Link>

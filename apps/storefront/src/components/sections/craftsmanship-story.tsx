@@ -23,13 +23,13 @@ export function CraftsmanshipStory() {
         >
           <motion.p
             variants={fadeUp}
-            className="text-xs font-medium uppercase tracking-widest text-gold-dark"
+            className="text-xs font-medium tracking-widest text-gold-dark"
           >
             Our Story
           </motion.p>
           <motion.h2
             variants={fadeUp}
-            className="mt-3 font-serif text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
+            className="mt-3 font-sans text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
           >
             Where Tradition Meets Modern Design
           </motion.h2>
@@ -55,10 +55,10 @@ export function CraftsmanshipStory() {
                   i < STATS.length - 1 && "border-r border-border"
                 )}
               >
-                <p className="font-serif text-2xl font-semibold text-gold-dark sm:text-3xl">
+                <p className="font-sans text-2xl font-semibold text-gold-dark sm:text-3xl">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+                <p className="mt-1 text-xs tracking-wider text-muted-foreground">
                   {stat.label}
                 </p>
               </div>
@@ -67,7 +67,7 @@ export function CraftsmanshipStory() {
 
           <motion.div variants={fadeUp} className="mt-8">
             <Link href="/about" className={cn(buttonVariants({ variant: "accent" }))}>
-              Learn More →
+              Learn More
             </Link>
           </motion.div>
         </motion.div>

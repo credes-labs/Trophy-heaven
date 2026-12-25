@@ -51,7 +51,7 @@ const LINE_FIELDS: { key: LineKey; label: string; placeholder: string }[] = [
 type TabId = "trophy" | "size" | "text" | "style" | "logo"
 
 const field =
-  "h-12 w-full rounded-md border border-[#331207]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#331207] placeholder:text-[#6B635C]/70 focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11 lg:text-[14px]"
+  "h-12 w-full rounded-[var(--radius-control)] border border-[#331207]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#331207] placeholder:text-[#6B635C]/70 focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11 lg:text-[14px]"
 
 /** Segmented choice between two or three words. */
 function Choice<Id extends string>({
@@ -81,7 +81,7 @@ function Choice<Id extends string>({
               onChange={() => onChange(o.id)}
               className="peer sr-only"
             />
-            <span className="flex h-11 items-center justify-center rounded-md border border-[#331207]/20 px-2 text-center font-outfit text-[13px] leading-tight text-[#331207] transition-colors peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#331207] hover:border-[#331207]">
+            <span className="flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-[#331207]/20 px-2 text-center font-outfit text-[13px] leading-tight text-[#331207] transition-colors peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-[#F6EFE4] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#331207] hover:border-[#331207]">
               {o.label}
             </span>
           </label>
@@ -476,9 +476,9 @@ export function PhotoStudio({
                       onChange={() => setVariantId(v.id)}
                       className="peer sr-only"
                     />
-                    <span className="flex min-h-16 flex-col justify-center rounded-md border border-[#331207]/20 px-3.5 py-2 font-outfit transition-colors peer-checked:border-maroon peer-checked:bg-rose/30 peer-checked:ring-1 peer-checked:ring-maroon peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#331207] hover:border-[#331207]">
-                      <span className="text-[14px] leading-tight text-[#331207]">{v.sizeLabel}</span>
-                      <span className="mt-0.5 text-[13px] text-[#6B635C] tabular-nums">
+                    <span className="flex min-h-16 flex-col justify-center rounded-[var(--radius-control)] border border-[#331207]/20 px-3.5 py-2 font-outfit text-[#331207] transition-colors peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-[#F6EFE4] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#331207] hover:border-[#331207]">
+                      <span className="text-[14px] leading-tight">{v.sizeLabel}</span>
+                      <span className="mt-0.5 text-[13px] tabular-nums opacity-70">
                         {!v.inStock ? "Out of stock" : v.amount != null ? formatMoney(v.amount, v.currency) : "—"}
                       </span>
                     </span>

@@ -127,7 +127,7 @@ export default function WishlistPage() {
                 </p>
               )}
               <div className="mt-[0.75em] flex flex-wrap items-baseline gap-x-[1.25em] gap-y-[0.35em]">
-                <p className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C] uppercase">
+                <p className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
                   Added {addedLabel(item.added_at)}
                 </p>
                 <button
@@ -135,7 +135,7 @@ export default function WishlistPage() {
                   aria-label="Remove from wishlist"
                   disabled={removing === item.id}
                   onClick={() => void handleRemove(item.id)}
-                  className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] disabled:opacity-50"
+                  className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em] disabled:opacity-50"
                 >
                   {removing === item.id ? "Removing" : "Remove"}
                 </button>

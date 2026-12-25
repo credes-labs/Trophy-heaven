@@ -41,8 +41,8 @@ export function HomeCategories() {
                     ) : (
                       <span className="flex h-full flex-col items-center justify-center gap-3 text-center">
                         <Emblem className="w-[clamp(4rem,9vw,8rem)] text-maroon" />
-                        <span className="text-[11px] font-semibold tracking-[0.04em] text-gold-dark uppercase">
-                          Open the studio →
+                        <span className="text-[11px] font-semibold tracking-[0.04em] text-gold-dark">
+                          Open the studio
                         </span>
                       </span>
                     )}

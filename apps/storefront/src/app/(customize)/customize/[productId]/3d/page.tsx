@@ -36,7 +36,7 @@ export default async function Customize3DPage({
       <div className="mb-6">
         <Link
           href={`/products/${product.handle}`}
-          className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+          className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           Back to {product.title}
         </Link>

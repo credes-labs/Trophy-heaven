@@ -101,7 +101,7 @@ export function Editor2D({
 
         <div className="flex min-h-0 flex-col overflow-hidden border-t border-[#331207]/10 bg-white lg:border-t-0 lg:border-l">
           <div className={cn("shrink-0 pt-[0.8em] lg:pt-[1.5em]", panelX)}>
-            <p className="m-0 hidden font-outfit text-[0.6875em] tracking-[0.14em] text-[#6B635C] uppercase lg:block">
+            <p className="m-0 hidden font-outfit text-[0.6875em] tracking-[-0.02em] text-[#6B635C] lg:block">
               Design studio · 2D layout
             </p>
             <h1
@@ -129,7 +129,7 @@ export function Editor2D({
                       setTab(tab === "compose" ? "library" : "compose")
                     }}
                     className={cn(
-                      "-mb-px min-w-0 flex-1 border-b-[1.5px] px-[0.3em] pt-[0.3em] pb-[0.65em] font-outfit text-[0.6875em] font-medium tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#331207]",
+                      "-mb-px min-w-0 flex-1 border-b-[1.5px] px-[0.3em] pt-[0.3em] pb-[0.65em] font-outfit text-[0.6875em] font-medium tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#331207]",
                       selected ? "border-[#331207] text-[#331207]" : "border-transparent text-[#6B635C] hover:text-[#331207]"
                     )}
                   >
@@ -173,8 +173,8 @@ export function Editor2D({
               <Button
                 onClick={handleAddToCart}
                 disabled={saving || !variantId}
-                className={cn("h-[3em] min-w-0 flex-1 rounded-full font-outfit text-[0.8125em] tracking-[0.08em] uppercase", ringFocus)}
-                style={{ backgroundColor: "#331207", color: "#F2F1EF" }}
+                className={cn("h-[3em] min-w-0 flex-1 rounded-[var(--radius-control)] font-sans text-[15px] font-medium tracking-[-0.02em]", ringFocus)}
+                style={{ backgroundColor: "var(--color-maroon)", color: "#F6EFE4" }}
               >
                 Add to cart
               </Button>
@@ -183,7 +183,7 @@ export function Editor2D({
                 onClick={handleSave}
                 disabled={saving}
                 className={cn(
-                  "flex h-[3em] items-center justify-center rounded-full border border-[#331207]/25 px-[1.2em] font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase transition-colors hover:bg-[#331207]/5 disabled:opacity-50",
+                  "flex h-[3em] items-center justify-center rounded-[var(--radius-control)] border border-[#331207]/25 px-[1.2em] font-sans text-[15px] font-medium tracking-[-0.02em] text-[#331207] transition-colors hover:bg-[#331207]/5 disabled:opacity-50",
                   ringFocus
                 )}
               >

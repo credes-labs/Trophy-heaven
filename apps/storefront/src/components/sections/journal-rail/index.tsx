@@ -50,7 +50,7 @@ export async function JournalRailSection() {
                       />
                     ) : null}
                   </div>
-                  <p className="mt-[0.75em] m-0 font-outfit text-[0.75em] uppercase tracking-[0.1em] text-[#6B635C]">
+                  <p className="mt-[0.75em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C]">
                     {formatPostDate(post.published_at)}
                   </p>
                   <h3 className="mt-[0.4em] m-0 font-outfit text-[1.125em] leading-[1.3] font-normal tracking-[-0.02em] text-balance text-[#331207]">

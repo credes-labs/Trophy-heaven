@@ -30,7 +30,7 @@ export function ExploreToolbar({
     <div className="mt-[2.6875em] flex items-center justify-between gap-4">
       <button
         type="button"
-        className="m-0 min-h-11 cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase lg:pointer-events-none"
+        className="m-0 min-h-11 cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] lg:pointer-events-none"
         onClick={onOpenFilters}
       >
         {EXPLORE_FILTER_LABEL}
@@ -42,7 +42,7 @@ export function ExploreToolbar({
           type="button"
           aria-expanded={sortOpen}
           aria-haspopup="listbox"
-          className="flex min-h-11 cursor-pointer items-center gap-[0.75em] border-0 bg-transparent p-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
+          className="flex min-h-11 cursor-pointer items-center gap-[0.75em] border-0 bg-transparent p-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207]"
           onClick={onToggleSort}
         >
           {EXPLORE_SORT_LABEL}

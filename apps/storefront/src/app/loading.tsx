@@ -5,7 +5,7 @@ export default function Loading() {
       role="status"
       aria-live="polite"
     >
-      <p className="m-0 text-sm uppercase tracking-widest text-ink">Loading…</p>
+      <p className="m-0 text-sm tracking-widest text-ink">Loading…</p>
     </div>
   )
 }

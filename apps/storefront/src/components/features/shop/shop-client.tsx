@@ -332,7 +332,7 @@ export function ShopClient({
         <button
           type="button"
           onClick={clearFilters}
-          className="mt-4 cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#331207] uppercase underline"
+          className="mt-4 cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#331207] underline"
         >
           Clear all filters
         </button>
@@ -421,7 +421,7 @@ export function ShopClient({
                       type="button"
                       disabled={loading}
                       onClick={loadMore}
-                      className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[0.8125em] tracking-[0.2em] text-[#6B635C] uppercase disabled:opacity-50"
+                      className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[0.8125em] tracking-[-0.02em] text-[#6B635C] disabled:opacity-50"
                     >
                       ‹ {SHOP_LOAD_MORE} ›
                     </button>

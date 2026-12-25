@@ -240,7 +240,7 @@ export default function SettingsPage() {
         <button
           type="button"
           disabled
-          className="mt-[1.25em] cursor-not-allowed border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#8A2D25] uppercase underline underline-offset-[0.15em] opacity-50"
+          className="mt-[1.25em] cursor-not-allowed border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#8A2D25] underline underline-offset-[0.15em] opacity-50"
         >
           Delete account
         </button>

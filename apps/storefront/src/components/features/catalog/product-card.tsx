@@ -130,7 +130,7 @@ export function ProductCard({
           {label && (
             <Badge
               variant={accent ?? "default"}
-              className="w-fit border-0 bg-transparent px-0 font-outfit font-normal tracking-[0.08em] text-[#6B635C]"
+              className="w-fit border-0 bg-transparent px-0 font-outfit font-normal tracking-[-0.02em] text-[#6B635C]"
             >
               {label}
             </Badge>
@@ -232,7 +232,7 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col gap-1 p-4">
         {label && (
-          <span className="font-outfit text-xs font-normal uppercase tracking-[0.08em] text-[#6B635C]">
+          <span className="font-outfit text-xs font-normal tracking-[-0.02em] text-[#6B635C]">
             {label}
           </span>
         )}
