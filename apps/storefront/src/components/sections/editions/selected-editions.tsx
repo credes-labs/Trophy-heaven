@@ -59,7 +59,7 @@ export function SelectedEditions({
             {filters.map((f, i) => (
               <li key={f} className="flex items-center">
                 {i > 0 ? (
-                  <span aria-hidden className="px-1.5 text-[#1A1A1A]/35">
+                  <span aria-hidden className="px-1.5 text-[#6B635C]">
                     /
                   </span>
                 ) : null}
@@ -67,7 +67,7 @@ export function SelectedEditions({
                   type="button"
                   onClick={() => setFilter(f)}
                   aria-pressed={filter === f}
-                  className={`transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] ${
+                  className={`inline-flex min-h-6 items-center transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] ${
                     filter === f ? "text-[#1A1A1A]" : "text-[#1A1A1A]/70 hover:text-[#1A1A1A]"
                   }`}
                 >
@@ -81,7 +81,7 @@ export function SelectedEditions({
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as EditionSortId)}
-              className="cursor-pointer appearance-none bg-transparent pr-6 text-right focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+              className="min-h-6 cursor-pointer appearance-none bg-transparent pr-6 text-right focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
             >
               {EDITION_SORTS.map((s) => (
                 <option key={s.id} value={s.id}>

@@ -59,7 +59,7 @@ export function SiteCurrency({
           <li role="option" aria-selected="true">
             <button
               type="button"
-              className="block w-full px-4 py-2 text-left text-[13px] tracking-[0.12em] uppercase"
+              className="flex min-h-6 w-full items-center px-4 py-2 text-left text-[13px] tracking-[0.12em] uppercase"
               onClick={() => setOpen(false)}
             >
               INR

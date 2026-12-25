@@ -105,7 +105,7 @@ function OptionButton({
     <button
       type="button"
       className={cn(
-        "flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left font-outfit text-[1em] leading-[1.4] tracking-[-0.02em]",
+        "flex min-h-6 w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left font-outfit text-[1em] leading-[1.4] tracking-[-0.02em]",
         active ? "text-[#131111]" : "text-[#6B635C]"
       )}
       onClick={onClick}

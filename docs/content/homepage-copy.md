@@ -87,7 +87,7 @@ Source of facts: `apps/storefront/src/lib/brand-facts.ts`.
 
 - Eyebrow: `//in their words`
 - Headline: What clients say after the ceremony.
-- Quotes: reuse `SHOP_QUOTES` (Priya Mehta, Arjun Desai, Sarah Chen, Rohan Kapoor).
+- Quotes: none. Named client quotes are not confirmed, so this section stays off the homepage.
 
 ## 10. Journal
 

@@ -26,7 +26,7 @@ export function CategoryHero({ config, productCount, className }: CategoryHeroPr
         <Breadcrumb className="mb-5">
           <BreadcrumbList className="text-[#6B635C]">
             <BreadcrumbItem>
-              <Link href="/" className="transition-colors hover:text-[#131111]">Home</Link>
+              <Link href="/" className="inline-flex min-h-6 items-center transition-colors hover:text-[#131111]">Home</Link>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -54,7 +54,7 @@ export function ShopBreadcrumb() {
     <Breadcrumb className="mb-2">
       <BreadcrumbList>
         <BreadcrumbItem>
-          <Link href="/" className="transition-colors hover:text-foreground">
+          <Link href="/" className="inline-flex min-h-6 items-center transition-colors hover:text-foreground">
             Home
           </Link>
         </BreadcrumbItem>

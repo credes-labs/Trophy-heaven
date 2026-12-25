@@ -99,7 +99,7 @@ export default function TermsPage() {
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="font-outfit text-[1em] leading-[1.4] tracking-[-0.01em] text-[#131111]/70 no-underline hover:text-[#131111]"
+                      className="inline-flex min-h-6 items-center font-outfit text-[1em] leading-[1.4] tracking-[-0.01em] text-[#131111]/70 no-underline hover:text-[#131111]"
                     >
                       {s.title}
                     </a>

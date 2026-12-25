@@ -17,7 +17,7 @@ export function ShopListingBreadcrumb({
     <nav aria-label="Breadcrumb">
       <ol className="m-0 flex list-none flex-wrap items-center gap-[0.5em] p-0 font-outfit text-[0.875em] leading-[1.4] tracking-[-0.02em] text-[#6B635C]">
         <li>
-          <Link href="/" className="text-inherit no-underline transition-opacity hover:text-[#131111]">
+          <Link href="/" className="inline-flex min-h-6 items-center text-inherit no-underline transition-opacity hover:text-[#131111]">
             Home
           </Link>
         </li>
@@ -26,7 +26,7 @@ export function ShopListingBreadcrumb({
           <Link
             href="/shop"
             className={cn(
-              "text-inherit no-underline transition-opacity hover:text-[#131111]",
+              "inline-flex min-h-6 items-center text-inherit no-underline transition-opacity hover:text-[#131111]",
               !category && "pointer-events-none text-[#131111]"
             )}
             aria-current={!category ? "page" : undefined}
@@ -109,7 +109,7 @@ export function ShopToolbar({
         type="button"
         aria-pressed={filtersOpen}
         onClick={onToggleFilters}
-        className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+        className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
       >
         {filtersOpen ? SHOP_HIDE_FILTERS_LABEL : SHOP_FILTER_LABEL}
       </button>
@@ -146,7 +146,7 @@ export function ShopToolbar({
           type="button"
           aria-expanded={sortOpen}
           aria-haspopup="listbox"
-          className="flex cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+          className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
           onClick={onToggleSort}
         >
           {active?.label ?? "Newest"}
@@ -213,7 +213,7 @@ export function ShopModeToolbar({
         type="button"
         aria-pressed={filtersOpen}
         onClick={onToggleFilters}
-        className="relative z-10 shrink-0 cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+        className="relative z-10 inline-flex min-h-6 shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
       >
         {filtersOpen ? SHOP_HIDE_FILTERS_LABEL : SHOP_FILTER_LABEL}
       </button>
@@ -270,7 +270,7 @@ export function ShopModeToolbar({
             aria-expanded={sortOpen}
             aria-haspopup="listbox"
             tabIndex={filtersOpen ? 0 : -1}
-            className="flex cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+            className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
             onClick={onToggleSort}
           >
             {active?.label ?? "Newest"}

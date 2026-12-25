@@ -174,7 +174,7 @@ export default async function BlogPostPage({ params }: Props) {
                       <li key={entry.id} className={entry.level === 3 ? "pl-[1em]" : undefined}>
                         <a
                           href={`#${entry.id}`}
-                          className="font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70 no-underline hover:text-[#131111]"
+                          className="inline-flex min-h-6 items-center font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70 no-underline hover:text-[#131111]"
                         >
                           {entry.text}
                         </a>
