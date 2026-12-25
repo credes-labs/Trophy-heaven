@@ -75,6 +75,7 @@
   --font-display: var(--font-sans);
   /* Wordmark only (logo lettering) — never body or UI text. */
   --font-brand: var(--font-marcellus), "Marcellus", ui-serif, Georgia, serif;
+  --font-editorial: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
 
   /* ── Fluid Type Scale ── */
@@ -685,6 +686,11 @@
   padding-top: var(--site-header-h);
 }
 
+/* Homepage hero is full-viewport under the overlay header. */
+[data-site-header][data-home-header] ~ #main {
+  padding-top: 0;
+}
+
 /* Page roots with their own surface colour paint it behind the nav instead of a body-colour strip. */
 [data-site-header] ~ #main > .under-site-header {
   margin-top: calc(-1 * var(--site-header-h));
@@ -797,3 +803,62 @@
   background-color: var(--color-background);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-maroon) 12%, transparent);
 }
+
+/* Homepage studio hero: oxblood field, warm trophy light, edge falloff. */
+.hero-studio {
+  background-color: #481d1b;
+  background-image:
+    radial-gradient(ellipse 40% 46% at 72% 40%, #8c3b34 0%, #702c29 34%, transparent 68%),
+    radial-gradient(ellipse 34% 12% at 72% 88%, rgba(232, 196, 120, 0.46) 0%, rgba(138, 62, 48, 0.2) 42%, transparent 74%),
+    radial-gradient(ellipse 78% 30% at 50% 108%, rgba(72, 29, 27, 0.35) 0%, transparent 62%),
+    radial-gradient(ellipse 88% 94% at 48% 44%, transparent 38%, #21090b 100%),
+    linear-gradient(180deg, #220b0d 0%, #481d1b 40%, #321214 74%, #1a0709 100%);
+}
+
+.hero-trophy::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 2%;
+  right: -2%;
+  bottom: -4%;
+  height: 20%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%, rgba(232, 196, 120, 0.42), rgba(112, 44, 41, 0.14) 50%, transparent 74%);
+  filter: blur(12px);
+}
+
+.hero-trophy::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 16%;
+  right: 12%;
+  bottom: 0.5%;
+  height: 6%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(16, 4, 6, 0.62), transparent 72%);
+  filter: blur(6px);
+}
+
+.hero-trophy-image {
+  animation: hero-trophy-in 1.5s ease-out both;
+}
+
+@keyframes hero-trophy-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-trophy-image {
+    animation: none;
+  }
+}
+

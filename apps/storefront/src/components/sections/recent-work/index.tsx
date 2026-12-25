@@ -44,14 +44,14 @@ export async function RecentWorkSection() {
             return (
               <li key={product.id} className="min-w-[70%] snap-start sm:min-w-[40%] lg:min-w-0">
                 <Link href={href} className="group block no-underline">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden stage-tile">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-white stage-tile">
                     {src ? (
                       <Image
                         src={src}
                         alt={product.title}
                         fill
                         sizes="(min-width: 90rem) 20rem, 70vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        className="object-contain p-[8%] transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     ) : null}
                   </div>

@@ -172,15 +172,16 @@ photography: `images/collection/neutral/` composites the matched studio cutouts 
 and `.stage-tile` backs transparent uploads and cutouts with white. Preserve the actual product colours
 and admin-uploaded photos. Already-imported photos have a separate, optional File-module refresh;
 see [L3/082](docs/changes/L3/082-neutral-catalogue-home-poster.md). The older 3D models retain their
-own lighting and scene. Don't add new hues; prefer one coloured band per page area. **Urbanist is the only text typeface** (display, body, UI);
-`font-serif`/`font-display`/`font-outfit` are aliases of it. The TROPHY HEAVEN wordmark is outlines, not live text: `components/brand/wordmark.tsx` (`Wordmark`, stacked or one line), Cinzel capitals fitted to the logo artwork plus the traced A-loop ligature (generated `wordmark-paths.ts`); hero, header lockup and footer use it. The logo is `components/brand/emblem.tsx` (`Emblem`, `BrandLockup`),
-traced from the supplied artwork; favicons are rendered from it. Playfair Display and Inter load unpreloaded solely as plaque-engraving styles in
-the configurator. The homepage top (white poster hero, categories, Selected Editions)
-uses transparent cut-outs from `public/images/cutouts/`. Trophy Heaven is a trophy-only fork of Legacy Crafts: do not reintroduce
+own lighting and scene. Don't add new hues; prefer one coloured band per page area. **Urbanist is the site typeface** (display, body, UI);
+`font-serif`/`font-display`/`font-outfit` are aliases of it. The homepage hero headline
+uses Playfair Display (`--font-editorial`) by owner request. The TROPHY HEAVEN wordmark is outlines, not live text: `components/brand/wordmark.tsx` (`Wordmark`, stacked or one line), Cinzel capitals fitted to the logo artwork plus the traced A-loop ligature (generated `wordmark-paths.ts`); header lockup and footer use it. The logo is `components/brand/emblem.tsx` (`Emblem`, `BrandLockup`),
+traced from the supplied artwork; favicons are rendered from it. Inter stays unpreloaded as a plaque-engraving style.
+The homepage hero (`components/sections/hero/poster-hero.tsx`) is a full-viewport burgundy
+studio with the shared header over it. Categories and Selected Editions still use
+transparent cut-outs from `public/images/cutouts/`. Trophy Heaven is a trophy-only fork of Legacy Crafts: do not reintroduce
 furniture, artwork/home-decor or sculpture products, routes, copy or imagery
 (`/furniture` and `/artwork` 308 to `/trophies`). "Artwork" in the configurator means
-the customer's plaque art/logo and stays. The poster hero (`components/sections/hero/poster-hero.tsx`) is for the
-**landing page only**; inner pages keep their own editorial heroes and the SiteNav header. The supplied brand photos live in
+the customer's plaque art/logo and stays. Inner pages keep their own editorial heroes under the shared SiteNav header. The supplied brand photos live in
 `public/images/brand/` (WebP); the originals stay as `public/images/trophy heaven N.jpeg`.
 Tone: minimal, elegant, editorial — "Crafted with intention. Built to last."
 Tokens: `apps/storefront/src/app/globals.css`. Spec: `.cursor/plans/00-master-plan.md`.

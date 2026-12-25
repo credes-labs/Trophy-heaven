@@ -3,6 +3,12 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-22 - Hero trophy full base and studio floor
+The homepage trophy now shows the full cup and mahogany plinth on the lit studio floor, at about 68% of the hero height. → L2 WP-134 · [L3/085](L3/085-hero-trophy-full-base.md)
+
+## 2026-12-22 - Homepage hero, shared header, workshop white photos
+The workshop rail now serves the white catalogue files even when Medusa still stores File-module URLs. The homepage hero and site header match the burgundy studio reference. → L2 WP-133 · [L3/084](L3/084-hero-nav-workshop-white.md)
+
 ## 2026-12-22 - Live catalogue photo rollout
 Added the one-time production File-module refresh for previously imported red stock photos. → L2 WP-132 · [L3/083](L3/083-live-catalogue-photo-rollout.md)
 

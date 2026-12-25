@@ -5,8 +5,8 @@ import { neutralStorefrontPhoto } from "./stage-photos"
  * storefront origin (e.g. http://localhost:3000/images/...). The Next image
  * optimizer rejects absolute same-origin URLs that are not in remotePatterns,
  * while root-relative paths are always allowed — so rewrite same-origin URLs
- * to relative ones and leave true external (CDN/Medusa file provider) URLs
- * untouched.
+ * to relative ones. Known catalogue File-module URLs remap to the white
+ * storefront assets; other external photos stay untouched.
  *
  * Site imagery in public/images is WebP (WP-85). Databases seeded earlier still
  * store `.jpg`/`.png` paths (WP-16 recoded PNG to JPEG, WP-85 recoded both to
