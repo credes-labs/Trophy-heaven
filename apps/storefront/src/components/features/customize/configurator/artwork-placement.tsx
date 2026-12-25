@@ -42,8 +42,8 @@ export function ArtworkPlacement({
               onClick={() => onChange(option.id)}
               onKeyDown={onKey}
               className={cn(
-                "h-[2.15em] min-w-0 flex-1 rounded-full border font-outfit text-[0.75em] tracking-[0.04em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
-                on ? "border-[#331207] bg-[#331207]/8 text-[#331207]" : "border-[#331207]/20 text-[#6B635C] hover:text-[#331207]"
+                "h-[2.15em] min-w-0 flex-1 rounded-[var(--radius-control)] border font-outfit text-[0.75em] tracking-[0.04em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+                on ? "border-maroon bg-maroon text-[#F6EFE4]" : "border-[#331207]/20 text-[#6B635C] hover:text-[#331207]"
               )}
             >
               {option.label}

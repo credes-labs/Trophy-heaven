@@ -177,7 +177,7 @@ function ReviewGate({
       <p className="pdp-muted">Sign in to share your experience with this piece.</p>
       <Link
         href="/account/login"
-        className={cn(buttonVariants({ variant: "outline", size: "sm" }), "rounded-[0.125em]")}
+        className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
       >
         Sign in to write a review
       </Link>

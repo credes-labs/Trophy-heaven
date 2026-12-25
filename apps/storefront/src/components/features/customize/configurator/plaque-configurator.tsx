@@ -1013,7 +1013,7 @@ export function PlaqueConfigurator({
                               onChange={(e) =>
                                 set(field.key, cleanLine(e.target.value, LINE_LIMITS[field.key]))
                               }
-                              className="h-12 w-full rounded-md border border-[#331207]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#331207] placeholder:text-[#6B635C]/70 focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11 lg:text-[14px]"
+                              className="h-12 w-full rounded-[var(--radius-control)] border border-[#331207]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#331207] placeholder:text-[#6B635C]/70 focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11 lg:text-[14px]"
                             />
                             <span
                               className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-outfit text-[12px] text-[#6B635C] tabular-nums"

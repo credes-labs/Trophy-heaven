@@ -18,13 +18,21 @@ Urbanist at the same scale as other inner pages. PDP option pills and the
 wishlist control use the shared 7px radius; the active pill is maroon.
 
 Studio density stays slightly tighter, but the studio Add to cart and Save
-controls now use the same radius, maroon fill, and sentence-case type. The
+controls now use the same radius, maroon fill, and sentence-case type. Studio
+search, type filters, artwork placement, engrave styles, layout tools, the
+preview switcher, photo-studio fields, and plaque text fields use the same 7px
+radius. Active studio chips use maroon. Photo-studio size cards, when shown,
+use maroon fill and cream type instead of a rose wash. Circular icon buttons,
+colour swatches, and toggles stay round. The review sign-in control no longer
+overrides the shared button radius. The 3D editor fallback uses the same 7px
+radius, maroon selected options, and the default maroon Add to cart. The
 default shop filter banner no longer overlays “The collection” on the baked
 TROPHY HEAVEN photograph. Category banners still show their own headline.
 
 Key files: `apps/storefront/src/app/globals.css`, `components/ui/button.tsx`,
 `components/layout/editorial/editorial-cta.tsx`, PDP/checkout CSS, shop hero,
-cart, About, category and explore filters.
+cart, About, category and explore filters, studio catalogue, photo studio,
+plaque configurator, layout editor, and the 3D editor.
 
 ## Verification
 
@@ -32,4 +40,6 @@ cart, About, category and explore filters.
 storefront served `http://localhost:3000`. Homepage hero kept Playfair.
 Shop, product, cart, About, contact, and checkout used Urbanist sentence-case
 titles and maroon 7px buttons. Heading colour inherits from the section so
-maroon bands keep cream titles. Checkout stopped at OTP sign-in.
+maroon bands keep cream titles. Checkout stopped at OTP sign-in. Design studio
+pages kept Urbanist, 7px fields and chips, and maroon Add to cart on desktop
+and mobile.

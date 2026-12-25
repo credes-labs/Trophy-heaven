@@ -122,25 +122,25 @@ export function Viewer3D({
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSpin((s) => !s)}
-          className="rounded-md border border-border px-3 py-1.5 text-sm text-[#331207] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+          className="rounded-[var(--radius-control)] border border-border px-3 py-1.5 text-sm text-[#331207] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           {spin ? "Stop spin" : "360° spin"}
         </button>
         <button
           onClick={screenshot}
-          className="rounded-md border border-border px-3 py-1.5 text-sm text-[#331207] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+          className="rounded-[var(--radius-control)] border border-border px-3 py-1.5 text-sm text-[#331207] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           Screenshot
         </button>
         {arSupported ? (
           <button
             onClick={() => xrStore.enterAR()}
-            className="rounded-md border border-[#331207] px-3 py-1.5 text-sm text-[#331207] hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
+            className="rounded-[var(--radius-control)] border border-[#331207] px-3 py-1.5 text-sm text-[#331207] hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           >
             View in AR
           </button>
         ) : (
-          <span className="rounded-md border border-dashed border-border px-3 py-1.5 text-xs text-[#6B635C]">
+          <span className="rounded-[var(--radius-control)] border border-dashed border-border px-3 py-1.5 text-xs text-[#6B635C]">
             AR not supported on this device
           </span>
         )}
