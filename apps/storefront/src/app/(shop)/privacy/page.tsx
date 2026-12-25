@@ -19,7 +19,7 @@ const SECTIONS = [
   {
     id: "use",
     title: "How we use information",
-    body: "We use your information to process and deliver orders, produce GST invoices, provide support, and send transactional updates. With your consent we may send The Legacy Journal — every marketing message includes an unsubscribe link. We do not sell personal information.",
+    body: "We use your information to process and deliver orders, produce GST invoices, provide support, and send transactional updates. With your consent we may send The Trophy Heaven Journal — every marketing message includes an unsubscribe link. We do not sell personal information.",
   },
   {
     id: "cookies",
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="font-outfit text-[1em] leading-[1.4] tracking-[-0.01em] text-[#131111]/70 no-underline hover:text-[#131111]"
+                      className="inline-flex min-h-6 items-center font-outfit text-[1em] leading-[1.4] tracking-[-0.01em] text-[#131111]/70 no-underline hover:text-[#131111]"
                     >
                       {s.title}
                     </a>

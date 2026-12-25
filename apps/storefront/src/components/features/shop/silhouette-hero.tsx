@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic"
 
 /**
- * Shop band under the testimonials, closing the page: the transparent silhouette band sits on
+ * Shop band closing the page: the transparent silhouette band sits on
  * the white surface in logo maroon (the hero wordmark colour), lines and turning pieces alike.
  * `three` is split into its own chunk and never server-rendered.
  */

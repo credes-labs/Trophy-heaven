@@ -20,7 +20,7 @@ function NavColumn({
           <li key={`${title}-${link.label}`} className="leading-[1.5]">
             <Link
               href={link.href}
-              className="font-outfit text-[1em] leading-[1.5] font-normal tracking-[-0.01em] text-[#131111]/70 transition-opacity hover:text-[#131111] hover:opacity-100"
+              className="inline-flex min-h-6 items-center font-outfit text-[1em] leading-[1.5] font-normal tracking-[-0.01em] text-[#131111]/70 transition-opacity hover:text-[#131111] hover:opacity-100"
             >
               {link.label}
             </Link>
@@ -39,7 +39,7 @@ export function FooterNav() {
         <Link
           href="/"
           aria-label="Trophy Heaven home"
-          className="block w-full max-w-[34rem] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#131111] lg:max-w-none"
+          className="inline-flex min-h-6 w-full max-w-[34rem] items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#131111] lg:max-w-none"
         >
           <Wordmark title={null} className="w-full max-w-[44rem] text-maroon" />
         </Link>

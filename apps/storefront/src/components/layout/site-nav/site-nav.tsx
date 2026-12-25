@@ -11,13 +11,13 @@ import { siteNavLinks, type NavCategory, type SiteNavItem } from "./constants"
 import { useHoverIntent } from "./use-hover-intent"
 
 export const siteNavItemClass =
-  "inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium tracking-[0.14em] text-[#F8F0DF] uppercase underline-offset-[6px] transition-[text-decoration-color,opacity] hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#F8F0DF]"
+  "inline-flex min-h-6 min-w-6 items-center gap-2 font-sans text-[13px] leading-none font-medium tracking-[0.14em] text-[#F8F0DF] uppercase underline-offset-[6px] transition-[text-decoration-color,opacity] hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#F8F0DF]"
 
 /** `light` = ivory type for the burgundy homepage; `ink` = dark type for light inner pages. */
 export type SiteNavTone = "light" | "ink"
 
 const siteNavInkItemClass =
-  "inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium tracking-[0.14em] text-[#331207] uppercase underline-offset-[6px] transition-[text-decoration-color,opacity] hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#331207]"
+  "inline-flex min-h-6 min-w-6 items-center gap-2 font-sans text-[13px] leading-none font-medium tracking-[0.14em] text-[#331207] uppercase underline-offset-[6px] transition-[text-decoration-color,opacity] hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-[#331207]"
 
 function focusMenuItem(panel: HTMLElement | null, index: number | "next" | "prev") {
   const items = Array.from(panel?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
@@ -179,7 +179,7 @@ function NavFlyout({
                 <Link
                   href={child.href}
                   role="menuitem"
-                  className="block px-5 py-2 font-outfit text-[13px] font-normal tracking-[0.08em] text-[#131111] uppercase transition-colors hover:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[#131111]"
+                  className="flex min-h-6 items-center px-5 py-2 font-outfit text-[13px] font-normal tracking-[0.08em] text-[#131111] uppercase transition-colors hover:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[#131111]"
                   onClick={onClose}
                 >
                   {child.label}
@@ -236,7 +236,7 @@ export function SiteNav({
       <Link
         href="/"
         aria-label="Trophy Heaven home"
-        className={`${markClass} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current`}
+        className={`${markClass} inline-flex min-h-6 min-w-6 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current`}
       >
         <Emblem className="w-11" />
       </Link>
@@ -296,7 +296,7 @@ export function SiteNavMobile({
         >
           <Menu className="size-6" strokeWidth={1.5} aria-hidden />
         </button>
-        <Link href="/" aria-label="Trophy Heaven home" className="justify-self-center">
+        <Link href="/" aria-label="Trophy Heaven home" className="inline-flex min-h-6 min-w-6 items-center justify-center justify-self-center">
           <Emblem className="w-10" />
         </Link>
         <div className="flex items-center justify-self-end gap-1">

@@ -10,7 +10,6 @@ import {
   type SubcategoryOption,
 } from "@/components/features/shop/filter-sidebar"
 import { SilhouetteHero } from "@/components/features/shop/silhouette-hero"
-import { ShopTestimonials } from "@/components/features/shop/shop-testimonials"
 import { ShopPagination } from "@/components/features/shop/shop-pagination"
 import {
   ShopListingBreadcrumb,
@@ -422,7 +421,7 @@ export function ShopClient({
                       type="button"
                       disabled={loading}
                       onClick={loadMore}
-                      className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.8125em] tracking-[0.2em] text-[#6B635C] uppercase disabled:opacity-50"
+                      className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[0.8125em] tracking-[0.2em] text-[#6B635C] uppercase disabled:opacity-50"
                     >
                       ‹ {SHOP_LOAD_MORE} ›
                     </button>
@@ -449,7 +448,6 @@ export function ShopClient({
 
             <div className="shop-browse-footer" aria-hidden={filtersOpen}>
               <div className="shop-fold-pane">
-                <ShopTestimonials />
                 <SilhouetteHero />
               </div>
             </div>

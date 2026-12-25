@@ -17,6 +17,8 @@ that matches how much you need to know.
 
 | # | Title | Layer-2 anchor |
 |---|-------|----------------|
+| 087 | [Storefront cleanup after approval](L3/087-storefront-cleanup-after-approval.md) | WP-136 |
+| 086 | [Design skills installed for later storefront work](L3/086-design-skills-install.md) | WP-135 |
 | 085 | [Hero trophy full base and studio floor](L3/085-hero-trophy-full-base.md) | WP-134 |
 | 084 | [Homepage hero, shared header, workshop white photos](L3/084-hero-nav-workshop-white.md) | WP-133 |
 | 083 | [Live catalogue photo rollout](L3/083-live-catalogue-photo-rollout.md) | WP-132 |

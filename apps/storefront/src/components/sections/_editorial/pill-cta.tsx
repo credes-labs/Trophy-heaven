@@ -44,7 +44,7 @@ export function TextCta({
     <Link
       href={href}
       className={cn(
-        "font-outfit text-[1.125em] leading-[1.25em] font-normal tracking-[-0.02em] text-current underline underline-offset-[0.15em] transition-opacity hover:opacity-70",
+        "inline-flex min-h-6 items-center font-outfit text-[1.125em] leading-[1.25em] font-normal tracking-[-0.02em] text-current underline underline-offset-[0.15em] transition-opacity hover:opacity-70",
         className
       )}
     >

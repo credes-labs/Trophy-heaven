@@ -22,7 +22,7 @@ export function HomeCategories() {
           </div>
           <Link
             href="/shop"
-            className="text-[14px] leading-none font-normal uppercase underline decoration-1 underline-offset-[5px] transition-opacity hover:opacity-60 lg:text-[16px]"
+            className="inline-flex min-h-6 items-center text-[14px] leading-none font-normal uppercase underline decoration-1 underline-offset-[5px] transition-opacity hover:opacity-60 lg:text-[16px]"
           >
             View all
           </Link>
