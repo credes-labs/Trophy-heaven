@@ -7,7 +7,7 @@ export function ExploreCard({ product, index }: { product: ExploreProduct; index
   return (
     <Link
       href={product.href}
-      className="group flex flex-col text-[#131111] no-underline motion-safe:animate-[slideUp_0.7s_cubic-bezier(0.16,1,0.3,1)_both]"
+      className="group flex flex-col text-[#331207] no-underline motion-safe:animate-[slideUp_0.7s_cubic-bezier(0.16,1,0.3,1)_both]"
       style={{ animationDelay: `${index * 70}ms` }}
     >
       <div className="relative aspect-[302/374] w-full overflow-hidden rounded-[0.125em] bg-[#D9D9D9]">
@@ -24,7 +24,7 @@ export function ExploreCard({ product, index }: { product: ExploreProduct; index
         <span className="shrink-0 text-right">{product.reviewsLabel}</span>
       </div>
       <div className="mt-[0.5em] flex items-baseline justify-between gap-[0.75em]">
-        <h3 className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-balance text-[#131111] uppercase">
+        <h3 className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-normal tracking-[-0.02em] text-balance text-[#331207] uppercase">
           {product.name}
         </h3>
         <p className="m-0 shrink-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[rgba(19,17,17,0.6)] uppercase tabular-nums">

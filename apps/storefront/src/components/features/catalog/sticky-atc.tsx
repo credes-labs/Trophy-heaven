@@ -48,7 +48,7 @@ export function StickyAtc({
         >
           <div className="mx-auto flex max-w-[90em] items-center gap-3">
             <div className="min-w-0 flex-1">
-              <p className="m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#131111] tabular-nums">
+              <p className="m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#331207] tabular-nums">
                 {price != null ? formatMoney(price, currency) : "—"}
               </p>
             </div>

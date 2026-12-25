@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 )
 
 export function JournalSubscribe() {
@@ -34,14 +34,14 @@ export function JournalSubscribe() {
 
   return (
     <div className="border-t border-[#CDCDCD] pt-[clamp(2em,4vw,3.5em)]">
-      <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#131111] uppercase">
+      <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
         The journal, by email
       </p>
-      <p className="mt-[0.75em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+      <p className="mt-[0.75em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
         New pieces and workshop notes. No promotions.
       </p>
       {submitted ? (
-        <p className="mt-[1.5em] m-0 font-outfit text-[1em] text-[#131111]" role="status">
+        <p className="mt-[1.5em] m-0 font-outfit text-[1em] text-[#331207]" role="status">
           You&apos;re on the list.
         </p>
       ) : (

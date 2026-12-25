@@ -28,7 +28,7 @@ export default function TradePage() {
             "Sample boards for timber, brass, and crystal",
             "Project quoting with split site delivery",
           ].map((item) => (
-            <li key={item} className="border border-[#131111]/10 p-[1.25em] font-outfit text-[1em] leading-[1.45] text-[#131111]">
+            <li key={item} className="border border-[#331207]/10 p-[1.25em] font-outfit text-[1em] leading-[1.45] text-[#331207]">
               {item}
             </li>
           ))}

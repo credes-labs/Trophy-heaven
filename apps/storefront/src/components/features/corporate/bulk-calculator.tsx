@@ -14,10 +14,10 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
     <div className="border-y border-[#CDCDCD] py-[clamp(2em,4vw,3.5em)]">
       <div className="grid grid-cols-1 gap-[3em] lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#131111] uppercase">
+          <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
             Estimate
           </p>
-          <p className="mt-[0.75em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+          <p className="mt-[0.75em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
             Volume discounts apply automatically. Final pricing is confirmed at checkout.
           </p>
 
@@ -25,7 +25,7 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
             <label htmlFor="bulk-qty" className="font-outfit text-[0.875em] tracking-[-0.02em] uppercase">
               Quantity
             </label>
-            <span className="font-outfit text-[2em] leading-none font-light tracking-[-0.04em] text-[#131111] tabular-nums">
+            <span className="font-outfit text-[2em] leading-none font-light tracking-[-0.04em] text-[#331207] tabular-nums">
               {qty}
             </span>
           </div>
@@ -36,7 +36,7 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
             max={250}
             value={Math.min(qty, 250)}
             onChange={(e) => setQty(Number(e.target.value))}
-            className="mt-[1em] h-px w-full cursor-pointer accent-[#131111]"
+            className="mt-[1em] h-px w-full cursor-pointer accent-[#331207]"
           />
           <input
             type="number"
@@ -44,7 +44,7 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
             max={1000}
             value={qty}
             onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
-            className="mt-[1em] h-12 w-28 border-0 border-b border-[#131111]/20 bg-transparent font-outfit text-[1.25em] tracking-[-0.02em] text-[#131111] tabular-nums focus:border-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:outline-solid"
+            className="mt-[1em] h-12 w-28 border-0 border-b border-[#331207]/20 bg-transparent font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] tabular-nums focus:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:outline-solid"
           />
 
           <div className="mt-[2em] flex flex-wrap gap-x-[1.75em] gap-y-[0.5em]">
@@ -53,7 +53,7 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
                 key={t.label}
                 className={cn(
                   "m-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase",
-                  quote.tierLabel === t.label ? "text-[#131111] underline underline-offset-[0.2em]" : "text-[#6B635C]"
+                  quote.tierLabel === t.label ? "text-[#331207] underline underline-offset-[0.2em]" : "text-[#6B635C]"
                 )}
               >
                 {t.label} · {(t.discount * 100).toFixed(0)}%
@@ -64,15 +64,15 @@ export function BulkCalculator({ basePrice = 1499 }: { basePrice?: number }) {
 
         <dl className="lg:col-span-5">
           <div className="flex justify-between border-b border-[#CDCDCD] py-[0.85em] font-outfit text-[1em] tracking-[-0.02em]">
-            <dt className="text-[#131111]/70">Unit</dt>
+            <dt className="text-[#331207]/70">Unit</dt>
             <dd className="m-0 tabular-nums">{formatMoney(quote.unitPrice, "inr")}</dd>
           </div>
           <div className="flex justify-between border-b border-[#CDCDCD] py-[0.85em] font-outfit text-[1em] tracking-[-0.02em]">
-            <dt className="text-[#131111]/70">Discount</dt>
+            <dt className="text-[#331207]/70">Discount</dt>
             <dd className="m-0">{(quote.discount * 100).toFixed(0)}%</dd>
           </div>
           <div className="flex justify-between border-b border-[#CDCDCD] py-[0.85em] font-outfit text-[1em] tracking-[-0.02em]">
-            <dt className="text-[#131111]/70">Discounted unit</dt>
+            <dt className="text-[#331207]/70">Discounted unit</dt>
             <dd className="m-0 tabular-nums">{formatMoney(quote.discountedUnit, "inr")}</dd>
           </div>
           <div className="flex justify-between py-[1em] font-outfit text-[1.25em] tracking-[-0.02em]">

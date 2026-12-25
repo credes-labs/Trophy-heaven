@@ -31,10 +31,10 @@ export function SectionShell({
         tone === "maroon"
           ? "bg-maroon-deep text-[#F6EFE4] [--eyebrow-color:var(--color-gold-soft)]"
           : tone === "ivory"
-            ? "bg-ivory text-[#131111]"
+            ? "bg-ivory text-[#331207]"
             : ink
-              ? "bg-[#131111] text-[#F2F1EF] [--eyebrow-color:var(--color-gold-soft)]"
-              : "bg-white text-[#131111]",
+              ? "bg-[#331207] text-[#F2F1EF] [--eyebrow-color:var(--color-gold-soft)]"
+              : "bg-white text-[#331207]",
         className
       )}
     >

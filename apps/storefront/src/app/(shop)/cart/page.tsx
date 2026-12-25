@@ -43,16 +43,16 @@ export default function CartPage() {
   }
 
   return (
-    <div className="bg-white font-outfit text-[#131111] lg:[font-size:min(1rem,calc(100vw/90))]">
+    <div className="bg-white font-outfit text-[#331207] lg:[font-size:min(1rem,calc(100vw/90))]">
       <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2rem,4vw,3.5em)] pb-[clamp(5rem,10vw,7em)]">
         <button
           type="button"
           onClick={goBack}
-          className="font-outfit text-[0.8125em] tracking-[-0.02em] text-[#6B635C] transition-colors hover:text-[#131111]"
+          className="font-outfit text-[0.8125em] tracking-[-0.02em] text-[#6B635C] transition-colors hover:text-[#331207]"
         >
           &lt; Back
         </button>
-        <h1 className="mt-[0.85em] m-0 font-outfit text-[clamp(2rem,4.5vw,3.25em)] leading-[1.1] font-light tracking-[0.08em] text-balance text-[#131111] uppercase">
+        <h1 className="mt-[0.85em] m-0 font-outfit text-[clamp(2rem,4.5vw,3.25em)] leading-[1.1] font-light tracking-[0.08em] text-balance text-[#331207] uppercase">
           Your cart
         </h1>
 
@@ -67,7 +67,7 @@ export default function CartPage() {
             </p>
             <Link
               href="/shop"
-              className="mt-[1.5em] inline-block font-outfit text-[0.75em] tracking-[0.14em] text-[#131111] uppercase no-underline hover:opacity-70"
+              className="mt-[1.5em] inline-block font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase no-underline hover:opacity-70"
             >
               &lt; Continue shopping
             </Link>
@@ -77,7 +77,7 @@ export default function CartPage() {
           <>
             <div className="cart-layout mt-[2.25em]">
               <div>
-                <ul className="m-0 list-none border-t border-[#131111]/12 p-0">
+                <ul className="m-0 list-none border-t border-[#331207]/12 p-0">
                   <AnimatePresence initial={false} mode="popLayout">
                     {items.map((item) => (
                       <CartItem
@@ -94,14 +94,14 @@ export default function CartPage() {
 
                 <OrderDesignPanel docs={orderDocs} className="mt-[1.75em]" />
 
-                <div className="cart-coupon mt-[1.75em] border-t border-[#131111]/12 pt-[1.5em]">
+                <div className="cart-coupon mt-[1.75em] border-t border-[#331207]/12 pt-[1.5em]">
                   <div className="cart-coupon-row">
                     <PromoCode />
                     <button
                       type="button"
                       onClick={() => void refresh()}
                       disabled={loading}
-                      className="flex items-center gap-2 self-end font-outfit text-[0.75em] tracking-[0.14em] text-[#131111] uppercase transition-opacity hover:opacity-70 disabled:opacity-50"
+                      className="flex items-center gap-2 self-end font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase transition-opacity hover:opacity-70 disabled:opacity-50"
                     >
                       <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
                       Update cart

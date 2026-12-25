@@ -16,7 +16,7 @@ function LoginForm() {
   return (
     <>
       <OtpSignIn onSignedIn={() => router.push(next ?? "/account")} />
-      <p className="mt-[2em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+      <p className="mt-[2em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
         New here? Signing in with a code creates your account, or{" "}
         <EditorialTextLink href={registerHref} className="text-[1em]">
           add your name first

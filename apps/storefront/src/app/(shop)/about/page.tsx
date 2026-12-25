@@ -43,16 +43,16 @@ const DISCIPLINES = [
 export default function AboutPage() {
   return (
     <EditorialShell>
-      <section id="story" className="relative scroll-mt-[7rem] overflow-hidden border-b border-[#131111]/10">
+      <section id="story" className="relative scroll-mt-[7rem] overflow-hidden border-b border-[#331207]/10">
         <EditorialFrame className="pt-[clamp(1.5rem,3vw,2.5em)] pb-[clamp(2.5rem,6vw,5em)]">
           <div className="grid items-center gap-[2.5em] lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:min-h-[32em] lg:gap-16">
             <div className="relative z-10 max-w-[32em]">
               <EditorialWatermark>heaven</EditorialWatermark>
               <EditorialEyebrow>What we do & about us</EditorialEyebrow>
-              <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+              <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
                 Crafted with intention. Built to last.
               </h1>
-              <p className="mt-[1.5em] m-0 font-outfit text-[1.125em] leading-[1.4] font-normal tracking-[-0.02em] text-[#131111]/70">
+              <p className="mt-[1.5em] m-0 font-outfit text-[1.125em] leading-[1.4] font-normal tracking-[-0.02em] text-[#331207]/70">
                 A {BRAND.city} atelier where trophies and awards are made with patience — for
                 ceremonies, teams, and achievements that deserve permanence.
               </p>
@@ -97,9 +97,9 @@ export default function AboutPage() {
         </EditorialFrame>
       </section>
 
-      <section className="border-b border-[#131111]/10">
+      <section className="border-b border-[#331207]/10">
         <EditorialFrame className="pt-[clamp(2.5rem,5vw,4.25em)] pb-[clamp(2.5rem,5vw,4.25em)]">
-          <p className="m-0 font-outfit text-[clamp(0.875em,1.39vw,1.25em)] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase">
+          <p className="m-0 font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] text-gold-dark lowercase">
             //Trophy Heaven in numbers
           </p>
           <div className="mt-[2em] flex flex-wrap items-start justify-between gap-y-[1.25em] sm:flex-nowrap">
@@ -108,15 +108,15 @@ export default function AboutPage() {
                 {i > 0 ? (
                   <span
                     aria-hidden
-                    className="mx-[1.1em] hidden h-[6.375em] w-0 shrink-0 border-l-[0.125em] border-[#131111] lg:block"
+                    className="mx-[1.1em] hidden h-[6.375em] w-0 shrink-0 border-l-[0.125em] border-[#331207] lg:block"
                     style={{ transform: "rotate(7deg)" }}
                   />
                 ) : null}
                 <div className="flex w-[12em] flex-col gap-[0.375em]">
-                  <p className="m-0 font-outfit text-[clamp(2em,4.5vw,4.0625em)] leading-[1.1] font-normal tracking-[-0.03em] text-[#131111]">
+                  <p className="m-0 font-outfit text-[clamp(2em,4.5vw,4.0625em)] leading-[1.1] font-normal tracking-[-0.03em] text-[#331207]">
                     {stat.value}
                   </p>
-                  <p className="m-0 font-outfit text-[0.875em] leading-[1.4] font-normal tracking-[-0.02em] text-[#131111]">
+                  <p className="m-0 font-outfit text-[0.875em] leading-[1.4] font-normal tracking-[-0.02em] text-[#331207]">
                     {stat.caption}
                   </p>
                 </div>
@@ -126,16 +126,16 @@ export default function AboutPage() {
         </EditorialFrame>
       </section>
 
-      <section id="sustainability" className="scroll-mt-[7rem] border-b border-[#131111]/10">
+      <section id="sustainability" className="scroll-mt-[7rem] border-b border-[#331207]/10">
         <EditorialFrame className="pt-[clamp(2.5rem,5vw,4.25em)] pb-[clamp(2.5rem,5vw,4.25em)]">
-          <p className="m-0 font-outfit text-[clamp(0.875em,1.39vw,1.25em)] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase">
+          <p className="m-0 font-outfit text-[clamp(0.875em,1.39vw,1.25em)] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase">
             //Materials
           </p>
           <div className="mt-[1.5em] grid grid-cols-1 gap-[2em] lg:grid-cols-12">
-            <h2 className="m-0 max-w-[12em] font-outfit text-[clamp(1.75em,4vw,3em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#131111] lg:col-span-5">
+            <h2 className="m-0 max-w-[12em] font-outfit text-[clamp(1.75em,4vw,3em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#331207] lg:col-span-5">
               Built to last, not to replace
             </h2>
-            <p className="m-0 max-w-[36em] font-outfit text-[1.125em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70 lg:col-span-7">
+            <p className="m-0 max-w-[36em] font-outfit text-[1.125em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70 lg:col-span-7">
               Cast brass, optical crystal, seasoned hardwood. Materials we can stand behind.
               Awards leave the workshop finished by hand so they can be displayed for decades — not
               boxed up after the ceremony. Offcuts become samples; packing is sized to the piece, not the
@@ -146,7 +146,7 @@ export default function AboutPage() {
       </section>
 
       <EditorialFrame>
-        <h2 className="m-0 max-w-[22em] font-outfit text-[clamp(1.75em,4vw,3.375em)] leading-[1.2] font-normal tracking-[-0.02em] text-balance text-[#131111]">
+        <h2 className="m-0 max-w-[22em] font-outfit text-[clamp(1.75em,4vw,3.375em)] leading-[1.2] font-normal tracking-[-0.02em] text-balance text-[#331207]">
           One standard, every award
         </h2>
         <div className="mt-[clamp(2em,4vw,3.75em)] grid grid-cols-1 gap-[2em] lg:grid-cols-3">
@@ -161,10 +161,10 @@ export default function AboutPage() {
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              <h3 className="mt-[1em] m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#131111] uppercase">
+              <h3 className="mt-[1em] m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
                 {item.title}
               </h3>
-              <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+              <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
                 {item.copy}
               </p>
             </Link>
@@ -182,11 +182,11 @@ export default function AboutPage() {
             className="object-cover object-center"
           />
         </div>
-        <p className="pointer-events-none m-0 mt-[0.6em] text-center font-outfit text-[clamp(1.85em,8.95vw,8.059em)] leading-[1.05] font-medium sm:mt-[-0.2em] sm:leading-[0.74] tracking-[-0.054em] text-[#131111]">
+        <p className="pointer-events-none m-0 mt-[0.6em] text-center font-outfit text-[clamp(1.85em,8.95vw,8.059em)] leading-[1.05] font-medium sm:mt-[-0.2em] sm:leading-[0.74] tracking-[-0.054em] text-[#331207]">
           From workshop to stage
         </p>
         <div className="mx-auto mt-[2em] flex max-w-[34em] flex-col items-center gap-[1.5em] text-center">
-          <p className="m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]">
+          <p className="m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]">
             Whether a single desk award or a hundred custom trophies, the same rules apply: clean
             silhouette, honest material, and a finish you can feel with your eyes closed.
           </p>

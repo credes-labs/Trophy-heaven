@@ -14,7 +14,7 @@ import { EditorialWatermark } from "@/components/layout/editorial/editorial-wate
 import { Skeleton } from "@/components/ui/skeleton"
 
 const textLink =
-  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 function orderLabel(order: HttpTypes.StoreOrder) {
   return order.display_id != null ? `#TH-${order.display_id}` : order.id.slice(0, 12)
@@ -91,10 +91,10 @@ export default function AccountDashboardPage() {
       <header className="relative overflow-hidden">
         <EditorialWatermark>account</EditorialWatermark>
         <EditorialEyebrow>Account</EditorialEyebrow>
-        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
           {firstName ? `Welcome back, ${firstName}` : "Welcome back"}
         </h1>
-        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           Manage orders, designs, and account preferences.
         </p>
       </header>
@@ -102,11 +102,11 @@ export default function AccountDashboardPage() {
       <ul className="mt-[2.5em] m-0 grid list-none gap-[1.5em] border-y border-[#CDCDCD] p-0 sm:grid-cols-3">
         {stats.map((stat) => (
           <li key={stat.href} className="py-[1.25em] sm:px-[1em] sm:first:pl-0">
-            <p className="m-0 flex items-center gap-[0.5em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#131111] uppercase">
+            <p className="m-0 flex items-center gap-[0.5em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] uppercase">
               <stat.icon className="size-[1em] text-gold" aria-hidden />
               {stat.label}
             </p>
-            <p className="mt-[0.35em] m-0 font-outfit text-[2em] leading-none font-light tracking-[-0.04em] text-[#131111] tabular-nums">
+            <p className="mt-[0.35em] m-0 font-outfit text-[2em] leading-none font-light tracking-[-0.04em] text-[#331207] tabular-nums">
               {stat.value}
             </p>
             <Link href={stat.href} className={`mt-[0.75em] inline-block ${textLink}`}>
@@ -118,7 +118,7 @@ export default function AccountDashboardPage() {
 
       <section className="mt-[3em]">
         <div className="flex flex-wrap items-baseline justify-between gap-[1em]">
-          <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111]">
+          <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
             Recent orders
           </h2>
           <Link href="/account/orders" className={textLink}>
@@ -146,10 +146,10 @@ export default function AccountDashboardPage() {
               <li key={order.id} className="border-b border-[#CDCDCD]">
                 <Link
                   href={`/account/orders/${order.id}`}
-                  className="flex flex-wrap items-baseline justify-between gap-x-[1.5em] gap-y-[0.35em] py-[1.15em] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+                  className="flex flex-wrap items-baseline justify-between gap-x-[1.5em] gap-y-[0.35em] py-[1.15em] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                 >
                   <div>
-                    <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#131111]">
+                    <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                       {orderLabel(order)}
                     </p>
                     <p className="mt-[0.2em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
@@ -157,7 +157,7 @@ export default function AccountDashboardPage() {
                       {(order.fulfillment_status || order.status).replaceAll("_", " ")}
                     </p>
                   </div>
-                  <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#131111] tabular-nums">
+                  <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207] tabular-nums">
                     {formatMoney(order.total ?? 0, order.currency_code)}
                   </p>
                 </Link>
@@ -169,7 +169,7 @@ export default function AccountDashboardPage() {
 
       <section className="mt-[3em]">
         <div className="flex flex-wrap items-baseline justify-between gap-[1em]">
-          <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111]">
+          <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
             Saved designs
           </h2>
           <Link href="/account/designs" className={textLink}>
@@ -200,7 +200,7 @@ export default function AccountDashboardPage() {
                     </div>
                   )}
                 </div>
-                <p className="mt-[0.75em] m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#131111]">
+                <p className="mt-[0.75em] m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                   {design.name}
                 </p>
                 <p className="mt-[0.2em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">

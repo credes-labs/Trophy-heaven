@@ -32,7 +32,7 @@ export default function GiftCardsPage() {
           {AMOUNTS.map((amount) => (
             <li
               key={amount}
-              className="border border-[#131111]/15 px-[1.25em] py-[0.75em] font-outfit text-[1em] text-[#131111] tabular-nums"
+              className="border border-[#331207]/15 px-[1.25em] py-[0.75em] font-outfit text-[1em] text-[#331207] tabular-nums"
             >
               {amount}
             </li>

@@ -31,15 +31,15 @@ export function BlogCard({ post, categories = [], featured = false, className }:
           </div>
           <div className="lg:col-span-5">
             <MetaLine category={category} date={date} readTime={post.read_time_minutes} />
-            <h2 className="mt-[0.75em] m-0 font-outfit text-[clamp(1.75em,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#131111]">
+            <h2 className="mt-[0.75em] m-0 font-outfit text-[clamp(1.75em,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#331207]">
               {post.title}
             </h2>
             {post.excerpt ? (
-              <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+              <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
                 {post.excerpt}
               </p>
             ) : null}
-            <span className="mt-[1.5em] inline-block font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em]">
+            <span className="mt-[1.5em] inline-block font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]">
               Read →
             </span>
           </div>
@@ -58,11 +58,11 @@ export function BlogCard({ post, categories = [], featured = false, className }:
           readTime={post.read_time_minutes}
           className="mt-[1em]"
         />
-        <h3 className="mt-[0.5em] m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111]">
+        <h3 className="mt-[0.5em] m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
           {post.title}
         </h3>
         {post.excerpt ? (
-          <p className="mt-[0.5em] m-0 line-clamp-3 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+          <p className="mt-[0.5em] m-0 line-clamp-3 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
             {post.excerpt}
           </p>
         ) : null}

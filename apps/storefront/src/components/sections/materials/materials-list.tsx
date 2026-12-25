@@ -20,7 +20,7 @@ export function MaterialsList({
           onPointerLeave={() => onHoverKind(null)}
         >
           <div ref={slots[index]} className={MATERIAL_SLOT_CLASS} aria-hidden="true" />
-          <h3 className="m-0 font-outfit text-[1.125em] font-normal tracking-[-0.02em] text-balance text-[#131111]">
+          <h3 className="m-0 font-outfit text-[1.125em] font-normal tracking-[-0.02em] text-balance text-[#331207]">
             {item.name}
           </h3>
           <p className="mt-[0.5em] m-0 font-outfit text-[0.9375em] leading-[1.45] text-pretty text-[#6B635C]">

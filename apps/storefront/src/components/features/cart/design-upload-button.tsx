@@ -74,13 +74,13 @@ export function DesignUploadButton({
         onChange={(e) => void onPick(e.target.files?.[0])}
       />
       {value ? (
-        <div className="flex min-w-0 items-center gap-2 font-outfit text-[0.75em] text-[#131111]">
+        <div className="flex min-w-0 items-center gap-2 font-outfit text-[0.75em] text-[#331207]">
           <FileText className="size-3.5 shrink-0 text-[#6B635C]" strokeWidth={1.5} aria-hidden />
           <a
             href={value.url}
             target="_blank"
             rel="noreferrer"
-            className="min-w-0 truncate text-[#131111] underline underline-offset-[0.2em]"
+            className="min-w-0 truncate text-[#331207] underline underline-offset-[0.2em]"
           >
             {value.filename}
           </a>
@@ -88,7 +88,7 @@ export function DesignUploadButton({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={disabled || busy}
-            className="shrink-0 text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+            className="shrink-0 text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           >
             {busy ? "Uploading…" : "Replace"}
           </button>
@@ -97,7 +97,7 @@ export function DesignUploadButton({
             onClick={() => void onRemove()}
             disabled={disabled || busy}
             aria-label={`Remove ${value.filename}`}
-            className="flex size-6 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#131111]"
+            className="flex size-6 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#331207]"
           >
             <X className="size-3.5" strokeWidth={1.5} aria-hidden />
           </button>
@@ -107,7 +107,7 @@ export function DesignUploadButton({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled || busy}
-          className="inline-flex items-center gap-1.5 font-outfit text-[0.75em] tracking-[0.06em] text-[#131111] uppercase underline-offset-[0.2em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 font-outfit text-[0.75em] tracking-[0.06em] text-[#331207] uppercase underline-offset-[0.2em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
         >
           <Upload className="size-3.5" strokeWidth={1.5} aria-hidden />
           {busy ? "Uploading…" : (children ?? label)}

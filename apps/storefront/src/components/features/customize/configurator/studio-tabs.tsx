@@ -38,7 +38,7 @@ export function StudioTabs<Id extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="grid auto-cols-fr grid-flow-col border-b border-[#131111]/10"
+      className="grid auto-cols-fr grid-flow-col border-b border-[#331207]/10"
     >
       {tabs.map((t, index) => {
         const selected = t.id === value
@@ -57,10 +57,10 @@ export function StudioTabs<Id extends string>({
             onClick={() => onChange(t.id)}
             onKeyDown={(e) => onKey(e, index)}
             className={cn(
-              "-mb-px flex h-11 min-w-0 items-center justify-center border-b-2 px-0.5 font-outfit text-[12px] tracking-[-0.01em] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#131111] lg:text-[13px]",
+              "-mb-px flex h-11 min-w-0 items-center justify-center border-b-2 px-0.5 font-outfit text-[12px] tracking-[-0.01em] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#331207] lg:text-[13px]",
               selected
                 ? "border-maroon font-medium text-maroon"
-                : "border-transparent text-[#6B635C] hover:text-[#131111]"
+                : "border-transparent text-[#6B635C] hover:text-[#331207]"
             )}
           >
             {t.label}

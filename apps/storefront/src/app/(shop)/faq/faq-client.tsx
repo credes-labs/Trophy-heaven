@@ -8,7 +8,7 @@ import type { FaqItem } from "./page"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 )
 
 const CATEGORIES = [
@@ -56,10 +56,10 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
               type="button"
               onClick={() => setCategory(cat)}
               className={cn(
-                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
+                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                 category === cat
-                  ? "text-[#131111] underline underline-offset-[0.2em]"
-                  : "text-[#6B635C] hover:text-[#131111]"
+                  ? "text-[#331207] underline underline-offset-[0.2em]"
+                  : "text-[#6B635C] hover:text-[#331207]"
               )}
             >
               {cat}
@@ -68,7 +68,7 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
         </div>
 
         {filtered.length === 0 ? (
-          <p className="mt-[2.5em] font-outfit text-[1.125em] leading-[1.4] text-[#131111]/70">
+          <p className="mt-[2.5em] font-outfit text-[1.125em] leading-[1.4] text-[#331207]/70">
             Nothing matches. Try another word, or{" "}
             <button
               type="button"
@@ -76,7 +76,7 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
                 setCategory("All")
                 setQuery("")
               }}
-              className="cursor-pointer border-0 bg-transparent p-0 font-outfit uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+              className="cursor-pointer border-0 bg-transparent p-0 font-outfit uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             >
               clear filters
             </button>
@@ -86,10 +86,10 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
           <Accordion type="single" className="mt-[2em] divide-y divide-[#CDCDCD] border-y border-[#CDCDCD]">
             {filtered.map((item, i) => (
               <AccordionItem key={item.q} value={`faq-${i}`} className="border-0 px-0">
-                <AccordionTrigger className="py-[1.25em] text-left font-outfit text-[1.25em] leading-[1.3] font-normal tracking-[-0.02em] text-[#131111] hover:opacity-70 hover:no-underline [&>svg]:size-[1.75em] [&>svg]:text-[#C2C2C2]">
+                <AccordionTrigger className="py-[1.25em] text-left font-outfit text-[1.25em] leading-[1.3] font-normal tracking-[-0.02em] text-[#331207] hover:opacity-70 hover:no-underline [&>svg]:size-[1.75em] [&>svg]:text-[#C2C2C2]">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="max-w-[68ch] pb-[1.5em] font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-pretty text-[#131111]/70">
+                <AccordionContent className="max-w-[68ch] pb-[1.5em] font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-pretty text-[#331207]/70">
                   {item.a}
                 </AccordionContent>
               </AccordionItem>
@@ -99,10 +99,10 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
       </div>
 
       <aside className="lg:col-span-4 lg:pt-[0.25em]">
-        <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#131111] uppercase">
+        <p className="m-0 font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
           Still looking
         </p>
-        <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           The Bangalore studio replies within one business day — briefs, samples, and bulk programs
           included.
         </p>

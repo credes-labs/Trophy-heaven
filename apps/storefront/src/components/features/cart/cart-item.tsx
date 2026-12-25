@@ -13,7 +13,7 @@ import { customProof, engravedText } from "@/lib/customization-summary"
 import { fadeUp } from "@/lib/animations"
 
 const stepperClass =
-  "rounded-[0.125em] border-[#131111]/20 [&_button]:h-9 [&_button]:w-9 [&_button]:hover:bg-[#131111]/5 [&_span]:h-9 [&_span]:min-w-[2.25rem] [&_span]:border-[#131111]/20 [&_span]:font-outfit [&_span]:text-[0.875em]"
+  "rounded-[0.125em] border-[#331207]/20 [&_button]:h-9 [&_button]:w-9 [&_button]:hover:bg-[#331207]/5 [&_span]:h-9 [&_span]:min-w-[2.25rem] [&_span]:border-[#331207]/20 [&_span]:font-outfit [&_span]:text-[0.875em]"
 
 export function CartItem({
   item,
@@ -47,13 +47,13 @@ export function CartItem({
       initial="hidden"
       animate="visible"
       exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0, transition: { duration: 0.2 } }}
-      className="cart-item-row overflow-hidden border-b border-[#131111]/12 py-[1.5em] first:pt-0"
+      className="cart-item-row overflow-hidden border-b border-[#331207]/12 py-[1.5em] first:pt-0"
     >
       <button
         type="button"
         onClick={() => onRemove(item.id)}
         aria-label={`Remove ${title} from cart`}
-        className="flex h-8 w-8 items-center justify-center text-[#6B635C] transition-colors hover:text-[#131111]"
+        className="flex h-8 w-8 items-center justify-center text-[#6B635C] transition-colors hover:text-[#331207]"
       >
         <X className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
       </button>
@@ -64,12 +64,12 @@ export function CartItem({
         {handle ? (
           <Link
             href={`/products/${handle}`}
-            className="font-outfit text-[0.9375em] leading-[1.35] font-medium tracking-[-0.02em] text-[#131111] no-underline hover:opacity-70"
+            className="font-outfit text-[0.9375em] leading-[1.35] font-medium tracking-[-0.02em] text-[#331207] no-underline hover:opacity-70"
           >
             {title}
           </Link>
         ) : (
-          <p className="m-0 font-outfit text-[0.9375em] leading-[1.35] font-medium tracking-[-0.02em] text-[#131111]">
+          <p className="m-0 font-outfit text-[0.9375em] leading-[1.35] font-medium tracking-[-0.02em] text-[#331207]">
             {title}
           </p>
         )}
@@ -109,7 +109,7 @@ export function CartItem({
         transition={{ duration: 0.2 }}
         className="text-right sm:min-w-[6.5em]"
       >
-        <p className="m-0 font-outfit text-[0.9375em] font-medium tracking-[-0.02em] text-[#131111] tabular-nums">
+        <p className="m-0 font-outfit text-[0.9375em] font-medium tracking-[-0.02em] text-[#331207] tabular-nums">
           {formatMoney(lineTotal, currency)}
         </p>
         <p className="mt-[0.15em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] tabular-nums">

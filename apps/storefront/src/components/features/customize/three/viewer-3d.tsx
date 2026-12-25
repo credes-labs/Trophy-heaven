@@ -122,20 +122,20 @@ export function Viewer3D({
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSpin((s) => !s)}
-          className="rounded-md border border-border px-3 py-1.5 text-sm text-[#131111] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+          className="rounded-md border border-border px-3 py-1.5 text-sm text-[#331207] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           {spin ? "Stop spin" : "360° spin"}
         </button>
         <button
           onClick={screenshot}
-          className="rounded-md border border-border px-3 py-1.5 text-sm text-[#131111] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+          className="rounded-md border border-border px-3 py-1.5 text-sm text-[#331207] hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           Screenshot
         </button>
         {arSupported ? (
           <button
             onClick={() => xrStore.enterAR()}
-            className="rounded-md border border-[#131111] px-3 py-1.5 text-sm text-[#131111] hover:bg-[#131111]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+            className="rounded-md border border-[#331207] px-3 py-1.5 text-sm text-[#331207] hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           >
             View in AR
           </button>

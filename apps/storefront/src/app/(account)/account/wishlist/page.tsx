@@ -84,10 +84,10 @@ export default function WishlistPage() {
       <header className="relative overflow-hidden">
         <EditorialWatermark>saved</EditorialWatermark>
         <EditorialEyebrow>Saved</EditorialEyebrow>
-        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
           Wishlist
         </h1>
-        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           {loading
             ? "Pieces you’ve saved for later."
             : rows.length > 0
@@ -108,7 +108,7 @@ export default function WishlistPage() {
         </div>
       ) : rows.length === 0 ? (
         <div className="mt-[2.5em]">
-          <p className="m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+          <p className="m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
             Your wishlist is empty.
           </p>
           <div className="mt-[1.75em]">
@@ -122,7 +122,7 @@ export default function WishlistPage() {
               {product ? (
                 <EditorialProductCard product={product} />
               ) : (
-                <p className="m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+                <p className="m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
                   Product unavailable
                 </p>
               )}
@@ -135,7 +135,7 @@ export default function WishlistPage() {
                   aria-label="Remove from wishlist"
                   disabled={removing === item.id}
                   onClick={() => void handleRemove(item.id)}
-                  className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] disabled:opacity-50"
+                  className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] disabled:opacity-50"
                 >
                   {removing === item.id ? "Removing" : "Remove"}
                 </button>

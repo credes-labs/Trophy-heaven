@@ -104,7 +104,7 @@ export function ProductCard({
     return (
       <article
         className={cn(
-          "group flex gap-4 overflow-hidden border border-[#131111]/15 bg-white p-3",
+          "group flex gap-4 overflow-hidden border border-[#331207]/15 bg-white p-3",
           className
         )}
       >
@@ -137,7 +137,7 @@ export function ProductCard({
           )}
           <Link
             href={href}
-            className="line-clamp-1 font-outfit font-normal tracking-[-0.02em] text-[#131111] text-balance hover:underline"
+            className="line-clamp-1 font-outfit font-normal tracking-[-0.02em] text-[#331207] text-balance hover:underline"
           >
             {product.title}
           </Link>
@@ -147,7 +147,7 @@ export function ProductCard({
             </p>
           )}
           <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-            <span className="font-outfit text-sm text-[#131111] tabular-nums">
+            <span className="font-outfit text-sm text-[#331207] tabular-nums">
               {price ? formatMoney(price.amount, price.currency) : "—"}
             </span>
             {price?.original != null && (
@@ -161,7 +161,7 @@ export function ProductCard({
               loading={loading && added}
               onClick={handleQuickAdd}
               disabled={!variantId}
-              className="min-h-11 rounded-full border-0 bg-[#131111] text-[#F2F1EF] hover:bg-[#131111]"
+              className="min-h-11 rounded-[7px] border-0 bg-maroon text-[#F6EFE4] hover:bg-[#8A2D25]"
             >
               {added ? "Added" : "Add to cart"}
             </Button>
@@ -174,7 +174,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden border border-[#131111]/15 bg-white",
+        "group flex flex-col overflow-hidden border border-[#331207]/15 bg-white",
         className
       )}
     >
@@ -199,7 +199,7 @@ export function ProductCard({
         <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-col gap-1.5">
           {onSale && salePct > 0 && <Badge variant="sale">-{salePct}%</Badge>}
           {isCustomizable(level) && (
-            <Badge className="bg-[#131111] text-[#F2F1EF]">Customizable</Badge>
+            <Badge className="bg-[#331207] text-[#F2F1EF]">Customizable</Badge>
           )}
         </div>
 
@@ -210,16 +210,16 @@ export function ProductCard({
             aria-pressed={wishlisted}
             disabled={wishlistBusy}
             onClick={() => void toggleWishlist()}
-            className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#131111] transition-colors hover:bg-white disabled:opacity-60"
+            className="absolute right-2 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#331207] transition-colors hover:bg-white disabled:opacity-60"
           >
-            <Heart className={cn("h-4 w-4", wishlisted && "fill-[#131111] text-[#131111]")} />
+            <Heart className={cn("h-4 w-4", wishlisted && "fill-[#331207] text-[#331207]")} />
           </button>
         )}
 
         <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full bg-gradient-to-t from-walnut/80 to-transparent p-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <Button
             size="sm"
-            className="min-h-11 w-full rounded-full border-0 bg-[#131111] text-[#F2F1EF] hover:bg-[#131111]"
+            className="min-h-11 w-full rounded-[7px] border-0 bg-maroon text-[#F6EFE4] hover:bg-[#8A2D25]"
             variant={accent ?? "default"}
             loading={loading && added}
             onClick={handleQuickAdd}
@@ -238,7 +238,7 @@ export function ProductCard({
         )}
         <Link
           href={href}
-          className="line-clamp-2 font-outfit text-sm font-normal tracking-[-0.02em] text-[#131111] text-balance hover:underline"
+          className="line-clamp-2 font-outfit text-sm font-normal tracking-[-0.02em] text-[#331207] text-balance hover:underline"
         >
           {product.title}
         </Link>
@@ -246,7 +246,7 @@ export function ProductCard({
           {CUSTOMIZATION_LABELS[level] ?? "Product"}
         </p>
         <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <span className="font-outfit text-sm text-[#131111] tabular-nums">
+          <span className="font-outfit text-sm text-[#331207] tabular-nums">
             {price ? `From ${formatMoney(price.amount, price.currency)}` : "—"}
           </span>
           {price?.original != null && (

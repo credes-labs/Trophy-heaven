@@ -240,8 +240,8 @@ export default async function ProductPage({ params }: Props) {
                       key={i}
                       viewBox="0 0 24 24"
                       className="h-3.5 w-3.5"
-                      fill={filled ? "#131111" : "none"}
-                      stroke="#131111"
+                      fill={filled ? "#331207" : "none"}
+                      stroke="#331207"
                       strokeWidth="1.5"
                       strokeOpacity={filled ? 1 : 0.25}
                       aria-hidden

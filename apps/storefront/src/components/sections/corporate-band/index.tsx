@@ -35,9 +35,9 @@ export function CorporateBandSection() {
           {POINTS.map((point) => (
             <li
               key={point}
-              className="flex items-start gap-[0.75em] border-b border-[#131111]/10 pb-[0.85em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]"
+              className="flex items-start gap-[0.75em] border-b border-[#331207]/10 pb-[0.85em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]"
             >
-              <span className="mt-[0.45em] size-[0.4em] shrink-0 rounded-full bg-[#131111]" aria-hidden />
+              <span className="mt-[0.45em] size-[0.4em] shrink-0 rounded-full bg-[#331207]" aria-hidden />
               {point}
             </li>
           ))}

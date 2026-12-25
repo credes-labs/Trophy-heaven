@@ -39,8 +39,8 @@ export function SubcategoryNav({ items, active, onSelect, className }: Subcatego
               onClick={() => onSelect(value)}
               aria-pressed={isActive}
               className={cn(
-                "inline-flex min-h-6 items-center transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]",
-                isActive ? "text-[#1A1A1A]" : "text-[#1A1A1A]/70 hover:text-[#1A1A1A]"
+                "inline-flex min-h-6 items-center transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+                isActive ? "text-[#331207]" : "text-[#331207]/70 hover:text-[#331207]"
               )}
             >
               {item === "All" ? "All Pieces" : item}

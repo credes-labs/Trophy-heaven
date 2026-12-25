@@ -149,7 +149,7 @@ export function ImageGallery({
       <Dialog open={lightbox} onOpenChange={setLightbox}>
         <DialogContent
           size="fullscreen"
-          className="m-0 flex items-center justify-center border-0 bg-[#131111]/95 p-0"
+          className="m-0 flex items-center justify-center border-0 bg-[#331207]/95 p-0"
         >
           <div className="relative flex h-full w-full items-center justify-center px-12">
             {current.url && (

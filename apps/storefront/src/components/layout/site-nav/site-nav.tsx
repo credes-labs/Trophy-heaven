@@ -173,13 +173,13 @@ function NavFlyout({
             }
           }}
         >
-          <ul className="m-0 list-none border border-[#131111]/10 bg-white py-3 shadow-[0_12px_40px_rgba(19,17,17,0.12)]">
+          <ul className="m-0 list-none border border-[#331207]/10 bg-white py-3 shadow-[0_12px_40px_rgba(19,17,17,0.12)]">
             {children.map((child) => (
               <li key={`${child.href}-${child.label}`}>
                 <Link
                   href={child.href}
                   role="menuitem"
-                  className="flex min-h-6 items-center px-5 py-2 font-outfit text-[13px] font-normal tracking-[0.08em] text-[#131111] uppercase transition-colors hover:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[#131111]"
+                  className="flex min-h-6 items-center px-5 py-2 font-outfit text-[13px] font-normal tracking-[0.08em] text-[#331207] uppercase transition-colors hover:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[#331207]"
                   onClick={onClose}
                 >
                   {child.label}

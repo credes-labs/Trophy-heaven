@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 )
 
 type ProductOption = { id: string; title: string; variantId?: string }
@@ -173,7 +173,7 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
             key={label}
             className={cn(
               "list-none font-outfit text-[0.875em] leading-[1.25em] tracking-[-0.02em] uppercase",
-              step === i + 1 ? "text-[#131111] underline underline-offset-[0.2em]" : "text-[#6B635C]"
+              step === i + 1 ? "text-[#331207] underline underline-offset-[0.2em]" : "text-[#6B635C]"
             )}
           >
             {String(i + 1).padStart(2, "0")} / {label}
@@ -190,11 +190,11 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
       {step === 1 && (
         <div className="mt-[2em] max-w-[32em] space-y-[1.75em]">
           {!profile ? (
-            <p className="mx-0 mt-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+            <p className="mx-0 mt-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
               No corporate profile yet — prepaid checkout only.{" "}
               <Link
                 href="/account/corporate"
-                className="text-[#131111] uppercase underline underline-offset-[0.15em]"
+                className="text-[#331207] uppercase underline underline-offset-[0.15em]"
               >
                 Create one
               </Link>{" "}
@@ -202,7 +202,7 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
             </p>
           ) : null}
           {profile && !profile.is_verified ? (
-            <p className="mx-0 mt-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+            <p className="mx-0 mt-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
               {profile.company_name} is pending verification. Net terms unlock after an admin
               verifies the account.
             </p>
@@ -268,18 +268,17 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
       {step === 2 && order ? (
         <div className="mt-[2em]">
           <div className="flex flex-wrap items-center gap-[1.5em] border-y border-[#CDCDCD] py-[1.75em]">
-            <label className="inline-flex h-[3.875em] w-[19.5em] max-w-full cursor-pointer items-center justify-center gap-[1.25em] rounded-full bg-[#131111] py-[0.625em] pr-[0.625em] pl-[0.5em] font-outfit text-[1em] leading-[1.25em] font-light tracking-[-0.02em] text-[#F2F1EF] uppercase">
-              <span className="size-[0.5em] shrink-0 rounded-full bg-white" aria-hidden />
+            <label className="inline-flex h-[3.25rem] w-auto max-w-full cursor-pointer items-center justify-center rounded-[7px] bg-maroon px-6 font-outfit text-[15px] font-medium text-[#F6EFE4]">
               {busy ? "Processing" : "Upload .xlsx / .csv"}
               <input type="file" accept=".xlsx,.xls,.csv" onChange={onFile} className="hidden" disabled={busy} />
             </label>
-            <p className="m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+            <p className="m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
               Columns: name, designation, award_category.
             </p>
           </div>
 
           {summary ? (
-            <p className="mt-[1.5em] m-0 flex flex-wrap gap-x-[1.75em] font-outfit text-[0.875em] tracking-[-0.02em] uppercase text-[#131111]/70">
+            <p className="mt-[1.5em] m-0 flex flex-wrap gap-x-[1.75em] font-outfit text-[0.875em] tracking-[-0.02em] uppercase text-[#331207]/70">
               <span>Total {summary.total}</span>
               <span>Valid {summary.valid}</span>
               <span className={summary.invalid > 0 ? "text-[#8A2D25]" : undefined}>
@@ -343,16 +342,16 @@ export function BulkOrderWizard({ products }: { products: ProductOption[] }) {
 
       {step === 3 && confirmResult ? (
         <div className="mt-[2em] max-w-[32em]">
-          <h2 className="m-0 font-outfit text-[clamp(1.75rem,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#131111]">
+          <h2 className="m-0 font-outfit text-[clamp(1.75rem,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#331207]">
             Bulk order ready
           </h2>
-          <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+          <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
             {confirmResult.count > 0
               ? `${confirmResult.count} personalized designs were generated and added to your cart.`
               : "Your designs were generated. Review them in your gallery, then proceed to checkout."}
           </p>
           {confirmResult.net_terms ? (
-            <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+            <p className="mt-[1em] m-0 font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
               Payment: {confirmResult.payment_terms === "net_30" ? "Net 30" : "Net 60"} — billed to
               your corporate account (no prepaid gateway).
             </p>

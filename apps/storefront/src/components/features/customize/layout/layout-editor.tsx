@@ -239,7 +239,7 @@ export function LayoutEditorProvider({
   const [selectedFont, setSelectedFont] = useState<string>(
     plaque ? getFont(plaque.font).family2d : ENGRAVING_FONTS[0]
   )
-  const [fillColor, setFillColor] = useState(plaque ? inkFor(plaque) : "#1a1a1a")
+  const [fillColor, setFillColor] = useState(plaque ? inkFor(plaque) : "#331207")
   const [layers, setLayers] = useState<Layer[]>([])
   const [gallery, setGallery] = useState<DesignRecord[]>([])
   const [selection, setSelection] = useState<LayoutSelection | null>(null)
@@ -923,7 +923,7 @@ export function LayoutEditorProvider({
     fillColor,
     inkSwatches: plaque
       ? [inkFor({ ...plaque, fill: "natural" }), "#d9b46a", "#141210"]
-      : ["#1a1a1a", "#d9b46a", "#ffffff"],
+      : ["#331207", "#d9b46a", "#ffffff"],
     name,
     setName: (next) => {
       setNameState(next)
@@ -1092,7 +1092,7 @@ function PlaqueFaceArt({
 
 const STAGE_PADDING = { x: 12, top: 56, bottom: 56 }
 const roundControl =
-  "flex size-[2.5em] items-center justify-center rounded-full border border-[#131111]/15 bg-white/85 text-[#131111] backdrop-blur-sm transition-colors hover:bg-white disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "flex size-[2.5em] items-center justify-center rounded-full border border-[#331207]/15 bg-white/85 text-[#331207] backdrop-blur-sm transition-colors hover:bg-white disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 /** The 2D canvas cell: plaque art, Fabric layer, safe-area guide and history controls. */
 export function LayoutStage({ className }: { className?: string }) {
@@ -1162,7 +1162,7 @@ export function LayoutStage({ className }: { className?: string }) {
             />
           ) : null}
           <div
-            className="pointer-events-none absolute z-30 rounded-[2px] border-2 border-dashed border-[#131111]/40"
+            className="pointer-events-none absolute z-30 rounded-[2px] border-2 border-dashed border-[#331207]/40"
             style={{ left: area.x, top: area.y, width: area.width, height: area.height }}
           />
         </div>
@@ -1196,7 +1196,7 @@ export function LayoutStage({ className }: { className?: string }) {
           <button
             type="button"
             onClick={() => editor.validate()}
-            className="h-[2.5em] rounded-full border border-[#131111]/15 bg-white/85 px-[1em] font-outfit text-[0.75em] tracking-[0.08em] text-[#131111] uppercase backdrop-blur-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+            className="h-[2.5em] rounded-full border border-[#331207]/15 bg-white/85 px-[1em] font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase backdrop-blur-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           >
             Validate
           </button>
@@ -1238,7 +1238,7 @@ function PhotoEngraveControls({ params }: { params: EngraveParams }) {
         </span>
       </div>
       <div className="flex items-center justify-between gap-3">
-        <span id={`${id}-switch`} className="font-outfit text-[0.875em] text-[#131111]">
+        <span id={`${id}-switch`} className="font-outfit text-[0.875em] text-[#331207]">
           Engrave effect
         </span>
         <button
@@ -1248,8 +1248,8 @@ function PhotoEngraveControls({ params }: { params: EngraveParams }) {
           aria-labelledby={`${id}-switch`}
           onClick={() => editor.setEngrave({ enabled: !params.enabled })}
           className={cn(
-            "relative h-[1.6em] w-[2.9em] shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
-            params.enabled ? "bg-[#131111]" : "bg-[#131111]/20"
+            "relative h-[1.6em] w-[2.9em] shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+            params.enabled ? "bg-[#331207]" : "bg-[#331207]/20"
           )}
         >
           <span
@@ -1277,10 +1277,10 @@ function PhotoEngraveControls({ params }: { params: EngraveParams }) {
               disabled={!params.enabled}
               onClick={() => editor.setEngrave({ style: s.id })}
               className={cn(
-                "h-[2.3em] flex-1 rounded-full border font-outfit text-[0.75em] tracking-[0.06em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
+                "h-[2.3em] flex-1 rounded-full border font-outfit text-[0.75em] tracking-[0.06em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                 on
-                  ? "border-[#131111] bg-[#131111] text-[#F2F1EF]"
-                  : "border-[#131111]/20 text-[#131111] hover:bg-[#131111]/5"
+                  ? "border-[#331207] bg-[#331207] text-[#F2F1EF]"
+                  : "border-[#331207]/20 text-[#331207] hover:bg-[#331207]/5"
               )}
             >
               {s.label}
@@ -1293,7 +1293,7 @@ function PhotoEngraveControls({ params }: { params: EngraveParams }) {
           <div key={s.key} className="flex items-center gap-[0.7em]">
             <label
               htmlFor={`${id}-${s.key}`}
-              className="w-[5.6em] shrink-0 font-outfit text-[0.8125em] text-[#131111]"
+              className="w-[5.6em] shrink-0 font-outfit text-[0.8125em] text-[#331207]"
             >
               {s.label}
             </label>
@@ -1306,7 +1306,7 @@ function PhotoEngraveControls({ params }: { params: EngraveParams }) {
               disabled={!params.enabled}
               value={Math.round(params[s.key] * 100)}
               onChange={(e) => editor.setEngrave({ [s.key]: Number(e.target.value) / 100 })}
-              className="h-[1.4em] min-w-0 flex-1 accent-[#131111]"
+              className="h-[1.4em] min-w-0 flex-1 accent-[#331207]"
             />
           </div>
         ))}
@@ -1330,11 +1330,11 @@ function PhotoEngraveControls({ params }: { params: EngraveParams }) {
 
 const LAYERS_PER_PAGE = 3
 const smallButton =
-  "flex size-[2.25em] shrink-0 items-center justify-center rounded-full border border-[#131111]/20 text-[#131111] hover:bg-[#131111]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "flex size-[2.25em] shrink-0 items-center justify-center rounded-full border border-[#331207]/20 text-[#331207] hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 const groupLabel =
-  "m-0 font-outfit text-[0.6875em] font-medium tracking-[0.14em] text-[#131111] uppercase"
+  "m-0 font-outfit text-[0.6875em] font-medium tracking-[0.14em] text-[#331207] uppercase"
 const pillButton =
-  "relative flex h-[2.5em] flex-1 items-center justify-center gap-[0.5em] rounded-full border border-[#131111]/25 font-outfit text-[0.75em] tracking-[0.08em] text-[#131111] uppercase transition-colors hover:bg-[#131111]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "relative flex h-[2.5em] flex-1 items-center justify-center gap-[0.5em] rounded-full border border-[#331207]/25 font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase transition-colors hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 /** Text, logo and layer tools — sized to sit in the panel without scrolling. */
 export function LayoutComposePanel() {
@@ -1373,7 +1373,7 @@ export function LayoutComposePanel() {
             id={`${fileId}-font`}
             value={editor.selectedFont}
             onChange={(e) => editor.applyFont(e.target.value)}
-            className="h-[2.25em] min-w-0 flex-1 rounded-full border border-[#131111]/20 bg-white px-[0.8em] font-outfit text-[0.875em] text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+            className="h-[2.25em] min-w-0 flex-1 rounded-full border border-[#331207]/20 bg-white px-[0.8em] font-outfit text-[0.875em] text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           >
             {ENGRAVING_FONTS.map((f) => (
               <option key={f} value={f}>
@@ -1417,8 +1417,8 @@ export function LayoutComposePanel() {
                 aria-label={`Text colour ${color}`}
                 aria-pressed={on}
                 className={cn(
-                  "size-[1.9em] rounded-full ring-offset-2 ring-offset-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#131111]",
-                  on ? "ring-[1.5px] ring-[#131111]" : "ring-1 ring-[#131111]/15"
+                  "size-[1.9em] rounded-full ring-offset-2 ring-offset-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#331207]",
+                  on ? "ring-[1.5px] ring-[#331207]" : "ring-1 ring-[#331207]/15"
                 )}
                 style={{ backgroundColor: color }}
               />
@@ -1429,7 +1429,7 @@ export function LayoutComposePanel() {
             value={editor.fillColor}
             onChange={(e) => editor.applyColor(e.target.value)}
             aria-label="Text color"
-            className="h-[1.9em] w-[1.9em] cursor-pointer rounded-full border border-[#131111]/20 bg-transparent p-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+            className="h-[1.9em] w-[1.9em] cursor-pointer rounded-full border border-[#331207]/20 bg-transparent p-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           />
         </div>
         <div className="flex gap-[0.5em]">
@@ -1440,7 +1440,7 @@ export function LayoutComposePanel() {
           <label
             className={cn(
               pillButton,
-              "cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#131111]"
+              "cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#331207]"
             )}
           >
             <ImagePlus className="size-[1.1em]" strokeWidth={1.5} aria-hidden />
@@ -1495,12 +1495,12 @@ export function LayoutComposePanel() {
             {visible.map((l) => (
               <li
                 key={l.id}
-                className="flex items-center gap-2 rounded-[0.25em] border border-[#131111]/12 bg-white px-[0.7em] py-[0.3em] font-outfit text-[0.8125em]"
+                className="flex items-center gap-2 rounded-[0.25em] border border-[#331207]/12 bg-white px-[0.7em] py-[0.3em] font-outfit text-[0.8125em]"
               >
                 <button
                   type="button"
                   onClick={() => editor.selectLayer(l.id)}
-                  className="min-w-0 flex-1 truncate text-left text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+                  className="min-w-0 flex-1 truncate text-left text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                 >
                   {l.label}
                 </button>
@@ -1508,7 +1508,7 @@ export function LayoutComposePanel() {
                   type="button"
                   onClick={() => editor.toggleLayerVisible(l.id)}
                   aria-label="Toggle visibility"
-                  className="text-[#6B635C] hover:text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+                  className="text-[#6B635C] hover:text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                 >
                   {l.visible ? "Hide" : "Show"}
                 </button>
@@ -1516,7 +1516,7 @@ export function LayoutComposePanel() {
                   type="button"
                   onClick={() => editor.deleteLayer(l.id)}
                   aria-label="Delete layer"
-                  className="text-[#8A2D25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+                  className="text-[#8A2D25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                 >
                   ✕
                 </button>
@@ -1582,7 +1582,7 @@ export function LayoutLibraryPanel() {
           id={nameId}
           value={editor.name}
           onChange={(e) => editor.setName(e.target.value)}
-          className="h-[2.4em] w-full rounded-[0.125em] border border-[#131111]/20 bg-white px-[0.8em] font-outfit text-[0.875em] text-[#131111] focus-visible:border-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+          className="h-[2.4em] w-full rounded-[0.125em] border border-[#331207]/20 bg-white px-[0.8em] font-outfit text-[0.875em] text-[#331207] focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         />
       </div>
       <div className="flex flex-col gap-[0.45em]">
@@ -1614,7 +1614,7 @@ export function LayoutLibraryPanel() {
             <button
               type="button"
               onClick={editor.loadGallery}
-              className="font-outfit text-[0.75em] text-[#131111] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+              className="font-outfit text-[0.75em] text-[#331207] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             >
               Refresh
             </button>
@@ -1633,7 +1633,7 @@ export function LayoutLibraryPanel() {
                   <button
                     type="button"
                     onClick={() => editor.openDesign(d)}
-                    className="w-full overflow-hidden rounded-[0.25em] border border-[#131111]/12 bg-white text-left text-[#131111] hover:border-[#131111]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+                    className="w-full overflow-hidden rounded-[0.25em] border border-[#331207]/12 bg-white text-left text-[#331207] hover:border-[#331207]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                   >
                     {d.preview_url ? (
                       <img

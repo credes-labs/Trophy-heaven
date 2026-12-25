@@ -30,7 +30,7 @@ function Stars({ rating, className }: { rating: number; className?: string }) {
           key={i}
           className={cn(
             "h-3.5 w-3.5",
-            i < Math.round(rating) ? "fill-[#131111] text-[#131111]" : "text-[#131111]/25"
+            i < Math.round(rating) ? "fill-[#331207] text-[#331207]" : "text-[#331207]/25"
           )}
           aria-hidden
         />
@@ -81,7 +81,7 @@ function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted
   if (done) {
     return (
       <div className="pdp-review-card font-outfit text-[0.9375em] tracking-[-0.02em]">
-        <p className="m-0 text-[#131111]">Thank you for your review.</p>
+        <p className="m-0 text-[#331207]">Thank you for your review.</p>
         <p className="mt-1 m-0 text-[#6B635C]">
           It will appear here once our team approves it — usually within a day.
         </p>
@@ -91,7 +91,7 @@ function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted
 
   return (
     <form onSubmit={handleSubmit} className="pdp-review-card space-y-4">
-      <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#131111]">
+      <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
         Here you can review this item.
       </p>
       <div>
@@ -112,7 +112,7 @@ function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted
               <Star
                 className={cn(
                   "h-6 w-6",
-                  value <= rating ? "fill-[#131111] text-[#131111]" : "text-[#131111]/25"
+                  value <= rating ? "fill-[#331207] text-[#331207]" : "text-[#331207]/25"
                 )}
                 aria-hidden
               />
@@ -126,10 +126,10 @@ function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted
         onChange={(e) => setTitle(e.target.value)}
         maxLength={160}
         placeholder="Sum it up in a line"
-        className="rounded-[0.125em] border-[#131111]/20"
+        className="rounded-[0.125em] border-[#331207]/20"
       />
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="review-body" className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111]">
+        <label htmlFor="review-body" className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207]">
           Your review
         </label>
         <textarea
@@ -140,7 +140,7 @@ function ReviewForm({ productId, onSubmitted }: { productId: string; onSubmitted
           maxLength={5000}
           rows={4}
           placeholder="How was the craftsmanship, finish, and delivery?"
-          className="flex w-full rounded-[0.125em] border border-[#131111]/20 bg-transparent px-3 py-2 font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] transition-colors placeholder:text-[#6B635C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#131111]/30"
+          className="flex w-full rounded-[0.125em] border border-[#331207]/20 bg-transparent px-3 py-2 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] transition-colors placeholder:text-[#6B635C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#331207]/30"
         />
       </div>
       {error && (
@@ -256,7 +256,7 @@ export function ProductReviews({ productId }: { productId: string }) {
         {total > 0 ? (
           <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
             <div className="flex items-end gap-3">
-              <p className="m-0 font-outfit text-[2.5em] leading-none font-normal tracking-[-0.04em] text-[#131111]">
+              <p className="m-0 font-outfit text-[2.5em] leading-none font-normal tracking-[-0.04em] text-[#331207]">
                 {average.toFixed(1)}
               </p>
               <div>
@@ -271,9 +271,9 @@ export function ProductReviews({ productId }: { productId: string }) {
                 {(["5", "4", "3", "2", "1"] as const).map((star) => (
                   <li key={star} className="flex items-center gap-2 font-outfit text-[0.75em] text-[#6B635C]">
                     <span className="w-6 shrink-0">{star}★</span>
-                    <span className="h-2 flex-1 overflow-hidden bg-[#131111]/10">
+                    <span className="h-2 flex-1 overflow-hidden bg-[#331207]/10">
                       <span
-                        className="block h-full bg-[#131111]"
+                        className="block h-full bg-[#331207]"
                         style={{ width: `${(distribution[star] / maxBucket) * 100}%` }}
                       />
                     </span>
@@ -293,7 +293,7 @@ export function ProductReviews({ productId }: { productId: string }) {
               <label className="flex items-center gap-2 font-outfit text-[0.875em] text-[#6B635C]">
                 Sort
                 <select
-                  className="h-9 rounded-[0.125em] border border-[#131111]/20 bg-transparent px-3 font-outfit text-[0.875em] text-[#131111]"
+                  className="h-9 rounded-[0.125em] border border-[#331207]/20 bg-transparent px-3 font-outfit text-[0.875em] text-[#331207]"
                   value={sort}
                   onChange={(e) => setSort(e.target.value as ReviewSort)}
                 >
@@ -307,10 +307,10 @@ export function ProductReviews({ productId }: { productId: string }) {
             </div>
             <ul className={cn("m-0 list-none space-y-[1.5em] p-0", loading && "opacity-60")}>
               {(data?.reviews ?? []).map((review) => (
-                <li key={review.id} className="flex gap-[0.85em] border-b border-[#131111]/10 pb-[1.5em] last:border-0 last:pb-0">
+                <li key={review.id} className="flex gap-[0.85em] border-b border-[#331207]/10 pb-[1.5em] last:border-0 last:pb-0">
                   <span
                     aria-hidden
-                    className="flex size-[2.5em] shrink-0 items-center justify-center rounded-full bg-[#D9D9D9] font-outfit text-[0.75em] tracking-[0.06em] text-[#131111]"
+                    className="flex size-[2.5em] shrink-0 items-center justify-center rounded-full bg-[#D9D9D9] font-outfit text-[0.75em] tracking-[0.06em] text-[#331207]"
                   >
                     {reviewInitial(review.title)}
                   </span>
@@ -318,11 +318,11 @@ export function ProductReviews({ productId }: { productId: string }) {
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         {review.title ? (
-                          <p className="m-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#131111]">
+                          <p className="m-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#331207]">
                             {review.title}
                           </p>
                         ) : (
-                          <p className="m-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#131111]">
+                          <p className="m-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#331207]">
                             Customer
                           </p>
                         )}
@@ -339,7 +339,7 @@ export function ProductReviews({ productId }: { productId: string }) {
                     )}
                     <div className="mt-2 flex flex-wrap items-center gap-3 font-outfit text-[0.75em] text-[#6B635C]">
                       {review.is_verified_purchase && (
-                        <span className="inline-flex items-center gap-1 text-[#131111]">
+                        <span className="inline-flex items-center gap-1 text-[#331207]">
                           <BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Verified purchase
                         </span>
                       )}

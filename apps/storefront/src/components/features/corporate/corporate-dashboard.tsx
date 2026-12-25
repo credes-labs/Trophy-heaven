@@ -16,10 +16,10 @@ import { cn } from "@/lib/utils"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 )
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 export function CorporateDashboard() {
   const [loading, setLoading] = useState(true)
@@ -99,7 +99,7 @@ export function CorporateDashboard() {
   if (!profile) {
     return (
       <div className="max-w-[32em] space-y-[1.5em]">
-        <h2 className="m-0 font-outfit text-[1.75em] leading-[1.2] font-normal tracking-[-0.03em] text-balance text-[#131111]">
+        <h2 className="m-0 font-outfit text-[1.75em] leading-[1.2] font-normal tracking-[-0.03em] text-balance text-[#331207]">
           Create your corporate account
         </h2>
         <div>
@@ -145,7 +145,7 @@ export function CorporateDashboard() {
     <div className="space-y-[2.5em]">
       <section className="border-y border-[#CDCDCD] py-[1.5em]">
         <div className="flex flex-wrap items-baseline justify-between gap-[1em]">
-          <h2 className="m-0 font-outfit text-[1.75em] leading-[1.2] font-normal tracking-[-0.03em] text-balance text-[#131111]">
+          <h2 className="m-0 font-outfit text-[1.75em] leading-[1.2] font-normal tracking-[-0.03em] text-balance text-[#331207]">
             {profile.company_name}
           </h2>
           <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">
@@ -168,13 +168,13 @@ export function CorporateDashboard() {
         </dl>
         {orderCount != null ? (
           <p className="mt-[1.25em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
-            Orders on this account: <span className="tabular-nums text-[#131111]">{orderCount}</span>
+            Orders on this account: <span className="tabular-nums text-[#331207]">{orderCount}</span>
           </p>
         ) : null}
       </section>
 
       <section>
-        <h3 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111]">
+        <h3 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
           Team members
         </h3>
         <ul className="mt-[1em] m-0 list-none p-0 font-outfit text-[1em] tracking-[-0.02em]">

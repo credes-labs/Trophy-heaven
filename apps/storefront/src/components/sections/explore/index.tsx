@@ -68,7 +68,7 @@ export function ExploreSection() {
     <section
       id="explore"
       aria-labelledby="explore-heading"
-      className="overflow-x-clip bg-white font-outfit text-[#131111] lg:[font-size:min(1rem,calc(100vw/90))]"
+      className="overflow-x-clip bg-white font-outfit text-[#331207] lg:[font-size:min(1rem,calc(100vw/90))]"
     >
       <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2.5rem,4.44vw,4em)] pb-[clamp(3rem,6vw,5.5em)]">
         <ExploreHeader />
@@ -100,7 +100,7 @@ export function ExploreSection() {
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
           <button
             type="button"
-            className="absolute inset-0 border-0 bg-[#131111]/40"
+            className="absolute inset-0 border-0 bg-[#331207]/40"
             aria-label="Close filters"
             onClick={() => setSheetOpen(false)}
           />

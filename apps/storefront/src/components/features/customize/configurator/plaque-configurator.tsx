@@ -124,7 +124,7 @@ const FINISH_SHEEN: Record<(typeof FINISHES)[number]["id"], string> = {
 const ICON = "h-[1.7em] w-[1.7em]"
 const panelX = "px-5 lg:px-6"
 const ringFocus =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 /** Wood swatches painted with the same grain routine as the 3D textures. */
 function useWoodSwatches() {
   const [urls, setUrls] = useState<Partial<Record<WoodId, string>>>({})
@@ -215,7 +215,7 @@ function EmblemIcon({ kind }: { kind: PlaqueConfig["emblem"] }) {
           cy="20"
           r="11"
           fill="none"
-          stroke="#131111"
+          stroke="#331207"
           strokeOpacity="0.3"
           strokeDasharray="2 2"
         />
@@ -266,7 +266,7 @@ function AlignIcon({ align }: { align: PlaqueConfig["align"] }) {
           width={width}
           height="2.4"
           rx="1.2"
-          fill="#131111"
+          fill="#331207"
         />
       ))}
     </svg>
@@ -279,7 +279,7 @@ function MountIcon({ mount }: { mount: PlaqueConfig["mount"] }) {
       viewBox="0 0 40 40"
       className={ICON}
       fill="none"
-      stroke="#131111"
+      stroke="#331207"
       strokeWidth="1.5"
       aria-hidden
     >
@@ -558,7 +558,7 @@ export function PlaqueConfigurator({
         label: f.label,
         visual: (
           <span
-            className="bg-white text-[1.35em] text-[#131111] leading-none"
+            className="bg-white text-[1.35em] text-[#331207] leading-none"
             style={{ fontFamily: `var(${f.cssVar})`, fontStyle: f.style, fontWeight: f.weight }}
           >
             Aa
@@ -616,7 +616,7 @@ export function PlaqueConfigurator({
       label: s.detail,
       note: v?.amount != null ? formatMoney(v.amount, v.currency) : undefined,
       visual: (
-        <span className="font-outfit text-[0.9375em] font-medium tracking-[-0.02em] text-[#131111]">
+        <span className="font-outfit text-[0.9375em] font-medium tracking-[-0.02em] text-[#331207]">
           {s.label}
         </span>
       ),
@@ -788,11 +788,11 @@ export function PlaqueConfigurator({
         <StudioTopBar mode={mode} onModeChange={changeMode} tone={in2d ? "light" : "dark"} />
       </div>
 
-      <div className="flex min-h-0 flex-col overflow-hidden border-t border-[#131111]/10 bg-white lg:border-t-0 lg:border-l">
+      <div className="flex min-h-0 flex-col overflow-hidden border-t border-[#331207]/10 bg-white lg:border-t-0 lg:border-l">
         <div className="shrink-0 px-2 lg:px-6 lg:pt-6">
           <h1
             id="configurator-heading"
-            className="sr-only m-0 font-outfit text-[22px] leading-tight font-normal tracking-[-0.03em] text-[#131111] lg:not-sr-only lg:mb-3"
+            className="sr-only m-0 font-outfit text-[22px] leading-tight font-normal tracking-[-0.03em] text-[#331207] lg:not-sr-only lg:mb-3"
           >
             {award ? studioPiece(award).label : "Engraved Wooden Plaque"}
           </h1>
@@ -978,7 +978,7 @@ export function PlaqueConfigurator({
                         type="button"
                         onClick={removeLayout}
                         className={cn(
-                          "mb-[0.6em] shrink-0 font-outfit text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#131111]",
+                          "mb-[0.6em] shrink-0 font-outfit text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#331207]",
                           ringFocus
                         )}
                       >
@@ -999,7 +999,7 @@ export function PlaqueConfigurator({
                         <div key={field.key}>
                           <label
                             htmlFor={`engraving-${field.key}`}
-                            className="mb-1.5 block font-outfit text-[13px] font-medium text-[#131111]"
+                            className="mb-1.5 block font-outfit text-[13px] font-medium text-[#331207]"
                           >
                             {field.label}
                           </label>
@@ -1013,7 +1013,7 @@ export function PlaqueConfigurator({
                               onChange={(e) =>
                                 set(field.key, cleanLine(e.target.value, LINE_LIMITS[field.key]))
                               }
-                              className="h-12 w-full rounded-md border border-[#131111]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#131111] placeholder:text-[#6B635C]/70 focus-visible:border-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] lg:h-11 lg:text-[14px]"
+                              className="h-12 w-full rounded-md border border-[#331207]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#331207] placeholder:text-[#6B635C]/70 focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11 lg:text-[14px]"
                             />
                             <span
                               className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 font-outfit text-[12px] text-[#6B635C] tabular-nums"
@@ -1041,7 +1041,7 @@ export function PlaqueConfigurator({
                       type="button"
                       onClick={() => changeMode("2d")}
                       className={cn(
-                        "flex h-11 items-center justify-center gap-2 rounded-full border border-[#131111]/25 font-outfit text-[14px] text-[#131111] transition-colors hover:bg-[#131111]/5",
+                        "flex h-11 items-center justify-center gap-2 rounded-full border border-[#331207]/25 font-outfit text-[14px] text-[#331207] transition-colors hover:bg-[#331207]/5",
                         ringFocus
                       )}
                     >
@@ -1103,7 +1103,7 @@ export function PlaqueConfigurator({
                 onClick={handleSave}
                 disabled={saving || !product}
                 className={cn(
-                  "flex h-12 items-center justify-center rounded-full border border-[#131111]/25 px-4 font-outfit text-[14px] text-[#131111] transition-colors hover:bg-[#131111]/5 disabled:opacity-50 lg:h-11",
+                  "flex h-12 items-center justify-center rounded-full border border-[#331207]/25 px-4 font-outfit text-[14px] text-[#331207] transition-colors hover:bg-[#331207]/5 disabled:opacity-50 lg:h-11",
                   ringFocus
                 )}
               >

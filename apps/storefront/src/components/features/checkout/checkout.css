@@ -6,7 +6,7 @@
   --checkout-surface: #ffffff;
   overflow-x: clip;
   background: var(--checkout-surface);
-  color: #131111;
+  color: #331207;
   font-family: var(--font-sans);
   font-size: 16px;
 }
@@ -63,7 +63,7 @@
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.02;
-  color: #131111;
+  color: #331207;
 }
 
 .checkout-steps {
@@ -72,7 +72,7 @@
   gap: 0.85rem 1.75rem;
   margin: 2.25rem 0 0;
   padding: 0.9rem 0 0;
-  border-top: 1px solid rgb(19 17 17 / 0.16);
+  border-top: 1px solid rgb(51 18 7 / 0.16);
   list-style: none;
 }
 
@@ -90,7 +90,7 @@
 }
 
 .checkout-steps li.is-active {
-  color: #131111;
+  color: #331207;
 }
 
 .checkout-step-no {
@@ -115,7 +115,7 @@
 
 .checkout-section-title {
   margin: 0;
-  color: #131111;
+  color: #331207;
   font-family: var(--font-serif);
   font-size: clamp(1.75rem, 3vw, 2.15rem);
   font-weight: 400;
@@ -165,7 +165,7 @@
 }
 
 .checkout-label {
-  color: #131111;
+  color: #331207;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
@@ -184,11 +184,11 @@
   margin: 0;
   padding: 0.45rem 0 0.35rem;
   border: 0;
-  border-bottom: 1px solid rgb(19 17 17 / 0.22);
+  border-bottom: 1px solid rgb(51 18 7 / 0.22);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: #131111;
+  color: #331207;
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 400;
@@ -201,7 +201,7 @@
 }
 
 .checkout-field input:focus {
-  border-bottom-color: #131111;
+  border-bottom-color: #331207;
 }
 
 .checkout-field input[aria-invalid="true"] {
@@ -263,7 +263,7 @@
   gap: 0.5rem;
   min-height: 2.25rem;
   padding: 0.35rem 0.9rem;
-  border: 1px solid rgb(19 17 17 / 0.18);
+  border: 1px solid rgb(51 18 7 / 0.18);
   border-radius: 999px;
   background: transparent;
   color: #6b635c;
@@ -276,8 +276,8 @@
 }
 
 .checkout-chip.is-selected {
-  border-color: #131111;
-  color: #131111;
+  border-color: #331207;
+  color: #331207;
 }
 
 .checkout-chip-mark {
@@ -288,7 +288,7 @@
 }
 
 .checkout-chip.is-selected .checkout-chip-mark {
-  background: #131111;
+  background: #331207;
 }
 
 .checkout-actions {
@@ -312,9 +312,9 @@
   min-height: 2.75rem;
   padding: 0.7rem 1.6rem;
   border: 0;
-  border-radius: 999px;
-  background: #131111;
-  color: #fbfbf7;
+  border-radius: 7px;
+  background: #4a1f1b;
+  color: #f6efe4;
   cursor: pointer;
   font-family: var(--font-sans);
   font-size: 12px;
@@ -351,7 +351,7 @@
 }
 
 .checkout-text-link {
-  color: #131111;
+  color: #331207;
   text-decoration: underline;
 }
 
@@ -361,7 +361,7 @@
 
 .checkout-back:hover,
 .checkout-text-link:hover {
-  color: #131111;
+  color: #331207;
 }
 
 .checkout-back:disabled {
@@ -377,7 +377,7 @@
   margin: 1.35rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgb(19 17 17 / 0.16);
+  border-top: 1px solid rgb(51 18 7 / 0.16);
 }
 
 .checkout-choice {
@@ -385,18 +385,18 @@
   align-items: flex-start;
   gap: 0.85rem;
   padding: 0.95rem 0;
-  border-bottom: 1px solid rgb(19 17 17 / 0.16);
+  border-bottom: 1px solid rgb(51 18 7 / 0.16);
   color: #6b635c;
   cursor: pointer;
 }
 
 .checkout-choice.is-active {
-  color: #131111;
+  color: #331207;
 }
 
 .checkout-choice input {
   margin-top: 0.28rem;
-  accent-color: #131111;
+  accent-color: #331207;
 }
 
 .checkout-choice-body {
@@ -429,7 +429,7 @@
   max-width: 68ch;
   margin: 1.25rem 0 0;
   padding-top: 1rem;
-  border-top: 1px solid rgb(19 17 17 / 0.16);
+  border-top: 1px solid rgb(51 18 7 / 0.16);
   color: #6b635c;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -437,7 +437,7 @@
 }
 
 .checkout-note strong {
-  color: #131111;
+  color: #331207;
   font-weight: 500;
 }
 
@@ -448,7 +448,7 @@
 
 .checkout-review > div {
   padding: 0.85rem 0;
-  border-bottom: 1px solid rgb(19 17 17 / 0.16);
+  border-bottom: 1px solid rgb(51 18 7 / 0.16);
 }
 
 .checkout-review dt {
@@ -461,7 +461,7 @@
 
 .checkout-review dd {
   margin: 0.3rem 0 0;
-  color: #131111;
+  color: #331207;
   font-size: 0.9375rem;
   line-height: 1.45;
 }
@@ -470,7 +470,7 @@
   margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgb(19 17 17 / 0.16);
+  border-top: 1px solid rgb(51 18 7 / 0.16);
 }
 
 .checkout-lines li {
@@ -479,7 +479,7 @@
   gap: 1rem;
   min-width: 0;
   padding: 0.8rem 0;
-  border-bottom: 1px solid rgb(19 17 17 / 0.16);
+  border-bottom: 1px solid rgb(51 18 7 / 0.16);
   color: #6b635c;
   font-size: 0.875rem;
 }
@@ -487,14 +487,14 @@
 .checkout-lines li span:last-child,
 .checkout-money {
   flex-shrink: 0;
-  color: #131111;
+  color: #331207;
   font-variant-numeric: tabular-nums;
 }
 
 .checkout-summary {
   box-sizing: border-box;
   padding: 1.35rem 1.25rem 1.5rem;
-  border: 1px solid rgb(19 17 17 / 0.16);
+  border: 1px solid rgb(51 18 7 / 0.16);
   border-radius: 0;
   background: var(--checkout-surface);
   box-shadow: none;
@@ -503,8 +503,8 @@
 .checkout-summary h2 {
   margin: 0;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid rgb(19 17 17 / 0.16);
-  color: #131111;
+  border-bottom: 1px solid rgb(51 18 7 / 0.16);
+  color: #331207;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
@@ -525,7 +525,7 @@
   gap: 1rem;
   min-width: 0;
   padding: 0.8rem 0;
-  border-bottom: 1px solid rgb(19 17 17 / 0.1);
+  border-bottom: 1px solid rgb(51 18 7 / 0.1);
   color: #6b635c;
   font-size: 0.875rem;
   line-height: 1.4;
@@ -550,7 +550,7 @@
 
 .checkout-summary-row dd {
   margin: 0;
-  color: #131111;
+  color: #331207;
 }
 
 .checkout-summary-total {
@@ -560,8 +560,8 @@
   gap: 1rem;
   margin-top: 0.35rem;
   padding-top: 0.85rem;
-  border-top: 1px solid rgb(19 17 17 / 0.16);
-  color: #131111;
+  border-top: 1px solid rgb(51 18 7 / 0.16);
+  color: #331207;
   font-size: 1rem;
 }
 
@@ -590,7 +590,7 @@
 .checkout-skeleton span {
   display: block;
   height: 1rem;
-  background: rgb(19 17 17 / 0.06);
+  background: rgb(51 18 7 / 0.06);
 }
 
 .checkout-skeleton span:last-child {
@@ -601,13 +601,13 @@
   margin: 1.35rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgb(19 17 17 / 0.16);
+  border-top: 1px solid rgb(51 18 7 / 0.16);
 }
 
 /* 10% advance + COD breakdown (payment-breakdown.tsx) */
 .checkout-breakdown {
   margin: 1rem 0 0;
-  border: 1px solid rgb(19 17 17 / 0.16);
+  border: 1px solid rgb(51 18 7 / 0.16);
   border-radius: 0.125rem;
   padding: 0.25rem 1rem;
 }
@@ -618,9 +618,9 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid rgb(19 17 17 / 0.1);
+  border-bottom: 1px solid rgb(51 18 7 / 0.1);
   font-size: 0.875rem;
-  color: #131111;
+  color: #331207;
 }
 
 .checkout-breakdown-row:last-child {

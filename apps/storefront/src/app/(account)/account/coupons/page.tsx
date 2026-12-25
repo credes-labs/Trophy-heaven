@@ -13,7 +13,7 @@ import {
 import { useCartStore } from "@/stores/cart-store"
 
 const textBtn =
-  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 export default function CouponsPage() {
   const [promotions, setPromotions] = useState<StorePromotion[]>([])
@@ -67,10 +67,10 @@ export default function CouponsPage() {
       <header className="relative overflow-hidden">
         <EditorialWatermark>offers</EditorialWatermark>
         <EditorialEyebrow>Account</EditorialEyebrow>
-        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
           Coupons
         </h1>
-        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           Active offers you can apply to your cart.
         </p>
       </header>
@@ -101,10 +101,10 @@ export default function CouponsPage() {
               const expires = promotionExpiry(promotion)
               return (
                 <li key={promotion.code} className="border-b border-[#CDCDCD] py-[1.25em]">
-                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#131111] uppercase">
+                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] uppercase">
                     {promotion.code}
                   </p>
-                  <p className="mt-[0.4em] m-0 font-outfit text-[1.25em] leading-[1.3] font-light tracking-[-0.02em] text-[#131111]">
+                  <p className="mt-[0.4em] m-0 font-outfit text-[1.25em] leading-[1.3] font-light tracking-[-0.02em] text-[#331207]">
                     {promotionLabel(promotion)}
                   </p>
                   {promotion.description ? (

@@ -32,38 +32,38 @@ export function OrderSummary({
 
   return (
     <aside className="cart-totals">
-      <h2 className="m-0 border-b border-[#131111]/15 pb-[0.65em] font-outfit text-[1.125em] font-normal tracking-[0.14em] text-balance text-[#131111] uppercase">
+      <h2 className="m-0 border-b border-[#331207]/15 pb-[0.65em] font-outfit text-[1.125em] font-normal tracking-[0.14em] text-balance text-[#331207] uppercase">
         Cart totals
       </h2>
 
       <dl className="mt-[1.35em] space-y-[0.85em] font-outfit text-[0.875em] tracking-[-0.02em]">
         <div className="flex items-start justify-between gap-4">
           <dt className="text-[#6B635C]">Shipping (3–5 business days)</dt>
-          <dd className="m-0 shrink-0 tabular-nums text-[#131111]">{shippingValue}</dd>
+          <dd className="m-0 shrink-0 tabular-nums text-[#331207]">{shippingValue}</dd>
         </div>
         <div className="flex items-start justify-between gap-4">
           <dt className="text-[#6B635C]">TAX (estimated)</dt>
-          <dd className="m-0 shrink-0 tabular-nums text-[#131111]">
+          <dd className="m-0 shrink-0 tabular-nums text-[#331207]">
             {formatMoney(tax ?? 0, currency)}
           </dd>
         </div>
         {discount != null && discount > 0 ? (
           <div className="flex items-start justify-between gap-4">
             <dt className="text-[#6B635C]">Discount</dt>
-            <dd className="m-0 shrink-0 tabular-nums text-[#131111]">
+            <dd className="m-0 shrink-0 tabular-nums text-[#331207]">
               −{formatMoney(discount, currency)}
             </dd>
           </div>
         ) : null}
         <div className="flex items-start justify-between gap-4">
           <dt className="text-[#6B635C]">Subtotal</dt>
-          <dd className="m-0 shrink-0 tabular-nums text-[#131111]">
+          <dd className="m-0 shrink-0 tabular-nums text-[#331207]">
             {formatMoney(subtotal, currency)}
           </dd>
         </div>
-        <div className="flex items-baseline justify-between gap-4 border-t border-[#131111]/20 pt-[1em]">
-          <dt className="text-[1em] text-[#131111]">Total</dt>
-          <dd className="m-0 text-[1.25em] font-medium tabular-nums text-[#131111]">
+        <div className="flex items-baseline justify-between gap-4 border-t border-[#331207]/20 pt-[1em]">
+          <dt className="text-[1em] text-[#331207]">Total</dt>
+          <dd className="m-0 text-[1.25em] font-medium tabular-nums text-[#331207]">
             {formatMoney(total, currency)}
           </dd>
         </div>
@@ -73,21 +73,21 @@ export function OrderSummary({
         <button
           type="button"
           onClick={onResolveDesigns}
-          className="mt-[1.75em] flex h-[3.15em] w-full items-center justify-center rounded-[0.125em] bg-[#131111] font-outfit text-[0.8125em] tracking-[0.16em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-85"
+          className="mt-[1.75em] flex h-[3.25rem] w-full items-center justify-center rounded-[7px] bg-maroon font-outfit text-[15px] font-medium text-[#F6EFE4] transition-colors hover:bg-[#8A2D25]"
         >
           Match designs to continue
         </button>
       ) : (
         <Link
           href={checkoutHref}
-          className="mt-[1.75em] flex h-[3.15em] w-full items-center justify-center rounded-[0.125em] bg-[#131111] font-outfit text-[0.8125em] tracking-[0.16em] text-[#F2F1EF] uppercase no-underline transition-opacity hover:opacity-85"
+          className="mt-[1.75em] flex h-[3.25rem] w-full items-center justify-center rounded-[7px] bg-maroon font-outfit text-[15px] font-medium text-[#F6EFE4] no-underline transition-colors hover:bg-[#8A2D25]"
         >
           Proceed to checkout
         </Link>
       )}
       <Link
         href="/shop"
-        className="mt-[1em] block text-center font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase no-underline transition-colors hover:text-[#131111]"
+        className="mt-[1em] block text-center font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase no-underline transition-colors hover:text-[#331207]"
       >
         &lt; Continue shopping
       </Link>

@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-25 - Quieter Workshop storefront
+The storefront uses the Quieter Workshop layout: still catalogue tiles, a still wooden band, a still footer photo row, and 7px maroon buttons. Brand marks, `//` kickers, About 40+ and 5k+, and The Trophy Heaven Journal stay. → L2 WP-137 · [L3/088](L3/088-quieter-workshop.md)
+
 ## 2026-12-25 - Storefront cleanup after approval
 Named testimonials are removed, the privacy page names The Trophy Heaven Journal, and undersized controls meet a 24 px hit area. About still shows 40+ and 5k+. → L2 WP-136 · [L3/087](L3/087-storefront-cleanup-after-approval.md)
 

@@ -1,9 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { SectionEyebrow } from "@/components/sections/_editorial"
 import { BRAND } from "@/lib/brand-facts"
-
-const MARQUEE = "made to be remembered"
 
 /** Placed in code; names and photos match products in the Wooden category. */
 const PIECES = [
@@ -30,108 +29,67 @@ const PIECES = [
   },
 ] as const
 
-function MarqueeRun({ hidden = false }: { hidden?: boolean }) {
-  return (
-    <span aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
-      {Array.from({ length: 4 }, (_, i) => (
-        <span key={i} className="flex items-center">
-          <span className="px-[0.35em]">{MARQUEE}</span>
-          <span className="px-[0.35em] text-gold-soft" aria-hidden>
-            ✦
-          </span>
-        </span>
-      ))}
-    </span>
-  )
-}
-
-/**
- * Homepage band for the wooden range: a scrolling line, a ceremony photo, three
- * pieces on ivory tiles and a link to the Wooden category. Deep maroon, so the
- * page has one strong colour moment between the product grids.
- */
+/** Still maroon workshop band. The scrolling line is gone. */
 export function WoodenFeatureSection() {
   return (
     <section
       aria-labelledby="wooden-feature-heading"
-      className="overflow-x-clip bg-maroon-deep font-outfit text-[#F6EFE4]"
+      className="bg-maroon-deep font-outfit text-[#F6EFE4]"
     >
-      <div
-        className="flex overflow-hidden pt-[clamp(1.5rem,3vw,2.75rem)] text-[clamp(3rem,9vw,8.5rem)] leading-none font-normal tracking-[-0.04em] whitespace-nowrap select-none"
-        aria-label={MARQUEE}
-        role="img"
-      >
-        <div className="marquee-track flex">
-          <MarqueeRun hidden />
-          <MarqueeRun hidden />
-        </div>
-      </div>
-
-      {/* The cut-out runs off the left edge of the page and stands on the band's bottom
-          edge, so the left column has no padding and no bottom padding. */}
-      <div className="grid w-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
-        <div className="flex flex-col justify-between gap-8 px-4 pt-[clamp(2rem,4vw,3.5rem)] lg:order-2 lg:max-w-[52rem] lg:pr-6 lg:pb-[clamp(3rem,6vw,5.5rem)] lg:pl-[clamp(2rem,4vw,4.5rem)]">
+      <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] py-[clamp(3rem,6vw,5em)]">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
+            <SectionEyebrow className="[--eyebrow-color:var(--color-gold-soft)]">
+              wooden collection
+            </SectionEyebrow>
             <h2
               id="wooden-feature-heading"
-              className="m-0 text-[clamp(2.5rem,5.6vw,5rem)] leading-[1] font-normal tracking-[-0.04em]"
+              className="mt-2 mb-6 m-0 font-outfit text-[clamp(1.75em,4vw,3em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance"
             >
-              Wooden collection
+              Made to be remembered.
             </h2>
-            <p className="mt-5 mb-0 max-w-[34em] text-[clamp(0.9375rem,1.1vw,1.0625rem)] leading-[1.55] text-pretty text-[#F6EFE4]/80">
+            <p className="mb-8 max-w-[34em] text-[1.125em] leading-[1.5] text-[#F6EFE4]/80">
               Rosewood, walnut and gilt, shaped in our {BRAND.city} workshop. Mementos, citation
               plaques and shields in every size from a desk piece to a stage award, each ready for
               an engraved name, logo or citation.
             </p>
-          </div>
-
-          <ul className="m-0 grid list-none grid-cols-3 items-end gap-4 p-0 sm:gap-8">
-            {PIECES.map((piece) => (
-              <li key={piece.handle}>
-                <Link
-                  href={`/products/${piece.handle}`}
-                  aria-label={piece.name}
-                  className="group flex aspect-[5/4] items-end justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
-                >
-                  <Image
-                    src={piece.src}
-                    alt=""
-                    width={piece.width}
-                    height={piece.height}
-                    sizes="(min-width: 1024px) 16vw, 30vw"
-                    className="h-full w-auto object-contain drop-shadow-[0_14px_18px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.04]"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <p className="m-0 max-w-[16em] text-[0.9375rem] leading-[1.4] text-[#F6EFE4]/80">
-              Finished by hand, engraved to the name.
-            </p>
             <Link
               href="/categories/trophies/wooden"
-              className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[#F6EFE4] py-1.5 pr-1.5 pl-6 text-[clamp(1rem,1.4vw,1.375rem)] leading-none text-maroon-deep transition-colors hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft"
+              className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-[7px] bg-[#F8F0DF] px-6 text-[15px] font-medium text-[#481D1B] transition-colors hover:bg-[#efe4cc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft"
             >
-              view more
-              <span className="flex size-9 items-center justify-center rounded-full bg-maroon-deep text-[#F6EFE4]">
-                <ArrowUpRight className="size-5" aria-hidden />
-              </span>
+              View the wooden collection
+              <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
             </Link>
           </div>
-        </div>
-
-        <div className="mt-10 flex items-end lg:order-1 lg:mt-[clamp(2rem,4vw,3.5rem)]">
           <Image
             src="/images/brand/winner-cup-cutout.webp"
             alt="A winner smiling as he lifts a gold cup"
             width={918}
             height={874}
-            sizes="(min-width: 1024px) 48vw, 100vw"
-            className="block h-auto w-[min(100%,46rem)] max-lg:w-[92%]"
+            sizes="(min-width: 1024px) 44vw, 100vw"
+            className="h-auto w-full object-contain"
           />
         </div>
+        <ul className="mt-12 m-0 grid list-none grid-cols-3 gap-4 p-0">
+          {PIECES.map((piece) => (
+            <li key={piece.handle}>
+              <Link
+                href={`/products/${piece.handle}`}
+                aria-label={piece.name}
+                className="group flex aspect-[4/5] items-center justify-center bg-white/5 p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
+              >
+                <Image
+                  src={piece.src}
+                  alt=""
+                  width={piece.width}
+                  height={piece.height}
+                  sizes="(min-width: 1024px) 28vw, 30vw"
+                  className="h-full w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

@@ -51,7 +51,7 @@ const LINE_FIELDS: { key: LineKey; label: string; placeholder: string }[] = [
 type TabId = "trophy" | "size" | "text" | "style" | "logo"
 
 const field =
-  "h-12 w-full rounded-md border border-[#131111]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#131111] placeholder:text-[#6B635C]/70 focus-visible:border-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] lg:h-11 lg:text-[14px]"
+  "h-12 w-full rounded-md border border-[#331207]/20 bg-white pr-14 pl-3.5 font-outfit text-base text-[#331207] placeholder:text-[#6B635C]/70 focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] lg:h-11 lg:text-[14px]"
 
 /** Segmented choice between two or three words. */
 function Choice<Id extends string>({
@@ -69,7 +69,7 @@ function Choice<Id extends string>({
 }) {
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
-      <legend className="p-0 font-outfit text-[13px] font-medium text-[#131111]">{legend}</legend>
+      <legend className="p-0 font-outfit text-[13px] font-medium text-[#331207]">{legend}</legend>
       <div className="mt-2 grid auto-cols-fr grid-flow-col gap-2">
         {options.map((o) => (
           <label key={o.id} className="cursor-pointer">
@@ -81,7 +81,7 @@ function Choice<Id extends string>({
               onChange={() => onChange(o.id)}
               className="peer sr-only"
             />
-            <span className="flex h-11 items-center justify-center rounded-md border border-[#131111]/20 px-2 text-center font-outfit text-[13px] leading-tight text-[#131111] transition-colors peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#131111] hover:border-[#131111]">
+            <span className="flex h-11 items-center justify-center rounded-md border border-[#331207]/20 px-2 text-center font-outfit text-[13px] leading-tight text-[#331207] transition-colors peer-checked:border-maroon peer-checked:bg-maroon peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#331207] hover:border-[#331207]">
               {o.label}
             </span>
           </label>
@@ -383,7 +383,7 @@ export function PhotoStudio({
     label: f.label,
     visual: (
       <span
-        className="text-[19px] leading-none text-[#131111]"
+        className="text-[19px] leading-none text-[#331207]"
         style={{ fontFamily: `var(${f.cssVar})`, fontStyle: f.style, fontWeight: f.weight }}
       >
         Aa
@@ -439,11 +439,11 @@ export function PhotoStudio({
         <StudioTopBar mode="3d" />
       </div>
 
-      <div className="flex min-h-0 flex-col overflow-hidden bg-white lg:border-l lg:border-[#131111]/10">
+      <div className="flex min-h-0 flex-col overflow-hidden bg-white lg:border-l lg:border-[#331207]/10">
         <div className="shrink-0 px-2 lg:px-6 lg:pt-6">
           <h1
             id="configurator-heading"
-            className="sr-only m-0 font-outfit text-[22px] leading-tight font-normal tracking-[-0.03em] text-[#131111] lg:not-sr-only lg:mb-3"
+            className="sr-only m-0 font-outfit text-[22px] leading-tight font-normal tracking-[-0.03em] text-[#331207] lg:not-sr-only lg:mb-3"
           >
             {title}
           </h1>
@@ -476,8 +476,8 @@ export function PhotoStudio({
                       onChange={() => setVariantId(v.id)}
                       className="peer sr-only"
                     />
-                    <span className="flex min-h-16 flex-col justify-center rounded-md border border-[#131111]/20 px-3.5 py-2 font-outfit transition-colors peer-checked:border-maroon peer-checked:bg-rose/30 peer-checked:ring-1 peer-checked:ring-maroon peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#131111] hover:border-[#131111]">
-                      <span className="text-[14px] leading-tight text-[#131111]">{v.sizeLabel}</span>
+                    <span className="flex min-h-16 flex-col justify-center rounded-md border border-[#331207]/20 px-3.5 py-2 font-outfit transition-colors peer-checked:border-maroon peer-checked:bg-rose/30 peer-checked:ring-1 peer-checked:ring-maroon peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#331207] hover:border-[#331207]">
+                      <span className="text-[14px] leading-tight text-[#331207]">{v.sizeLabel}</span>
                       <span className="mt-0.5 text-[13px] text-[#6B635C] tabular-nums">
                         {!v.inStock ? "Out of stock" : v.amount != null ? formatMoney(v.amount, v.currency) : "—"}
                       </span>
@@ -492,7 +492,7 @@ export function PhotoStudio({
             <div className="flex flex-col gap-3">
               {LINE_FIELDS.map((f) => (
                 <div key={f.key}>
-                  <label htmlFor={`${fieldId}-${f.key}`} className="mb-1.5 block font-outfit text-[13px] font-medium text-[#131111]">
+                  <label htmlFor={`${fieldId}-${f.key}`} className="mb-1.5 block font-outfit text-[13px] font-medium text-[#331207]">
                     {f.label}
                   </label>
                   <div className="relative">
@@ -553,7 +553,7 @@ export function PhotoStudio({
                   <Choice legend="Finish" name="logo" value={config.logo} options={LOGO_STYLES} onChange={(v) => set("logo", v)} />
                   <Choice legend="Position" name="place" value={config.place} options={LOGO_PLACES} onChange={(v) => set("place", v)} />
                   <div>
-                    <label htmlFor={`${fieldId}-scale`} className="flex justify-between font-outfit text-[13px] font-medium text-[#131111]">
+                    <label htmlFor={`${fieldId}-scale`} className="flex justify-between font-outfit text-[13px] font-medium text-[#331207]">
                       Logo size <span className="font-normal text-[#6B635C] tabular-nums">{config.scale}%</span>
                     </label>
                     <input

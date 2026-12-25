@@ -25,13 +25,13 @@ function FileRows({
       </p>
       <ul className="mt-1.5 m-0 flex list-none flex-col gap-1 p-0">
         {files.map((f) => (
-          <li key={f.url} className="flex min-w-0 items-center gap-2 font-outfit text-[0.75em] text-[#131111]">
+          <li key={f.url} className="flex min-w-0 items-center gap-2 font-outfit text-[0.75em] text-[#331207]">
             <FileText className="size-3.5 shrink-0 text-[#6B635C]" strokeWidth={1.5} aria-hidden />
             <a
               href={f.url}
               target="_blank"
               rel="noreferrer"
-              className="min-w-0 flex-1 truncate text-[#131111] underline-offset-[0.2em] hover:underline"
+              className="min-w-0 flex-1 truncate text-[#331207] underline-offset-[0.2em] hover:underline"
             >
               {f.filename}
             </a>
@@ -39,7 +39,7 @@ function FileRows({
               type="button"
               onClick={() => onRemove(f.url)}
               aria-label={`Remove ${f.filename}`}
-              className="flex size-6 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#131111]"
+              className="flex size-6 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#331207]"
             >
               <X className="size-3.5" strokeWidth={1.5} aria-hidden />
             </button>
@@ -78,7 +78,7 @@ function OrderFiles({ docs }: { docs: OrderDocuments }) {
           <button
             type="button"
             onClick={docs.openMapping}
-            className="shrink-0 font-outfit text-[0.75em] text-[#131111] underline underline-offset-[0.2em]"
+            className="shrink-0 font-outfit text-[0.75em] text-[#331207] underline underline-offset-[0.2em]"
           >
             Match to trophies
           </button>
@@ -107,7 +107,7 @@ export function OrderDesignPanel({ docs, className }: { docs: OrderDocuments; cl
   return (
     <section
       aria-label="Your files for this order"
-      className={cn("border border-[#131111]/12 bg-white p-4", className)}
+      className={cn("border border-[#331207]/12 bg-white p-4", className)}
     >
       <DesignDropzone
         kind="document"
@@ -144,7 +144,7 @@ export function OrderDocumentsButton({ docs }: { docs: OrderDocuments }) {
         onClick={() => inputRef.current?.click()}
         disabled={!docs.ready || docs.busy}
         title="Images, one per trophy. PDFs, Word and Excel files for the whole order."
-        className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[0.125em] border border-[#131111]/25 px-3 font-outfit text-[0.6875em] tracking-[0.12em] text-[#131111] uppercase transition-colors hover:bg-[#131111]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] disabled:opacity-50"
+        className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[0.125em] border border-[#331207]/25 px-3 font-outfit text-[0.6875em] tracking-[0.12em] text-[#331207] uppercase transition-colors hover:bg-[#331207]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
       >
         <Upload className="size-3.5" strokeWidth={1.5} aria-hidden />
         {docs.busy ? "Uploading…" : "Upload designs"}
@@ -177,7 +177,7 @@ export function OrderDocumentsButton({ docs }: { docs: OrderDocuments }) {
 export function OrderDocumentsList({ docs, className }: { docs: OrderDocuments; className?: string }) {
   if (!docs.files.length && !docs.error) return null
   return (
-    <div className={cn("max-h-[38dvh] overflow-y-auto border-b border-[#131111]/12 px-5 py-3", className)}>
+    <div className={cn("max-h-[38dvh] overflow-y-auto border-b border-[#331207]/12 px-5 py-3", className)}>
       <OrderFiles docs={docs} />
     </div>
   )

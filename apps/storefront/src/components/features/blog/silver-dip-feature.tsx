@@ -28,10 +28,10 @@ const STEPS = [
  */
 export function SilverDipFeature() {
   return (
-    <section aria-labelledby="silver-dip-title" className="border-b border-[#131111]/10">
+    <section aria-labelledby="silver-dip-title" className="border-b border-[#331207]/10">
       <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] py-[clamp(2.5rem,5vw,4.5em)]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <p className="m-0 font-outfit text-[0.75em] tracking-[0.14em] text-[#131111] uppercase">
+          <p className="m-0 font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase">
             News · New finish
           </p>
           <p className="m-0 font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase">
@@ -56,18 +56,18 @@ export function SilverDipFeature() {
             <div>
               <h2
                 id="silver-dip-title"
-                className="m-0 font-outfit text-[clamp(2rem,4vw,3.25em)] leading-[1.05] font-normal tracking-[-0.04em] text-balance text-[#131111]"
+                className="m-0 font-outfit text-[clamp(2rem,4vw,3.25em)] leading-[1.05] font-normal tracking-[-0.04em] text-balance text-[#331207]"
               >
                 Trophies, dipped in silver
               </h2>
-              <p className="mt-[1.25em] m-0 font-outfit text-[1.0625em] leading-[1.45] tracking-[-0.02em] text-[#131111]/70">
+              <p className="mt-[1.25em] m-0 font-outfit text-[1.0625em] leading-[1.45] tracking-[-0.02em] text-[#331207]/70">
                 Our figure awards and statuettes now come in a full silver dip. It is the same
                 sculpted form, finished in a cool, bright metal that reads as quiet and modern.
               </p>
             </div>
             <Link
               href={`/blog/${SILVER_DIP_SLUG}`}
-              className="inline-flex h-[3em] w-fit items-center border border-[#131111] px-[1.5em] font-outfit text-[0.75em] tracking-[0.14em] text-[#131111] uppercase no-underline transition-colors hover:bg-[#131111] hover:text-white"
+              className="inline-flex h-[3em] w-fit items-center border border-[#331207] px-[1.5em] font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase no-underline transition-colors hover:bg-[#331207] hover:text-white"
             >
               Read the story
             </Link>
@@ -99,13 +99,13 @@ export function SilverDipFeature() {
           </figure>
           <ol className="m-0 grid list-none content-start gap-[1.75em] p-0 md:col-span-6 md:pl-[clamp(0em,2vw,2em)]">
             {STEPS.map((step) => (
-              <li key={step.n} className="grid grid-cols-[3em_1fr] border-t border-[#131111]/12 pt-[1em]">
+              <li key={step.n} className="grid grid-cols-[3em_1fr] border-t border-[#331207]/12 pt-[1em]">
                 <span className="font-outfit text-[0.8125em] text-[#6B635C] tabular-nums">{step.n}</span>
                 <div>
-                  <h3 className="m-0 font-outfit text-[1.125em] font-normal tracking-[-0.02em] text-[#131111]">
+                  <h3 className="m-0 font-outfit text-[1.125em] font-normal tracking-[-0.02em] text-[#331207]">
                     {step.title}
                   </h3>
-                  <p className="mt-[0.4em] m-0 font-outfit text-[0.9375em] leading-[1.45] tracking-[-0.01em] text-[#131111]/70">
+                  <p className="mt-[0.4em] m-0 font-outfit text-[0.9375em] leading-[1.45] tracking-[-0.01em] text-[#331207]/70">
                     {step.body}
                   </p>
                 </div>

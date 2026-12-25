@@ -17,7 +17,7 @@ export function ShopListingBreadcrumb({
     <nav aria-label="Breadcrumb">
       <ol className="m-0 flex list-none flex-wrap items-center gap-[0.5em] p-0 font-outfit text-[0.875em] leading-[1.4] tracking-[-0.02em] text-[#6B635C]">
         <li>
-          <Link href="/" className="inline-flex min-h-6 items-center text-inherit no-underline transition-opacity hover:text-[#131111]">
+          <Link href="/" className="inline-flex min-h-6 items-center text-inherit no-underline transition-opacity hover:text-[#331207]">
             Home
           </Link>
         </li>
@@ -26,8 +26,8 @@ export function ShopListingBreadcrumb({
           <Link
             href="/shop"
             className={cn(
-              "inline-flex min-h-6 items-center text-inherit no-underline transition-opacity hover:text-[#131111]",
-              !category && "pointer-events-none text-[#131111]"
+              "inline-flex min-h-6 items-center text-inherit no-underline transition-opacity hover:text-[#331207]",
+              !category && "pointer-events-none text-[#331207]"
             )}
             aria-current={!category ? "page" : undefined}
           >
@@ -37,7 +37,7 @@ export function ShopListingBreadcrumb({
         {category ? (
           <>
             <li aria-hidden>/</li>
-            <li className="text-[#131111]" aria-current="page">
+            <li className="text-[#331207]" aria-current="page">
               {label}
             </li>
           </>
@@ -58,7 +58,7 @@ export function ShopFilterBanner({ category }: { category: CategoryKey | null })
         sizes="(min-width: 1024px) 85em, 100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-[#131111]/60 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#131111]/70 sm:via-[#131111]/35 sm:to-transparent" />
+      <div className="absolute inset-0 bg-[#331207]/60 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#331207]/70 sm:via-[#331207]/35 sm:to-transparent" />
       <div className="absolute inset-0 flex flex-col justify-end px-[clamp(1.25rem,3vw,2.5em)] py-[clamp(1.25rem,3vw,2em)]">
         <p className="m-0 font-outfit text-[0.875em] tracking-[0.14em] text-[#F2F1EF]/80 uppercase">
           {cfg?.label ?? "Collection"}
@@ -104,12 +104,12 @@ export function ShopToolbar({
   const active = SHOP_SORT_OPTIONS.find((o) => o.value === sort)
 
   return (
-    <div className="mt-[1.75em] flex flex-wrap items-center gap-x-[1.25em] gap-y-[0.75em] border-b border-[#131111]/10 pb-[1em]">
+    <div className="mt-[1.75em] flex flex-wrap items-center gap-x-[1.25em] gap-y-[0.75em] border-b border-[#331207]/10 pb-[1em]">
       <button
         type="button"
         aria-pressed={filtersOpen}
         onClick={onToggleFilters}
-        className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+        className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
       >
         {filtersOpen ? SHOP_HIDE_FILTERS_LABEL : SHOP_FILTER_LABEL}
       </button>
@@ -122,7 +122,7 @@ export function ShopToolbar({
           onClick={() => onLayout("grid")}
           className={cn(
             "flex size-[2.25em] cursor-pointer items-center justify-center border-0 bg-transparent p-0",
-            layout === "grid" ? "text-[#131111]" : "text-[#6B635C]"
+            layout === "grid" ? "text-[#331207]" : "text-[#6B635C]"
           )}
         >
           <LayoutGrid className="size-[1.125em]" strokeWidth={1.5} />
@@ -134,7 +134,7 @@ export function ShopToolbar({
           onClick={() => onLayout("list")}
           className={cn(
             "flex size-[2.25em] cursor-pointer items-center justify-center border-0 bg-transparent p-0",
-            layout === "list" ? "text-[#131111]" : "text-[#6B635C]"
+            layout === "list" ? "text-[#331207]" : "text-[#6B635C]"
           )}
         >
           <List className="size-[1.125em]" strokeWidth={1.5} />
@@ -146,7 +146,7 @@ export function ShopToolbar({
           type="button"
           aria-expanded={sortOpen}
           aria-haspopup="listbox"
-          className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+          className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
           onClick={onToggleSort}
         >
           {active?.label ?? "Newest"}
@@ -167,7 +167,7 @@ export function ShopToolbar({
                 <button
                   type="button"
                   className={`block w-full cursor-pointer border-0 bg-transparent px-[1em] py-[0.5em] text-left font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] ${
-                    item.value === sort ? "text-[#131111]" : "text-[#6B635C]"
+                    item.value === sort ? "text-[#331207]" : "text-[#6B635C]"
                   }`}
                   onClick={() => onSort(item.value)}
                 >
@@ -204,7 +204,7 @@ export function ShopModeToolbar({
   return (
     <div
       className={cn(
-        "border-b border-[#131111]/10 pb-[0.75em] transition-[margin] duration-[560ms] ease-[cubic-bezier(0.25,0.82,0.25,1)] motion-reduce:duration-0 lg:pb-[1em]",
+        "border-b border-[#331207]/10 pb-[0.75em] transition-[margin] duration-[560ms] ease-[cubic-bezier(0.25,0.82,0.25,1)] motion-reduce:duration-0 lg:pb-[1em]",
         filtersOpen ? "mb-[1.25em] lg:mb-[1.75em]" : "mb-[1.5em] lg:mb-[2.5em]"
       )}
     >
@@ -213,14 +213,14 @@ export function ShopModeToolbar({
         type="button"
         aria-pressed={filtersOpen}
         onClick={onToggleFilters}
-        className="relative z-10 inline-flex min-h-6 shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+        className="relative z-10 inline-flex min-h-6 shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
       >
         {filtersOpen ? SHOP_HIDE_FILTERS_LABEL : SHOP_FILTER_LABEL}
       </button>
 
         <h2
         className={cn(
-          "pointer-events-none absolute top-1/2 left-1/2 m-0 max-w-[calc(100%-8em)] -translate-x-1/2 -translate-y-1/2 text-center font-outfit text-[clamp(1.5rem,3.5vw,2.25em)] leading-[1.2] font-normal tracking-[-0.03em] text-[#131111] text-balance transition-opacity duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:duration-0",
+          "pointer-events-none absolute top-1/2 left-1/2 m-0 max-w-[calc(100%-8em)] -translate-x-1/2 -translate-y-1/2 text-center font-outfit text-[clamp(1.5rem,3.5vw,2.25em)] leading-[1.2] font-normal tracking-[-0.03em] text-[#331207] text-balance transition-opacity duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:duration-0",
           filtersOpen ? "opacity-0" : "opacity-100"
         )}
       >
@@ -244,7 +244,7 @@ export function ShopModeToolbar({
             onClick={() => onLayout("grid")}
             className={cn(
               "flex size-[2.25em] cursor-pointer items-center justify-center border-0 bg-transparent p-0",
-              layout === "grid" ? "text-[#131111]" : "text-[#6B635C]"
+              layout === "grid" ? "text-[#331207]" : "text-[#6B635C]"
             )}
           >
             <LayoutGrid className="size-[1.125em]" strokeWidth={1.5} />
@@ -257,7 +257,7 @@ export function ShopModeToolbar({
             onClick={() => onLayout("list")}
             className={cn(
               "flex size-[2.25em] cursor-pointer items-center justify-center border-0 bg-transparent p-0",
-              layout === "list" ? "text-[#131111]" : "text-[#6B635C]"
+              layout === "list" ? "text-[#331207]" : "text-[#6B635C]"
             )}
           >
             <List className="size-[1.125em]" strokeWidth={1.5} />
@@ -270,7 +270,7 @@ export function ShopModeToolbar({
             aria-expanded={sortOpen}
             aria-haspopup="listbox"
             tabIndex={filtersOpen ? 0 : -1}
-            className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase"
+            className="inline-flex min-h-6 cursor-pointer items-center gap-[0.5em] border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase"
             onClick={onToggleSort}
           >
             {active?.label ?? "Newest"}
@@ -291,7 +291,7 @@ export function ShopModeToolbar({
                   <button
                     type="button"
                     className={`block w-full cursor-pointer border-0 bg-transparent px-[1em] py-[0.5em] text-left font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] ${
-                      item.value === sort ? "text-[#131111]" : "text-[#6B635C]"
+                      item.value === sort ? "text-[#331207]" : "text-[#6B635C]"
                     }`}
                     onClick={() => onSort(item.value)}
                   >
@@ -323,11 +323,11 @@ export function ShopBrowseToolbar({
       <button
         type="button"
         onClick={onOpenFilters}
-        className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase sm:relative sm:z-10"
+        className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase sm:relative sm:z-10"
       >
         {SHOP_FILTER_LABEL}
       </button>
-      <h2 className="m-0 text-center font-outfit text-[clamp(1.5rem,3.5vw,2.25em)] leading-[1.2] font-normal tracking-[-0.03em] text-[#131111] text-balance sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+      <h2 className="m-0 text-center font-outfit text-[clamp(1.5rem,3.5vw,2.25em)] leading-[1.2] font-normal tracking-[-0.03em] text-[#331207] text-balance sm:absolute sm:left-1/2 sm:-translate-x-1/2">
         {SHOP_RECENT_HEADING}
       </h2>
       <span className="hidden w-[4.5em] sm:block" aria-hidden />

@@ -5,7 +5,7 @@ export function ExploreHeader() {
     <header className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
       <h2
         id="explore-heading"
-        className="m-0 max-w-[20em] font-outfit text-[clamp(2rem,6vw,3.375em)] leading-[1.24] font-normal tracking-[-0.04em] text-balance text-[#131111] lg:max-w-[34.3125em] lg:text-[3.375em]"
+        className="m-0 max-w-[20em] font-outfit text-[clamp(2rem,6vw,3.375em)] leading-[1.24] font-normal tracking-[-0.04em] text-balance text-[#331207] lg:max-w-[34.3125em] lg:text-[3.375em]"
       >
         {EXPLORE_HEADLINE}
       </h2>

@@ -40,7 +40,7 @@ export function EditorialProductCard({
     return (
       <Link
         href={href}
-        className="group flex gap-[1.25em] text-[#131111] no-underline"
+        className="group flex gap-[1.25em] text-[#331207] no-underline"
       >
         <div className="relative h-[7.5em] w-[6em] shrink-0 overflow-hidden rounded-[0.125em] stage-tile sm:h-[9.5em] sm:w-[7.5em]">
           {image ? (
@@ -57,10 +57,10 @@ export function EditorialProductCard({
           <p className="m-0 font-outfit text-[0.875em] leading-[1.4] font-light tracking-[-0.03em] text-[#6B635C]">
             {category}
           </p>
-          <h3 className="mt-[0.35em] m-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] text-balance uppercase">
+          <h3 className="mt-[0.35em] m-0 font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] text-balance">
             {product.title}
           </h3>
-          <p className="mt-[0.5em] m-0 font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#6B635C] uppercase tabular-nums">
+          <p className="mt-[0.5em] m-0 font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#6B635C] tabular-nums">
             {price}
           </p>
         </div>
@@ -71,9 +71,9 @@ export function EditorialProductCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col text-[#131111] no-underline"
+      className="group flex flex-col text-[#331207] no-underline"
     >
-      <div className="relative aspect-[302/374] w-full overflow-hidden rounded-[0.125em] stage-tile">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[0.125em] stage-tile">
         {image ? (
           <Image
             src={image.src}
@@ -88,10 +88,10 @@ export function EditorialProductCard({
         <p className="m-0 font-outfit text-[0.75em] leading-[1.4] font-normal tracking-[0.08em] text-gold-dark uppercase">
           {category}
         </p>
-        <h3 className="m-0 font-outfit text-[1em] leading-[1.35] font-normal tracking-[0.06em] text-[#131111] text-balance uppercase">
+        <h3 className="m-0 font-outfit text-[1em] leading-[1.35] font-normal tracking-[-0.02em] text-[#331207] text-balance">
           {product.title}
         </h3>
-        <p className="m-0 font-outfit text-[0.9375em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] tabular-nums">
+        <p className="m-0 font-outfit text-[0.9375em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] tabular-nums">
           {price}
         </p>
       </div>

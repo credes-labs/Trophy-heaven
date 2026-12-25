@@ -10,7 +10,7 @@ const NL = "\n"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#131111]",
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#331207]",
 )
 
 export function ReturnsForm() {
@@ -41,7 +41,7 @@ export function ReturnsForm() {
 
   if (sent) {
     return (
-      <p className="m-0 max-w-[68ch] font-outfit text-[1.125em] leading-[1.5] text-pretty text-[#131111]" role="status">
+      <p className="m-0 max-w-[68ch] font-outfit text-[1.125em] leading-[1.5] text-pretty text-[#331207]" role="status">
         Return request received. We will email an RMA number and packing instructions shortly.
       </p>
     )

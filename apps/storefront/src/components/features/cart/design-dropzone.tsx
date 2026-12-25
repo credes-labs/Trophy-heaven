@@ -99,7 +99,7 @@ export function DesignDropzone({
 
   return (
     <div className={cn("min-w-0", className)}>
-      <p className="m-0 block font-outfit text-[0.75em] tracking-[0.14em] text-[#131111] uppercase">
+      <p className="m-0 block font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase">
         {label}
       </p>
       {description ? (
@@ -113,14 +113,14 @@ export function DesignDropzone({
           {files.map((f, i) => (
             <li
               key={`${f.url}-${i}`}
-              className="flex min-w-0 items-center gap-2 border border-[#131111]/12 bg-[#F3F3F3] px-3 py-2 font-outfit text-[0.8125em] text-[#131111]"
+              className="flex min-w-0 items-center gap-2 border border-[#331207]/12 bg-[#F3F3F3] px-3 py-2 font-outfit text-[0.8125em] text-[#331207]"
             >
               <FileText className="size-4 shrink-0 text-[#6B635C]" strokeWidth={1.5} aria-hidden />
               <a
                 href={f.url}
                 target="_blank"
                 rel="noreferrer"
-                className="min-w-0 flex-1 truncate text-[#131111] underline-offset-[0.2em] hover:underline"
+                className="min-w-0 flex-1 truncate text-[#331207] underline-offset-[0.2em] hover:underline"
               >
                 {f.filename}
               </a>
@@ -130,7 +130,7 @@ export function DesignDropzone({
                 onClick={() => void onRemove(i)}
                 disabled={disabled || busy}
                 aria-label={`Remove ${f.filename}`}
-                className="flex size-7 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#131111] disabled:opacity-40"
+                className="flex size-7 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#331207] disabled:opacity-40"
               >
                 <X className="size-4" strokeWidth={1.5} aria-hidden />
               </button>
@@ -150,14 +150,14 @@ export function DesignDropzone({
           onDrop={onDrop}
           aria-disabled={!canPick}
           className={cn(
-            "mt-[0.6em] flex cursor-pointer flex-col items-center justify-center gap-[0.35em] border border-dashed border-[#131111]/30 bg-white px-4 py-[1.25em] text-center transition-colors hover:border-[#131111] hover:bg-[#F3F3F3]",
-            "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#131111]",
-            dragging && "border-[#131111] bg-[#F3F3F3]",
+            "mt-[0.6em] flex cursor-pointer flex-col items-center justify-center gap-[0.35em] border border-dashed border-[#331207]/30 bg-white px-4 py-[1.25em] text-center transition-colors hover:border-[#331207] hover:bg-[#F3F3F3]",
+            "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#331207]",
+            dragging && "border-[#331207] bg-[#F3F3F3]",
             !canPick && "pointer-events-none opacity-50"
           )}
         >
-          <Upload className="size-5 text-[#131111]" strokeWidth={1.5} aria-hidden />
-          <span className="font-outfit text-[0.8125em] font-medium tracking-[0.06em] text-[#131111] uppercase">
+          <Upload className="size-5 text-[#331207]" strokeWidth={1.5} aria-hidden />
+          <span className="font-outfit text-[0.8125em] font-medium tracking-[0.06em] text-[#331207] uppercase">
             {busy ? "Uploading…" : max > 1 ? "Upload files" : "Upload your design"}
           </span>
           <span id={hintId} className="font-outfit text-[0.75em] text-[#6B635C]">
@@ -181,7 +181,7 @@ export function DesignDropzone({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={disabled || busy}
-            className="mt-[0.5em] font-outfit text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#131111] disabled:opacity-50"
+            className="mt-[0.5em] font-outfit text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#331207] disabled:opacity-50"
           >
             {busy ? "Uploading…" : "Replace file"}
           </button>

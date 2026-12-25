@@ -54,7 +54,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
 
   if (!customer) {
     return (
-      <div className="under-site-header overflow-x-clip bg-white font-outfit text-[#131111] lg:[font-size:min(1rem,calc(100vw/90))]">
+      <div className="under-site-header overflow-x-clip bg-white font-outfit text-[#331207] lg:[font-size:min(1rem,calc(100vw/90))]">
         <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2.5rem,6vw,5em)] pb-[clamp(3.5rem,8vw,7em)]">
           <div className="flex gap-[3em]">
             <div className="hidden w-[12em] shrink-0 space-y-[0.75em] lg:block">
@@ -82,10 +82,10 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="under-site-header overflow-x-clip bg-white font-outfit text-[#131111] lg:[font-size:min(1rem,calc(100vw/90))]">
+    <div className="under-site-header overflow-x-clip bg-white font-outfit text-[#331207] lg:[font-size:min(1rem,calc(100vw/90))]">
       <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2rem,5vw,4em)] pb-[clamp(3.5rem,8vw,7em)]">
         <div className="mb-[2em] lg:hidden">
-          <p className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-[#131111]">
+          <p className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-[#331207]">
             {displayName}
           </p>
           <p className="mt-[0.25em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
@@ -105,8 +105,8 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
                     navLinkClass,
                     "shrink-0",
                     active
-                      ? "text-[#131111] underline underline-offset-[0.2em]"
-                      : "text-[#6B635C] hover:text-[#131111]"
+                      ? "text-[#331207] underline underline-offset-[0.2em]"
+                      : "text-[#6B635C] hover:text-[#331207]"
                   )}
                 >
                   {item.label}
@@ -118,7 +118,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
               onClick={() => void handleLogout()}
               className={cn(
                 navLinkClass,
-                "shrink-0 cursor-pointer border-0 bg-transparent p-0 text-[#6B635C] hover:text-[#131111]"
+                "shrink-0 cursor-pointer border-0 bg-transparent p-0 text-[#6B635C] hover:text-[#331207]"
               )}
             >
               Logout
@@ -129,7 +129,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
         <div className="flex gap-[clamp(2em,5vw,4em)]">
           <aside className="hidden w-[14em] shrink-0 lg:block">
             <div className="sticky top-24">
-              <p className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-[#131111]">
+              <p className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-[#331207]">
                 {displayName}
               </p>
               <p className="mt-[0.35em] m-0 truncate font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
@@ -145,8 +145,8 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
                       className={cn(
                         navLinkClass,
                         active
-                          ? "text-[#131111] underline underline-offset-[0.2em]"
-                          : "text-[#6B635C] hover:text-[#131111]"
+                          ? "text-[#331207] underline underline-offset-[0.2em]"
+                          : "text-[#6B635C] hover:text-[#331207]"
                       )}
                     >
                       {item.label}
@@ -160,7 +160,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
                   onClick={() => void handleLogout()}
                   className={cn(
                     navLinkClass,
-                    "cursor-pointer border-0 bg-transparent p-0 text-[#6B635C] hover:text-[#131111]"
+                    "cursor-pointer border-0 bg-transparent p-0 text-[#6B635C] hover:text-[#331207]"
                   )}
                 >
                   Logout

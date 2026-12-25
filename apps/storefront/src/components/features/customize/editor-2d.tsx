@@ -27,7 +27,7 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"]
 
 const panelX = "px-[clamp(1.25rem,2.5vw,2.25em)]"
-const ringFocus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+const ringFocus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 /** Fullscreen 2D editor for products without a 3D studio (the plaque's 2D layout lives in its studio). */
 export function Editor2D({
@@ -99,18 +99,18 @@ export function Editor2D({
           <StudioTopBar mode="2d" />
         </div>
 
-        <div className="flex min-h-0 flex-col overflow-hidden border-t border-[#131111]/10 bg-white lg:border-t-0 lg:border-l">
+        <div className="flex min-h-0 flex-col overflow-hidden border-t border-[#331207]/10 bg-white lg:border-t-0 lg:border-l">
           <div className={cn("shrink-0 pt-[0.8em] lg:pt-[1.5em]", panelX)}>
             <p className="m-0 hidden font-outfit text-[0.6875em] tracking-[0.14em] text-[#6B635C] uppercase lg:block">
               Design studio · 2D layout
             </p>
             <h1
               id="editor-2d-heading"
-              className="m-0 font-outfit text-[1.375em] leading-[1.05] font-normal tracking-[-0.04em] text-balance text-[#131111] lg:mt-[0.3em] lg:text-[1.875em]"
+              className="m-0 font-outfit text-[1.375em] leading-[1.05] font-normal tracking-[-0.04em] text-balance text-[#331207] lg:mt-[0.3em] lg:text-[1.875em]"
             >
               Design your {product.title}
             </h1>
-            <div role="tablist" aria-label="Layout tools" className="mt-[0.7em] flex border-b border-[#131111]/10 lg:mt-[1em]">
+            <div role="tablist" aria-label="Layout tools" className="mt-[0.7em] flex border-b border-[#331207]/10 lg:mt-[1em]">
               {TABS.map((t) => {
                 const selected = t.id === tab
                 return (
@@ -129,8 +129,8 @@ export function Editor2D({
                       setTab(tab === "compose" ? "library" : "compose")
                     }}
                     className={cn(
-                      "-mb-px min-w-0 flex-1 border-b-[1.5px] px-[0.3em] pt-[0.3em] pb-[0.65em] font-outfit text-[0.6875em] font-medium tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#131111]",
-                      selected ? "border-[#131111] text-[#131111]" : "border-transparent text-[#6B635C] hover:text-[#131111]"
+                      "-mb-px min-w-0 flex-1 border-b-[1.5px] px-[0.3em] pt-[0.3em] pb-[0.65em] font-outfit text-[0.6875em] font-medium tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#331207]",
+                      selected ? "border-[#331207] text-[#331207]" : "border-transparent text-[#6B635C] hover:text-[#331207]"
                     )}
                   >
                     {t.label}
@@ -149,11 +149,11 @@ export function Editor2D({
             {tab === "compose" ? <LayoutComposePanel /> : <LayoutLibraryPanel />}
           </div>
 
-          <div className={cn("relative shrink-0 border-t border-[#131111]/10 bg-white pt-[0.8em] pb-[max(0.6em,env(safe-area-inset-bottom))] lg:py-[1em]", panelX)}>
+          <div className={cn("relative shrink-0 border-t border-[#331207]/10 bg-white pt-[0.8em] pb-[max(0.6em,env(safe-area-inset-bottom))] lg:py-[1em]", panelX)}>
             <p
               role="status"
               className={cn(
-                "pointer-events-none absolute bottom-[calc(100%+0.6em)] left-1/2 m-0 w-max max-w-[calc(100%-2.5em)] -translate-x-1/2 rounded-[0.5em] bg-[#131111] px-[0.9em] py-[0.5em] font-outfit text-[0.75em] leading-[1.35] text-[#F2F1EF] transition-opacity duration-200",
+                "pointer-events-none absolute bottom-[calc(100%+0.6em)] left-1/2 m-0 w-max max-w-[calc(100%-2.5em)] -translate-x-1/2 rounded-[0.5em] bg-[#331207] px-[0.9em] py-[0.5em] font-outfit text-[0.75em] leading-[1.35] text-[#F2F1EF] transition-opacity duration-200",
                 message ? "opacity-100" : "opacity-0"
               )}
             >
@@ -161,11 +161,11 @@ export function Editor2D({
             </p>
             <div className="flex items-baseline justify-between gap-3">
               <p className="m-0 min-w-0 truncate font-outfit text-[0.8125em] tracking-[-0.01em] text-[#6B635C]">
-                <Link href={`/products/${product.handle}`} className="text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#131111]">
+                <Link href={`/products/${product.handle}`} className="text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#331207]">
                   {product.title}
                 </Link>
               </p>
-              <p className="m-0 font-outfit text-[1.375em] tracking-[-0.03em] text-[#131111] tabular-nums" aria-live="polite">
+              <p className="m-0 font-outfit text-[1.375em] tracking-[-0.03em] text-[#331207] tabular-nums" aria-live="polite">
                 {price ?? "—"}
               </p>
             </div>
@@ -174,7 +174,7 @@ export function Editor2D({
                 onClick={handleAddToCart}
                 disabled={saving || !variantId}
                 className={cn("h-[3em] min-w-0 flex-1 rounded-full font-outfit text-[0.8125em] tracking-[0.08em] uppercase", ringFocus)}
-                style={{ backgroundColor: "#131111", color: "#F2F1EF" }}
+                style={{ backgroundColor: "#331207", color: "#F2F1EF" }}
               >
                 Add to cart
               </Button>
@@ -183,7 +183,7 @@ export function Editor2D({
                 onClick={handleSave}
                 disabled={saving}
                 className={cn(
-                  "flex h-[3em] items-center justify-center rounded-full border border-[#131111]/25 px-[1.2em] font-outfit text-[0.75em] tracking-[0.08em] text-[#131111] uppercase transition-colors hover:bg-[#131111]/5 disabled:opacity-50",
+                  "flex h-[3em] items-center justify-center rounded-full border border-[#331207]/25 px-[1.2em] font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase transition-colors hover:bg-[#331207]/5 disabled:opacity-50",
                   ringFocus
                 )}
               >

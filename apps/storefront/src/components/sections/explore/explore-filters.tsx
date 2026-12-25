@@ -33,7 +33,7 @@ export function ExploreFilters({ openId, selected, onToggle, onSelect, onClear }
                 className="flex w-full cursor-pointer items-center justify-between gap-[1em] border-0 bg-transparent py-[1em] text-left"
                 onClick={() => onToggle(filter.id)}
               >
-                <span className="font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#131111] uppercase">
+                <span className="font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
                   {value ?? filter.label}
                 </span>
                 <ChevronDown
@@ -56,7 +56,7 @@ export function ExploreFilters({ openId, selected, onToggle, onSelect, onClear }
                           <button
                             type="button"
                             className={`cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] ${
-                              active ? "text-[#131111]" : "text-[rgba(19,17,17,0.6)]"
+                              active ? "text-[#331207]" : "text-[rgba(19,17,17,0.6)]"
                             }`}
                             onClick={() => onSelect(filter.id, option)}
                           >
@@ -77,7 +77,7 @@ export function ExploreFilters({ openId, selected, onToggle, onSelect, onClear }
         type="button"
         disabled={!hasFilters}
         onClick={onClear}
-        className="inline-flex h-[3.875em] w-full cursor-pointer items-center justify-center gap-[1.25em] rounded-full border-0 bg-[#131111] px-[0.5em] font-outfit text-[1em] leading-[1.25em] font-light tracking-[-0.02em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40"
+        className="inline-flex h-[3.875em] w-full cursor-pointer items-center justify-center gap-[1.25em] rounded-full border-0 bg-[#331207] px-[0.5em] font-outfit text-[1em] leading-[1.25em] font-light tracking-[-0.02em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40"
       >
         <span className="size-[0.5em] shrink-0 rounded-full bg-white" aria-hidden />
         {EXPLORE_CLEAR_LABEL}

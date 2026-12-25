@@ -21,7 +21,7 @@ export function SectionWatermark({
         "pointer-events-none absolute font-outfit leading-[0.8] font-light tracking-[-0.08em] select-none",
         /* min 3rem so 320px phones don't get an unreadable speck; max capped */
         "text-[clamp(3rem,12vw,9rem)]",
-        tone === "ink" ? "text-[#131111]/[0.06]" : "text-[#F2F1EF]/[0.18]",
+        tone === "ink" ? "text-[#331207]/[0.06]" : "text-[#F2F1EF]/[0.18]",
         className
       )}
     >
@@ -47,7 +47,7 @@ export function FilmWatermark({
     >
       <div
         aria-hidden
-        className="absolute inset-x-0 -top-[0.4em] -bottom-[0.15em] bg-gradient-to-t from-[#131111]/82 from-65% to-transparent"
+        className="absolute inset-x-0 -top-[0.4em] -bottom-[0.15em] bg-gradient-to-t from-[#331207]/82 from-65% to-transparent"
       />
       <p className="relative m-0 text-center font-medium tracking-[-0.054em] text-balance text-[#F2F1EF]">
         {children}

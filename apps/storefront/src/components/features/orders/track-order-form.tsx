@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#131111]",
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#331207]",
 )
 
 export function TrackOrderForm() {
@@ -21,14 +21,14 @@ export function TrackOrderForm() {
 
   if (lookedUp) {
     return (
-      <div className="border border-[#131111]/10 p-[1.5em]">
+      <div className="border border-[#331207]/10 p-[1.5em]">
         <p className="m-0 max-w-[68ch] font-outfit text-[1em] text-pretty text-[#6B635C]">
           For signed-in customers, full timelines live in your account. Guests can email us with the
           order number and we will confirm status within one business day.
         </p>
         <Link
           href="/account/orders"
-          className="mt-[1.25em] inline-block font-outfit text-[0.875em] uppercase underline underline-offset-[0.15em] text-[#131111]"
+          className="mt-[1.25em] inline-block font-outfit text-[0.875em] uppercase underline underline-offset-[0.15em] text-[#331207]"
         >
           Open my orders
         </Link>

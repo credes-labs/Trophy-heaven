@@ -12,7 +12,7 @@ function NavColumn({
 }) {
   return (
     <div>
-      <h3 className="m-0 font-outfit text-balance text-[1.25em] leading-[1.4] font-normal tracking-[-0.02em] text-[#131111] uppercase">
+      <h3 className="m-0 font-outfit text-balance text-[1.25em] leading-[1.4] font-normal tracking-[-0.02em] text-[#331207] uppercase">
         {title}
       </h3>
       <ul className="mt-[1em] flex flex-col gap-[0.75em]">
@@ -20,7 +20,7 @@ function NavColumn({
           <li key={`${title}-${link.label}`} className="leading-[1.5]">
             <Link
               href={link.href}
-              className="inline-flex min-h-6 items-center font-outfit text-[1em] leading-[1.5] font-normal tracking-[-0.01em] text-[#131111]/70 transition-opacity hover:text-[#131111] hover:opacity-100"
+              className="inline-flex min-h-6 items-center font-outfit text-[1em] leading-[1.5] font-normal tracking-[-0.01em] text-[#331207]/70 transition-opacity hover:text-[#331207] hover:opacity-100"
             >
               {link.label}
             </Link>
@@ -39,7 +39,7 @@ export function FooterNav() {
         <Link
           href="/"
           aria-label="Trophy Heaven home"
-          className="inline-flex min-h-6 w-full max-w-[34rem] items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#131111] lg:max-w-none"
+          className="inline-flex min-h-6 w-full max-w-[34rem] items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#331207] lg:max-w-none"
         >
           <Wordmark title={null} className="w-full max-w-[44rem] text-maroon" />
         </Link>

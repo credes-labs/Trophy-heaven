@@ -123,7 +123,7 @@ export function ProductActions({ product }: { product: HttpTypes.StoreProduct })
           <div className="mt-[1em] flex flex-col gap-[1.25em]">
             {options.map((option) => (
               <div key={option.id}>
-                <p className="mb-[0.6em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111]">
+                <p className="mb-[0.6em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207]">
                   {option.title}
                 </p>
                 <div className="pdp-pills">
@@ -158,7 +158,7 @@ export function ProductActions({ product }: { product: HttpTypes.StoreProduct })
           min={1}
           max={99}
           disabled={loading}
-          className="h-[2.75em] rounded-[0.125em] border-[#131111]/20 [&_button]:h-full [&_button]:w-[2.75em] [&_span]:h-full [&_span]:border-[#131111]/20"
+          className="h-[2.75em] rounded-[0.125em] border-[#331207]/20 [&_button]:h-full [&_button]:w-[2.75em] [&_span]:h-full [&_span]:border-[#331207]/20"
         />
         <Button
           onClick={handleAdd}
@@ -184,13 +184,13 @@ export function ProductActions({ product }: { product: HttpTypes.StoreProduct })
           className="pdp-wish"
         >
           <Heart
-            className={cn("size-[1.125em]", wishlisted && "fill-[#131111] text-[#131111]")}
+            className={cn("size-[1.125em]", wishlisted && "fill-[#331207] text-[#331207]")}
             strokeWidth={1.5}
             aria-hidden
           />
         </button>
         {lineTotal != null && quantity > 1 && price ? (
-          <p className="ml-auto m-0 w-full font-outfit text-[0.9375em] tracking-[-0.02em] text-[#131111] tabular-nums sm:w-auto">
+          <p className="ml-auto m-0 w-full font-outfit text-[0.9375em] tracking-[-0.02em] text-[#331207] tabular-nums sm:w-auto">
             {formatMoney(lineTotal, price.currency_code ?? "inr")}
           </p>
         ) : null}

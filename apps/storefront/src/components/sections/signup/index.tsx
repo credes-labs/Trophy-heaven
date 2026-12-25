@@ -67,7 +67,7 @@ export function SignupSection() {
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-gold-soft px-6 font-outfit text-[16px] uppercase tracking-wide text-maroon-deep transition-colors hover:bg-[#F6EFE4] disabled:opacity-50 sm:h-12"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[7px] bg-[#F8F0DF] px-6 font-outfit text-[15px] font-medium text-[#481D1B] transition-colors hover:bg-[#efe4cc] disabled:opacity-50 sm:h-[3.25rem]"
             >
               {busy ? "…" : "Subscribe"}
             </button>

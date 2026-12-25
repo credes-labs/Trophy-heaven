@@ -82,7 +82,7 @@ export default async function BlogPage({ searchParams }: Props) {
         </nav>
 
         {posts.length === 0 ? (
-          <p className="mt-[3em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] text-[#131111]/70">
+          <p className="mt-[3em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] text-[#331207]/70">
             No stories yet. Check back soon — we are drafting the next journal entries.
           </p>
         ) : (
@@ -111,7 +111,7 @@ export default async function BlogPage({ searchParams }: Props) {
                 {page > 1 ? (
                   <Link
                     href={hrefFor({ page: page - 1 })}
-                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em]"
+                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]"
                   >
                     Previous
                   </Link>
@@ -126,7 +126,7 @@ export default async function BlogPage({ searchParams }: Props) {
                 {page < totalPages ? (
                   <Link
                     href={hrefFor({ page: page + 1 })}
-                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em]"
+                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]"
                   >
                     Next
                   </Link>
@@ -158,7 +158,7 @@ function CategoryFilter({
       href={href}
       className={cn(
         "font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[-0.02em] uppercase no-underline",
-        active ? "text-[#131111] underline underline-offset-[0.2em]" : "text-[#6B635C] hover:text-[#131111]"
+        active ? "text-[#331207] underline underline-offset-[0.2em]" : "text-[#6B635C] hover:text-[#331207]"
       )}
     >
       {children}

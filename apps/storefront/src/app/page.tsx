@@ -66,10 +66,10 @@ export default async function HomePage() {
       <HeroSection />
       <HomeCategories />
       <SelectedEditions live={live} />
-      <WoodenFeatureSection />
       <Suspense fallback={null}>
         <RecentWorkSection />
       </Suspense>
+      <WoodenFeatureSection />
       <AboutSection />
       <MaterialsSection />
       <ProductsCategoriesSection />
