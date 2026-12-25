@@ -23,7 +23,7 @@ export default function ReturnsPage() {
       <EditorialFrame>
         <p className="m-0 mb-[2em] max-w-[36em] font-outfit text-[1em] leading-[1.5] text-pretty text-[#6B635C]">
           Read the full policy on{" "}
-          <Link href="/shipping-returns" className="underline underline-offset-[0.15em] text-[#131111]">
+          <Link href="/shipping-returns" className="underline underline-offset-[0.15em] text-[#331207]">
             Shipping &amp; Returns
           </Link>{" "}
           before submitting.

@@ -20,10 +20,10 @@ export default function Error({
     <EditorialShell>
       <EditorialFrame>
         <EditorialEyebrow>Something went wrong</EditorialEyebrow>
-        <h1 className="mt-[1em] m-0 max-w-[16em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#131111]">
+        <h1 className="mt-[1em] m-0 max-w-[16em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#331207]">
           The page could not be finished.
         </h1>
-        <p className="mt-[1.5em] m-0 max-w-[32em] font-outfit text-[1.125em] leading-[1.4] text-[#131111]/70">
+        <p className="mt-[1.5em] m-0 max-w-[32em] font-outfit text-[1.125em] leading-[1.4] text-[#331207]/70">
           Try again. If it persists, write to us and we will look at the bench logs.
         </p>
         <div className="mt-[2em]">

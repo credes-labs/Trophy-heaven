@@ -37,7 +37,7 @@ export function ShopPagination({
           aria-label="Previous page"
           disabled={page <= 1}
           onClick={() => onPage(page - 1)}
-          className="flex size-[2.5em] cursor-pointer items-center justify-center border border-[#131111]/15 bg-transparent font-outfit text-[1.25em] text-[#131111] disabled:cursor-default disabled:opacity-30"
+          className="flex size-[2.5em] cursor-pointer items-center justify-center border border-[#331207]/15 bg-transparent font-outfit text-[1.25em] text-[#331207] disabled:cursor-default disabled:opacity-30"
         >
           ‹
         </button>
@@ -51,8 +51,8 @@ export function ShopPagination({
             className={cn(
               "flex size-[2.5em] cursor-pointer items-center justify-center border bg-transparent font-outfit text-[0.875em] tracking-[0.06em]",
               n === page
-                ? "border-[#131111] bg-[#131111] text-[#F2F1EF]"
-                : "border-[#131111]/15 bg-transparent text-[#6B635C] hover:border-[#131111]/40 hover:text-[#131111]"
+                ? "border-[#331207] bg-[#331207] text-[#F2F1EF]"
+                : "border-[#331207]/15 bg-transparent text-[#6B635C] hover:border-[#331207]/40 hover:text-[#331207]"
             )}
           >
             {pageLabel(n)}
@@ -63,7 +63,7 @@ export function ShopPagination({
           aria-label="Next page"
           disabled={page >= totalPages}
           onClick={() => onPage(page + 1)}
-          className="flex size-[2.5em] cursor-pointer items-center justify-center border border-[#131111]/15 bg-transparent font-outfit text-[1.25em] text-[#131111] disabled:cursor-default disabled:opacity-30"
+          className="flex size-[2.5em] cursor-pointer items-center justify-center border border-[#331207]/15 bg-transparent font-outfit text-[1.25em] text-[#331207] disabled:cursor-default disabled:opacity-30"
         >
           ›
         </button>

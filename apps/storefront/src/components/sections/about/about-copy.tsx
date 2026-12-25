@@ -9,7 +9,7 @@ export function AboutCopy() {
         {ABOUT_BODY.map((paragraph) => (
           <p
             key={paragraph.slice(0, 24)}
-            className="m-0 font-outfit text-[1em] leading-[1.4] font-normal tracking-[-0.02em] text-pretty text-[#131111]"
+            className="m-0 font-outfit text-[1em] leading-[1.4] font-normal tracking-[-0.02em] text-pretty text-[#331207]"
           >
             {paragraph}
           </p>
@@ -17,7 +17,7 @@ export function AboutCopy() {
       </div>
       <Link
         href={ABOUT_CTA_HREF}
-        className="font-outfit text-[1.25em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] transition-opacity hover:opacity-70"
+        className="inline-flex h-[3.25rem] items-center justify-center rounded-[7px] bg-maroon px-6 font-outfit text-[15px] font-medium text-[#F6EFE4] no-underline transition-colors hover:bg-[#8A2D25]"
       >
         {ABOUT_CTA_LABEL}
       </Link>

@@ -14,7 +14,7 @@ function DesignThumb({ file, className }: { file: DesignFile | null; className?:
     return (
       <span
         aria-hidden
-        className={cn("block shrink-0 border border-dashed border-[#131111]/25 bg-white", className)}
+        className={cn("block shrink-0 border border-dashed border-[#331207]/25 bg-white", className)}
       />
     )
   }
@@ -83,8 +83,8 @@ function MappingForm({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="flex max-h-[inherit] flex-col font-outfit text-[#131111]">
-      <header className="flex items-start justify-between gap-4 border-b border-[#131111]/12 px-5 py-4 sm:px-6">
+    <div className="flex max-h-[inherit] flex-col font-outfit text-[#331207]">
+      <header className="flex items-start justify-between gap-4 border-b border-[#331207]/12 px-5 py-4 sm:px-6">
         <div>
           <h2 className="m-0 text-[1.125em] font-normal tracking-[0.1em] uppercase">
             Match designs to trophies
@@ -97,7 +97,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="flex size-9 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#131111]"
+          className="flex size-9 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#331207]"
         >
           <X className="size-5" strokeWidth={1.5} aria-hidden />
         </button>
@@ -114,16 +114,16 @@ function MappingForm({ onClose }: { onClose: () => void }) {
               <li key={design.url} className="relative w-[5.5rem] shrink-0">
                 <DesignThumb
                   file={design}
-                  className={cn("size-[5.5rem] border", isUnused ? "border-[#8A2D25]" : "border-[#131111]/12")}
+                  className={cn("size-[5.5rem] border", isUnused ? "border-[#8A2D25]" : "border-[#331207]/12")}
                 />
-                <span className="absolute top-1 left-1 flex size-5 items-center justify-center bg-[#131111] text-[0.6875em] text-white tabular-nums">
+                <span className="absolute top-1 left-1 flex size-5 items-center justify-center bg-[#331207] text-[0.6875em] text-white tabular-nums">
                   {i + 1}
                 </span>
                 <button
                   type="button"
                   onClick={() => void remove(design)}
                   aria-label={`Remove ${design.filename}`}
-                  className="absolute top-1 right-1 flex size-6 items-center justify-center bg-white/90 text-[#131111] hover:bg-white"
+                  className="absolute top-1 right-1 flex size-6 items-center justify-center bg-white/90 text-[#331207] hover:bg-white"
                 >
                   <X className="size-3.5" strokeWidth={1.5} aria-hidden />
                 </button>
@@ -136,7 +136,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
           })}
         </ul>
 
-        <ul className="mt-3 m-0 list-none divide-y divide-[#131111]/12 border-t border-[#131111]/12 p-0">
+        <ul className="mt-3 m-0 list-none divide-y divide-[#331207]/12 border-t border-[#331207]/12 p-0">
           {lines.map((line) => {
             const pieces = draft[line.id] ?? []
             const title = line.product_title ?? line.title ?? "Trophy"
@@ -155,7 +155,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
                       onClick={() =>
                         setDraft((d) => ({ ...d, [line.id]: pieces.map(() => pieces[0]) }))
                       }
-                      className="shrink-0 text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#131111]"
+                      className="shrink-0 text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#331207]"
                     >
                       Use first for all
                     </button>
@@ -166,13 +166,13 @@ function MappingForm({ onClose }: { onClose: () => void }) {
                     const label = pieces.length > 1 ? `Trophy ${piece + 1} of ${pieces.length}` : "Trophy"
                     return (
                       <div key={piece} className="flex items-center gap-3">
-                        <DesignThumb file={file} className="size-11 border border-[#131111]/12" />
+                        <DesignThumb file={file} className="size-11 border border-[#331207]/12" />
                         <span className="w-[6.5rem] shrink-0 text-[0.8125em] text-[#6B635C]">{label}</span>
                         <select
                           aria-label={`Design for ${title}, ${label}`}
                           value={file?.url ?? ""}
                           onChange={(e) => setPiece(line.id, piece, e.target.value)}
-                          className="h-10 min-w-0 flex-1 rounded-[0.125em] border border-[#131111]/25 bg-white px-2 text-[0.8125em] text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#131111]"
+                          className="h-10 min-w-0 flex-1 rounded-[0.125em] border border-[#331207]/25 bg-white px-2 text-[0.8125em] text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#331207]"
                         >
                           <option value="">No design</option>
                           {designs.map((d, i) => (
@@ -191,7 +191,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
         </ul>
       </div>
 
-      <footer className="border-t border-[#131111]/12 px-5 py-4 sm:px-6">
+      <footer className="border-t border-[#331207]/12 px-5 py-4 sm:px-6">
         {error || overBy > 0 || unused.length > 0 ? (
           <p role="status" className="mb-3 m-0 text-[0.8125em] leading-[1.4] text-[#8A2D25]">
             {error ??
@@ -204,7 +204,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="h-11 px-4 text-[0.75em] tracking-[0.12em] text-[#6B635C] uppercase hover:text-[#131111]"
+            className="h-11 px-4 text-[0.75em] tracking-[0.12em] text-[#6B635C] uppercase hover:text-[#331207]"
           >
             Cancel
           </button>
@@ -212,7 +212,7 @@ function MappingForm({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={() => void save()}
             disabled={!canSave}
-            className="h-11 rounded-[0.125em] bg-[#131111] px-6 text-[0.75em] tracking-[0.14em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-85 disabled:opacity-40"
+            className="h-11 rounded-[0.125em] bg-[#331207] px-6 text-[0.75em] tracking-[0.14em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-85 disabled:opacity-40"
           >
             {saving ? "Saving…" : "Save matching"}
           </button>
@@ -245,7 +245,7 @@ export function DesignMappingDialog() {
       }}
       // Escape closes this dialog only, not the cart drawer underneath.
       onKeyDown={(e) => e.stopPropagation()}
-      className="m-auto max-h-[min(92dvh,48rem)] w-[calc(100vw-1.5rem)] max-w-[40rem] overflow-hidden bg-white p-0 shadow-xl backdrop:bg-[#131111]/50"
+      className="m-auto max-h-[min(92dvh,48rem)] w-[calc(100vw-1.5rem)] max-w-[40rem] overflow-hidden bg-white p-0 shadow-xl backdrop:bg-[#331207]/50"
     >
       {open ? <MappingForm onClose={() => setOpen(false)} /> : null}
     </dialog>

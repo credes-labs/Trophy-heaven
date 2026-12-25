@@ -2,7 +2,7 @@ import { BRAND, BRAND_STATS } from "@/lib/brand-facts"
 
 /** Figma About copy. Sizes live as em on the section so they scale with viewport. */
 
-export const ABOUT_EYEBROW = "The atelier"
+export const ABOUT_EYEBROW = "the atelier"
 
 export const ABOUT_HEADLINE =
   "A workshop that keeps its own time."
@@ -18,5 +18,3 @@ export const ABOUT_BODY = [
 
 export const ABOUT_CTA_LABEL = "More about us"
 export const ABOUT_CTA_HREF = "/about"
-
-export const ABOUT_FILM_TITLE = "From Concept to Ceremony"

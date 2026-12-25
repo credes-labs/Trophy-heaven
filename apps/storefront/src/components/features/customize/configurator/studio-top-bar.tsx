@@ -79,7 +79,7 @@ export function StudioTopBar({
         <div
           role="radiogroup"
           aria-label="Preview"
-          className="pointer-events-auto absolute top-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#131111]/12 bg-white/90 p-1 sm:top-3"
+          className="pointer-events-auto absolute top-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#331207]/12 bg-white/90 p-1 sm:top-3"
         >
           {MODES.map((m) => {
             const active = m.id === mode
@@ -98,8 +98,8 @@ export function StudioTopBar({
                 onClick={() => (active ? undefined : onModeChange(m.id))}
                 onKeyDown={onKey}
                 className={cn(
-                  "flex size-8 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
-                  active ? "bg-[#131111]/10 text-[#131111]" : "text-[#6B635C] hover:bg-[#131111]/5 hover:text-[#131111]"
+                  "flex size-8 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+                  active ? "bg-[#331207]/10 text-[#331207]" : "text-[#6B635C] hover:bg-[#331207]/5 hover:text-[#331207]"
                 )}
               >
                 {m.id === "3d" ? <CubeIcon /> : <PlaqueIcon />}
@@ -114,7 +114,7 @@ export function StudioTopBar({
         aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
         className={cn(
           "pointer-events-auto flex h-11 shrink-0 items-center font-outfit text-[12px] leading-none font-medium tracking-[0.14em] uppercase transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2",
-          tone === "dark" ? "text-[#F6EFE4] focus-visible:outline-[#F6EFE4]" : "text-[#131111] focus-visible:outline-[#131111]"
+          tone === "dark" ? "text-[#F6EFE4] focus-visible:outline-[#F6EFE4]" : "text-[#331207] focus-visible:outline-[#331207]"
         )}
       >
         Cart ({cartCount})

@@ -55,10 +55,10 @@ export async function RecentWorkSection() {
                       />
                     ) : null}
                   </div>
-                  <p className="mt-[0.85em] m-0 font-outfit text-[1em] leading-[1.3] tracking-[-0.02em] text-[#131111]">
+                  <p className="mt-[0.85em] m-0 font-outfit text-[1em] leading-[1.3] tracking-[-0.02em] text-[#331207]">
                     {product.title}
                   </p>
-                  <p className="mt-[0.25em] m-0 font-outfit text-[0.875em] text-[#131111]/65 tabular-nums">
+                  <p className="mt-[0.25em] m-0 font-outfit text-[0.875em] text-[#331207]/65 tabular-nums">
                     {productPrice(product)}
                   </p>
                 </Link>

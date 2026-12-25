@@ -110,13 +110,13 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <article>
-        <section className="relative overflow-hidden border-b border-[#131111]/10">
+        <section className="relative overflow-hidden border-b border-[#331207]/10">
           <EditorialFrame className="pb-[clamp(2.5rem,6vw,5em)]">
             <EditorialTextLink href="/blog">← Journal</EditorialTextLink>
             <div className="relative mt-[1.5em] max-w-[40em]">
               <EditorialWatermark>story</EditorialWatermark>
               <EditorialEyebrow>{category?.name ?? "Journal"}</EditorialEyebrow>
-              <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+              <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
                 {post.title}
               </h1>
               <p className="mt-[1.25em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C] uppercase">
@@ -153,10 +153,10 @@ export default async function BlogPostPage({ params }: Props) {
                 <p className="m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C] uppercase">
                   Written by
                 </p>
-                <p className="mt-[0.5em] m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-[#131111]">
+                <p className="mt-[0.5em] m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-[#331207]">
                   {post.author_name}
                 </p>
-                <p className="mt-[0.5em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+                <p className="mt-[0.5em] m-0 max-w-[32em] font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
                   {post.author_name} writes for The Trophy Heaven Journal — stories of craft, material, and
                   design from the workshop.
                 </p>
@@ -174,7 +174,7 @@ export default async function BlogPostPage({ params }: Props) {
                       <li key={entry.id} className={entry.level === 3 ? "pl-[1em]" : undefined}>
                         <a
                           href={`#${entry.id}`}
-                          className="font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70 no-underline hover:text-[#131111]"
+                          className="inline-flex min-h-6 items-center font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70 no-underline hover:text-[#331207]"
                         >
                           {entry.text}
                         </a>
@@ -189,13 +189,13 @@ export default async function BlogPostPage({ params }: Props) {
           {related.length > 0 ? (
             <section className="mt-[clamp(3em,6vw,5em)] border-t border-[#CDCDCD] pt-[clamp(2em,4vw,3.5em)]">
               <div className="flex flex-wrap items-baseline justify-between gap-[1em]">
-                <h2 className="m-0 font-outfit text-[clamp(1.75em,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#131111]">
+                <h2 className="m-0 font-outfit text-[clamp(1.75em,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#331207]">
                   Related
                 </h2>
                 {category ? (
                   <Link
                     href={`/blog?category=${category.slug}`}
-                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em]"
+                    className="font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em]"
                   >
                     More in {category.name} →
                   </Link>

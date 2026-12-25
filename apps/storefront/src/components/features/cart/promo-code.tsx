@@ -58,9 +58,9 @@ export function PromoCode() {
           {applied.map((appliedCode) => (
             <li
               key={appliedCode}
-              className="flex items-center gap-2 border border-[#131111]/15 px-2.5 py-1"
+              className="flex items-center gap-2 border border-[#331207]/15 px-2.5 py-1"
             >
-              <span className="font-outfit text-[0.75em] tracking-[0.08em] text-[#131111] uppercase">
+              <span className="font-outfit text-[0.75em] tracking-[0.08em] text-[#331207] uppercase">
                 {appliedCode}
               </span>
               <button
@@ -68,7 +68,7 @@ export function PromoCode() {
                 onClick={() => void handleRemove(appliedCode)}
                 disabled={busy}
                 aria-label={`Remove promo code ${appliedCode}`}
-                className="text-[#6B635C] transition-colors hover:text-[#131111] disabled:opacity-50"
+                className="text-[#6B635C] transition-colors hover:text-[#331207] disabled:opacity-50"
               >
                 <X className="h-3 w-3" strokeWidth={1.5} />
               </button>
@@ -83,7 +83,7 @@ export function PromoCode() {
           onChange={(e) => setCode(e.target.value)}
           placeholder="Coupon code"
           aria-label="Coupon code"
-          className="min-w-0 flex-1 border-0 border-b border-[#131111]/20 bg-transparent px-0 py-1.5 font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] placeholder:text-[#6B635C] focus-visible:border-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#131111]"
+          className="min-w-0 flex-1 border-0 border-b border-[#331207]/20 bg-transparent px-0 py-1.5 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] placeholder:text-[#6B635C] focus-visible:border-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-[#331207]"
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.preventDefault()
@@ -95,7 +95,7 @@ export function PromoCode() {
           type="button"
           disabled={busy}
           onClick={() => void handleApply()}
-          className="shrink-0 rounded-[0.125em] border border-[#131111] px-[1.1em] py-[0.45em] font-outfit text-[0.75em] tracking-[0.14em] text-[#131111] uppercase transition-opacity hover:opacity-70 disabled:opacity-50"
+          className="shrink-0 rounded-[0.125em] border border-[#331207] px-[1.1em] py-[0.45em] font-outfit text-[0.75em] tracking-[0.14em] text-[#331207] uppercase transition-opacity hover:opacity-70 disabled:opacity-50"
         >
           Apply
         </button>

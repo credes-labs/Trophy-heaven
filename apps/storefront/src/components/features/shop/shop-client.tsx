@@ -10,7 +10,6 @@ import {
   type SubcategoryOption,
 } from "@/components/features/shop/filter-sidebar"
 import { SilhouetteHero } from "@/components/features/shop/silhouette-hero"
-import { ShopTestimonials } from "@/components/features/shop/shop-testimonials"
 import { ShopPagination } from "@/components/features/shop/shop-pagination"
 import {
   ShopListingBreadcrumb,
@@ -325,7 +324,7 @@ export function ShopClient({
         ))}
       </div>
     ) : products.length === 0 ? (
-      <div className="border border-dashed border-[#131111]/20 py-16 text-center">
+      <div className="border border-dashed border-[#331207]/20 py-16 text-center">
         <p className="font-outfit text-[1.25em] tracking-[-0.02em]">No products match your filters</p>
         <p className="mt-1 font-outfit text-[0.9375em] text-[#6B635C] text-pretty">
           Try adjusting or clearing filters.
@@ -333,7 +332,7 @@ export function ShopClient({
         <button
           type="button"
           onClick={clearFilters}
-          className="mt-4 cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#131111] uppercase underline"
+          className="mt-4 cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.9375em] tracking-[-0.02em] text-[#331207] uppercase underline"
         >
           Clear all filters
         </button>
@@ -362,7 +361,7 @@ export function ShopClient({
   return (
     <div
       className={cn(
-        "shop-page under-site-header bg-white font-outfit text-[#131111] lg:[font-size:min(1rem,calc(100vw/90))]",
+        "shop-page under-site-header bg-white font-outfit text-[#331207] lg:[font-size:min(1rem,calc(100vw/90))]",
         filtersOpen && "is-filter"
       )}
     >
@@ -422,7 +421,7 @@ export function ShopClient({
                       type="button"
                       disabled={loading}
                       onClick={loadMore}
-                      className="cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.8125em] tracking-[0.2em] text-[#6B635C] uppercase disabled:opacity-50"
+                      className="inline-flex min-h-6 cursor-pointer items-center border-0 bg-transparent p-0 font-outfit text-[0.8125em] tracking-[0.2em] text-[#6B635C] uppercase disabled:opacity-50"
                     >
                       ‹ {SHOP_LOAD_MORE} ›
                     </button>
@@ -449,7 +448,6 @@ export function ShopClient({
 
             <div className="shop-browse-footer" aria-hidden={filtersOpen}>
               <div className="shop-fold-pane">
-                <ShopTestimonials />
                 <SilhouetteHero />
               </div>
             </div>

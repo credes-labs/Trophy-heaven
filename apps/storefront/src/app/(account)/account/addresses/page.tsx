@@ -118,14 +118,14 @@ export default function AddressesPage() {
       <header className="relative overflow-hidden">
         <EditorialWatermark>home</EditorialWatermark>
         <EditorialEyebrow>Account</EditorialEyebrow>
-        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
           Addresses
         </h1>
-        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           Shipping and billing locations for checkout.
         </p>
         <div className="relative mt-[1.5em]">
-          <button type="button" onClick={openCreate} className={`${textBtn} text-[#131111]`}>
+          <button type="button" onClick={openCreate} className={`${textBtn} text-[#331207]`}>
             Add a new address
           </button>
         </div>
@@ -138,11 +138,11 @@ export default function AddressesPage() {
         </div>
       ) : addresses.length === 0 ? (
         <div className="mt-[2.5em]">
-          <p className="m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+          <p className="m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
             No saved addresses yet.
           </p>
           <div className="mt-[1.75em]">
-            <button type="button" onClick={openCreate} className={`${textBtn} text-[#131111]`}>
+            <button type="button" onClick={openCreate} className={`${textBtn} text-[#331207]`}>
               Add an address
             </button>
           </div>
@@ -154,15 +154,15 @@ export default function AddressesPage() {
             return (
               <li key={address.id} className="border-b border-[#CDCDCD] py-[1.25em]">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-[1em] gap-y-[0.35em]">
-                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#131111] uppercase">
+                  <p className="m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#331207] uppercase">
                     {label}
                     {address.is_default_shipping ? " · Default" : ""}
                   </p>
                 </div>
-                <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]">
+                <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]">
                   {[address.first_name, address.last_name].filter(Boolean).join(" ")}
                 </p>
-                <p className="mt-[0.2em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+                <p className="mt-[0.2em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
                   {[address.address_1, address.address_2, address.city, address.province, address.postal_code]
                     .filter(Boolean)
                     .join(", ")}
@@ -176,7 +176,7 @@ export default function AddressesPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(address)}
-                    className={`${textBtn} text-[#131111]`}
+                    className={`${textBtn} text-[#331207]`}
                   >
                     Edit
                   </button>
@@ -206,14 +206,14 @@ export default function AddressesPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
           size="lg"
-          className="max-h-[90vh] overflow-y-auto rounded-none border-0 bg-white p-[clamp(1.5rem,4vw,2.5em)] text-[#131111] shadow-none"
+          className="max-h-[90vh] overflow-y-auto rounded-none border-0 bg-white p-[clamp(1.5rem,4vw,2.5em)] text-[#331207] shadow-none"
         >
           <DialogHeader className="mb-[0.25em]">
             <EditorialEyebrow>Account</EditorialEyebrow>
-            <DialogTitle className="mt-[1em] font-outfit text-[1.75em] font-normal leading-[1.15] tracking-[-0.03em] text-balance text-[#131111]">
+            <DialogTitle className="mt-[1em] font-outfit text-[1.75em] font-normal leading-[1.15] tracking-[-0.03em] text-balance text-[#331207]">
               {editingId ? "Edit address" : "Add address"}
             </DialogTitle>
-            <DialogDescription className="mt-[0.5em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+            <DialogDescription className="mt-[0.5em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
               Used for shipping and billing at checkout.
             </DialogDescription>
           </DialogHeader>
@@ -234,12 +234,12 @@ export default function AddressesPage() {
             onSubmit={handleSave}
             className="mt-[1.25em]"
           >
-            <label className="flex items-start gap-[0.75em] font-outfit text-[0.875em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+            <label className="flex items-start gap-[0.75em] font-outfit text-[0.875em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
               <input
                 type="checkbox"
                 checked={defaultShipping}
                 onChange={(e) => setDefaultShipping(e.target.checked)}
-                className="mt-[0.2em] size-[0.875em] shrink-0 accent-[#131111]"
+                className="mt-[0.2em] size-[0.875em] shrink-0 accent-[#331207]"
               />
               Set as default shipping address
             </label>

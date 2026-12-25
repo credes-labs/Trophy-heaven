@@ -18,7 +18,7 @@ import { customProof, engravedText } from "@/lib/customization-summary"
 import { STICKER_DESIGN_KEY } from "@/lib/design-uploads"
 
 const stepperClass =
-  "rounded-[0.125em] border-[#131111]/25 [&_button]:h-9 [&_button]:w-9 [&_button]:text-[1.05rem] [&_button]:hover:bg-[#131111]/5 [&_span]:h-9 [&_span]:min-w-[2.25rem] [&_span]:border-[#131111]/25 [&_span]:font-outfit [&_span]:text-[0.875em]"
+  "rounded-[0.125em] border-[#331207]/25 [&_button]:h-9 [&_button]:w-9 [&_button]:text-[1.05rem] [&_button]:hover:bg-[#331207]/5 [&_span]:h-9 [&_span]:min-w-[2.25rem] [&_span]:border-[#331207]/25 [&_span]:font-outfit [&_span]:text-[0.875em]"
 
 export function CartDrawer() {
   const cart = useCartStore((s) => s.cart)
@@ -52,12 +52,12 @@ export function CartDrawer() {
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Shopping cart">
       <div
-        className="absolute inset-0 bg-[#131111]/40"
+        className="absolute inset-0 bg-[#331207]/40"
         onClick={() => setDrawerOpen(false)}
         aria-hidden
       />
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[26rem] flex-col bg-white text-[#131111] shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#131111]/12 px-5 py-4">
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[26rem] flex-col bg-white text-[#331207] shadow-xl">
+        <div className="flex items-center justify-between border-b border-[#331207]/12 px-5 py-4">
           <h2 className="m-0 font-outfit text-[1.125em] font-normal tracking-[0.14em] text-balance uppercase">
             Your cart
           </h2>
@@ -66,7 +66,7 @@ export function CartDrawer() {
             <button
               onClick={() => setDrawerOpen(false)}
               aria-label="Close cart"
-              className="flex h-11 w-11 items-center justify-center text-[#6B635C] hover:text-[#131111]"
+              className="flex h-11 w-11 items-center justify-center text-[#6B635C] hover:text-[#331207]"
             >
               <X className="h-5 w-5" strokeWidth={1.5} aria-hidden />
             </button>
@@ -80,7 +80,7 @@ export function CartDrawer() {
               Your cart is empty.
             </p>
           ) : (
-            <ul className="m-0 list-none divide-y divide-[#131111]/12 p-0">
+            <ul className="m-0 list-none divide-y divide-[#331207]/12 p-0">
               {items.map((item) => {
                 const thumb =
                   customProof(item.metadata) ||
@@ -95,7 +95,7 @@ export function CartDrawer() {
                       type="button"
                       onClick={() => removeItem(item.id)}
                       aria-label={`Remove ${title} from cart`}
-                      className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#131111]"
+                      className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center text-[#6B635C] hover:text-[#331207]"
                     >
                       <X className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
                     </button>
@@ -146,37 +146,37 @@ export function CartDrawer() {
           )}
         </div>
 
-        <div className="border-t border-[#131111]/12 px-5 py-4">
+        <div className="border-t border-[#331207]/12 px-5 py-4">
           <dl className="mb-4 space-y-[0.65em] font-outfit text-[0.8125em] tracking-[-0.02em]">
             <div className="flex items-start justify-between gap-3">
               <dt className="text-[#6B635C]">Shipping (3–5 business days)</dt>
-              <dd className="m-0 shrink-0 tabular-nums text-[#131111]">
+              <dd className="m-0 shrink-0 tabular-nums text-[#331207]">
                 {cartShippingLabel(cart)}
               </dd>
             </div>
             <div className="flex items-start justify-between gap-3">
               <dt className="text-[#6B635C]">TAX (estimated)</dt>
-              <dd className="m-0 shrink-0 tabular-nums text-[#131111]">
+              <dd className="m-0 shrink-0 tabular-nums text-[#331207]">
                 {formatMoney(cart?.tax_total ?? 0, currency)}
               </dd>
             </div>
             {(cart?.discount_total ?? 0) > 0 ? (
               <div className="flex items-start justify-between gap-3">
                 <dt className="text-[#6B635C]">Discount</dt>
-                <dd className="m-0 shrink-0 tabular-nums text-[#131111]">
+                <dd className="m-0 shrink-0 tabular-nums text-[#331207]">
                   −{formatMoney(cart?.discount_total ?? 0, currency)}
                 </dd>
               </div>
             ) : null}
             <div className="flex items-start justify-between gap-3">
               <dt className="text-[#6B635C]">Subtotal</dt>
-              <dd className="m-0 shrink-0 tabular-nums text-[#131111]">
+              <dd className="m-0 shrink-0 tabular-nums text-[#331207]">
                 {formatMoney(cart?.item_subtotal ?? 0, currency)}
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3 border-t border-[#131111]/15 pt-[0.75em]">
-              <dt className="text-[0.9375em] text-[#131111]">Total</dt>
-              <dd className="m-0 text-[1.0625em] font-medium tabular-nums text-[#131111]">
+            <div className="flex items-baseline justify-between gap-3 border-t border-[#331207]/15 pt-[0.75em]">
+              <dt className="text-[0.9375em] text-[#331207]">Total</dt>
+              <dd className="m-0 text-[1.0625em] font-medium tabular-nums text-[#331207]">
                 {formatMoney(cart?.total ?? cart?.item_subtotal ?? 0, currency)}
               </dd>
             </div>
@@ -185,7 +185,7 @@ export function CartDrawer() {
             <button
               type="button"
               onClick={orderDocs.openMapping}
-              className="flex h-[3.15em] w-full items-center justify-center rounded-[0.125em] bg-[#131111] font-outfit text-[0.75em] tracking-[0.16em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-85"
+              className="flex h-[3.25rem] w-full items-center justify-center rounded-[7px] bg-maroon font-outfit text-[15px] font-medium text-[#F6EFE4] transition-colors hover:bg-[#8A2D25]"
             >
               Match designs to continue
             </button>
@@ -194,7 +194,7 @@ export function CartDrawer() {
               href="/checkout"
               onClick={() => setDrawerOpen(false)}
               aria-disabled={items.length === 0}
-              className={`flex h-[3.15em] w-full items-center justify-center rounded-[0.125em] bg-[#131111] font-outfit text-[0.75em] tracking-[0.16em] text-[#F2F1EF] uppercase no-underline transition-opacity hover:opacity-85 ${
+              className={`flex h-[3.25rem] w-full items-center justify-center rounded-[7px] bg-maroon font-outfit text-[15px] font-medium text-[#F6EFE4] no-underline transition-colors hover:bg-[#8A2D25] ${
                 items.length === 0 ? "pointer-events-none opacity-40" : ""
               }`}
             >
@@ -204,7 +204,7 @@ export function CartDrawer() {
           <Link
             href="/cart"
             onClick={() => setDrawerOpen(false)}
-            className="mt-[0.85em] block text-center font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase no-underline hover:text-[#131111]"
+            className="mt-[0.85em] block text-center font-outfit text-[0.75em] tracking-[0.14em] text-[#6B635C] uppercase no-underline hover:text-[#331207]"
           >
             View full cart
           </Link>

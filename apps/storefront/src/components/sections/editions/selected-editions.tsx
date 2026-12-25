@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronDown } from "lucide-react"
+import { SectionEyebrow, TextCta } from "@/components/sections/_editorial"
 import {
   ALL_PIECES,
   CUTOUTS,
@@ -18,8 +19,8 @@ import {
 } from "./constants"
 
 /**
- * Large display heading, slash-separated filters, one big tile plus small tiles.
- * `live` carries the admin's current names and prices for the coded tiles.
+ * Filterable 4/5 catalogue grid. `live` carries the admin's current names and
+ * prices for the coded tiles.
  */
 export function SelectedEditions({
   live,
@@ -39,27 +40,29 @@ export function SelectedEditions({
     return list
   }, [products, filter, sort])
 
-  const [lead, ...rest] = items
-
   return (
-    <section aria-labelledby="selected-editions" className="bg-white text-[#1A1A1A]">
-      <div className="mx-auto max-w-[1600px] px-4 pb-20 lg:px-6 lg:pb-32">
-        <h2
-          id="selected-editions"
-          className="m-0 text-[clamp(3rem,10.4vw,10rem)] leading-[0.9] font-normal tracking-[-0.045em] text-[#1F1F1F]"
-        >
-          {EDITIONS_HEADLINE}
-        </h2>
+    <section aria-labelledby="editions-heading" className="bg-white text-[#331207]">
+      <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] pb-[clamp(3rem,6vw,5em)]">
+        <SectionEyebrow>selected editions</SectionEyebrow>
+        <div className="mt-2 mb-[clamp(1.75em,3.5vw,3em)] flex flex-col gap-[1em] sm:flex-row sm:items-end sm:justify-between">
+          <h2
+            id="editions-heading"
+            className="m-0 font-outfit text-[clamp(1.75em,4vw,3em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance"
+          >
+            {EDITIONS_HEADLINE}.
+          </h2>
+          <TextCta href="/shop">View all</TextCta>
+        </div>
 
-        <div className="mt-4 mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mt-5 lg:mb-10">
+        <div className="mb-[clamp(1.75em,3.5vw,3em)] flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <ul
             aria-label="Filter pieces"
-            className="m-0 flex list-none flex-wrap items-center p-0 text-[15px] lg:text-[17px]"
+            className="m-0 flex list-none flex-wrap items-center p-0 text-[15px]"
           >
             {filters.map((f, i) => (
               <li key={f} className="flex items-center">
                 {i > 0 ? (
-                  <span aria-hidden className="px-1.5 text-[#1A1A1A]/35">
+                  <span aria-hidden className="px-1.5 text-[#6B635C]">
                     /
                   </span>
                 ) : null}
@@ -67,8 +70,8 @@ export function SelectedEditions({
                   type="button"
                   onClick={() => setFilter(f)}
                   aria-pressed={filter === f}
-                  className={`transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] ${
-                    filter === f ? "text-[#1A1A1A]" : "text-[#1A1A1A]/70 hover:text-[#1A1A1A]"
+                  className={`inline-flex min-h-6 items-center transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#331207] ${
+                    filter === f ? "text-[#331207]" : "text-[#331207]/70 hover:text-[#331207]"
                   }`}
                 >
                   {f}
@@ -76,12 +79,12 @@ export function SelectedEditions({
               </li>
             ))}
           </ul>
-          <label className="relative ml-auto flex items-center text-[15px] lg:text-[17px]">
+          <label className="relative ml-auto flex items-center text-[15px]">
             <span className="sr-only">Sort pieces</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as EditionSortId)}
-              className="cursor-pointer appearance-none bg-transparent pr-6 text-right focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+              className="min-h-6 cursor-pointer appearance-none bg-transparent pr-6 text-right focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             >
               {EDITION_SORTS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -93,48 +96,42 @@ export function SelectedEditions({
           </label>
         </div>
 
-        {lead ? (
-          <div className="grid grid-cols-2 gap-x-1.5 gap-y-4 lg:grid-cols-4">
-            <EditionTile product={lead} large />
-            {rest.map((p) => (
-              <EditionTile key={p.id} product={p} />
+        {items.length > 0 ? (
+          <ul className="m-0 grid list-none grid-cols-2 gap-[1.25em] p-0 lg:grid-cols-4">
+            {items.map((product) => (
+              <li key={product.id}>
+                <EditionTile product={product} />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : null}
       </div>
     </section>
   )
 }
 
-function EditionTile({ product, large = false }: { product: EditionProduct; large?: boolean }) {
+function EditionTile({ product }: { product: EditionProduct }) {
   const cut = CUTOUTS[product.id]
   return (
     <Link
       href={product.href}
-      className={`group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A] ${
-        large ? "col-span-2 lg:row-span-2 lg:flex lg:flex-col" : "col-span-1 self-start"
-      }`}
+      className="group block no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
     >
-      <div
-        className={`stage-tile relative flex items-end justify-center overflow-hidden pb-[4.5%] ${
-          large ? "aspect-[4/3] lg:aspect-auto lg:min-h-[26rem] lg:flex-1" : "aspect-square"
-        }`}
-      >
+      <div className="relative aspect-[4/5] w-full overflow-hidden stage-tile">
         <Image
           src={cut.src}
           alt={product.alt}
-          width={cut.width}
-          height={cut.height}
-          sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-          className={`w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(51,18,7,0.16)] transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
-            large ? "h-[88%] lg:absolute lg:bottom-[5%] lg:h-[86%]" : "h-[84%]"
-          }`}
+          fill
+          sizes="(min-width: 1024px) 22vw, 48vw"
+          className="object-contain p-[8%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </div>
-      <p className="m-0 mt-2 text-[11px] leading-none tracking-[0.03em] text-[#1A1A1A]/70 uppercase">
+      <p className="mt-[0.85em] m-0 font-outfit text-[1em] leading-[1.3] tracking-[-0.02em] text-[#331207]">
         {product.name}
       </p>
-      <p className="m-0 mt-1 text-[16px] leading-none font-normal text-[#1A1A1A]">{product.price}</p>
+      <p className="mt-[0.25em] m-0 font-outfit text-[0.875em] text-[#331207]/65 tabular-nums">
+        {product.price}
+      </p>
     </Link>
   )
 }

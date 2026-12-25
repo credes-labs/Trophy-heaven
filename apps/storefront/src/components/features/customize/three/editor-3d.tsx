@@ -146,7 +146,7 @@ export function Editor3D({
         <p className="text-xs text-[#6B635C]">
           Drag to orbit, scroll to zoom. On touch devices use one finger to rotate, two to zoom.
           A 2D equivalent (material: {material3DTo2D(values.material)}) is available at{" "}
-          <Link href={`/customize/${product.id}/2d`} className="text-[#131111] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]">
+          <Link href={`/customize/${product.id}/2d`} className="text-[#331207] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]">
             the 2D editor
           </Link>
           .
@@ -159,7 +159,7 @@ export function Editor3D({
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+            className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           />
         </div>
 
@@ -171,7 +171,7 @@ export function Editor3D({
                 key={b.id}
                 onClick={() => patch({ baseModelId: b.id })}
                 className={cn(
-                  "rounded-md border px-2 py-2 text-xs text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
+                  "rounded-md border px-2 py-2 text-xs text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                   values.baseModelId === b.id ? "border-accent ring-2 ring-accent" : "border-border"
                 )}
               >
@@ -189,7 +189,7 @@ export function Editor3D({
                 key={m.value}
                 onClick={() => patch({ material: m.value as Material3D })}
                 className={cn(
-                  "rounded-md border p-1.5 text-[11px] text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
+                  "rounded-md border p-1.5 text-[11px] text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                   values.material === m.value ? "border-accent ring-2 ring-accent" : "border-border"
                 )}
               >
@@ -206,7 +206,7 @@ export function Editor3D({
             value={values.engravingText}
             onChange={(e) => patch({ engravingText: e.target.value })}
             placeholder="e.g. Employee of the Year 2026"
-            className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+            className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
           />
           <select
             value={values.engravingFont}
@@ -228,7 +228,7 @@ export function Editor3D({
             <input type="file" accept="image/png,image/jpeg,image/svg+xml" onChange={onUploadLogo} className="hidden" />
           </label>
           {values.logoUrl && (
-            <button type="button" onClick={() => patch({ logoUrl: null })} className="mt-1 text-xs text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]">
+            <button type="button" onClick={() => patch({ logoUrl: null })} className="mt-1 text-xs text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]">
               Remove logo
             </button>
           )}
@@ -240,7 +240,7 @@ export function Editor3D({
             <select
               value={values.environment}
               onChange={(e) => patch({ environment: e.target.value as "studio" | "none" })}
-              className="w-full rounded-md border border-border bg-background px-2 py-2 text-sm text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+              className="w-full rounded-md border border-border bg-background px-2 py-2 text-sm text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             >
               <option value="studio">Studio HDRI</option>
               <option value="none">None</option>
@@ -251,7 +251,7 @@ export function Editor3D({
             <select
               value={values.lod}
               onChange={(e) => patch({ lod: e.target.value as Editor3DValues["lod"] })}
-              className="w-full rounded-md border border-border bg-background px-2 py-2 text-sm text-[#131111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+              className="w-full rounded-md border border-border bg-background px-2 py-2 text-sm text-[#331207] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             >
               <option value="auto">Auto</option>
               <option value="high">High</option>
@@ -272,10 +272,10 @@ export function Editor3D({
         )}
 
         <div className="flex gap-2">
-          <Button variant="outline" className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:outline-solid" onClick={handleSave} disabled={saving}>
+          <Button variant="outline" className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:outline-solid" onClick={handleSave} disabled={saving}>
             {saving ? "Saving…" : "Save"}
           </Button>
-          <Button variant="accent" className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:outline-solid" onClick={handleAddToCart} disabled={saving || !variantId}>
+          <Button variant="accent" className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:outline-solid" onClick={handleAddToCart} disabled={saving || !variantId}>
             Add to cart
           </Button>
         </div>

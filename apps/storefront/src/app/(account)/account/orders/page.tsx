@@ -13,9 +13,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 const textBtn =
-  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] disabled:opacity-50"
+  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
 
 function orderLabel(order: HttpTypes.StoreOrder) {
   return order.display_id != null ? `#TH-${order.display_id}` : order.id.slice(0, 12)
@@ -108,10 +108,10 @@ export default function OrdersPage() {
       <header className="relative overflow-hidden">
         <EditorialWatermark>orders</EditorialWatermark>
         <EditorialEyebrow>Account</EditorialEyebrow>
-        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
           Orders
         </h1>
-        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           Track purchases and reorder favorites.
         </p>
       </header>
@@ -131,10 +131,10 @@ export default function OrdersPage() {
               type="button"
               onClick={() => setFilter(f.id)}
               className={cn(
-                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
+                "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
                 filter === f.id
-                  ? "text-[#131111] underline underline-offset-[0.2em]"
-                  : "text-[#6B635C] hover:text-[#131111]"
+                  ? "text-[#331207] underline underline-offset-[0.2em]"
+                  : "text-[#6B635C] hover:text-[#331207]"
               )}
             >
               {f.label}
@@ -174,7 +174,7 @@ export default function OrdersPage() {
             <li key={order.id} className="border-b border-[#CDCDCD] py-[1.25em]">
               <div className="flex flex-col gap-[0.85em] sm:flex-row sm:items-baseline sm:justify-between">
                 <div>
-                  <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#131111]">
+                  <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                     {orderLabel(order)}
                     <span className="ml-[0.75em] font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">
                       {(order.fulfillment_status || order.status).replaceAll("_", " ")}
@@ -182,20 +182,20 @@ export default function OrdersPage() {
                   </p>
                   <p className="mt-[0.35em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
                     {formatDate(order.created_at)} · {order.items?.length ?? 0} items ·{" "}
-                    <span className="tabular-nums text-[#131111]">
+                    <span className="tabular-nums text-[#331207]">
                       {formatMoney(order.total ?? 0, order.currency_code)}
                     </span>
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-x-[1.25em] gap-y-[0.5em]">
-                  <Link href={`/account/orders/${order.id}`} className={`${textBtn} text-[#131111]`}>
+                  <Link href={`/account/orders/${order.id}`} className={`${textBtn} text-[#331207]`}>
                     View details
                   </Link>
                   <button
                     type="button"
                     disabled={reorderingId !== null}
                     onClick={() => void reorder(order)}
-                    className={`${textBtn} text-[#131111]`}
+                    className={`${textBtn} text-[#331207]`}
                   >
                     {reorderingId === order.id ? "Reordering" : "Reorder"}
                   </button>

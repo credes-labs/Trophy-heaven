@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 const textBtn =
-  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] disabled:opacity-50"
+  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] disabled:opacity-50"
 
 type Tab = "all" | "2d" | "3d"
 
@@ -74,7 +74,7 @@ export default function DesignsPage() {
         <div className="flex flex-wrap items-end justify-between gap-[1em]">
           <div>
             <EditorialEyebrow>Account</EditorialEyebrow>
-            <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+            <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
               My designs
               {!loading && designs.length > 0 ? (
                 <span className="ml-[0.35em] font-outfit text-[0.55em] font-normal text-[#6B635C] tabular-nums">
@@ -82,7 +82,7 @@ export default function DesignsPage() {
                 </span>
               ) : null}
             </h1>
-            <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+            <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
               Saved 2D and 3D customizations.
             </p>
           </div>
@@ -101,10 +101,10 @@ export default function DesignsPage() {
             aria-selected={tab === item.id}
             onClick={() => setTab(item.id)}
             className={cn(
-              "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]",
+              "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
               tab === item.id
-                ? "text-[#131111] underline underline-offset-[0.2em]"
-                : "text-[#6B635C] hover:text-[#131111]"
+                ? "text-[#331207] underline underline-offset-[0.2em]"
+                : "text-[#6B635C] hover:text-[#331207]"
             )}
           >
             {item.label}
@@ -141,7 +141,7 @@ export default function DesignsPage() {
                   </div>
                 )}
               </div>
-              <p className="mt-[0.75em] m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#131111]">
+              <p className="mt-[0.75em] m-0 truncate font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">
                 {design.name}
               </p>
               <p className="mt-[0.2em] m-0 font-outfit text-[0.75em] tracking-[-0.02em] text-[#6B635C] uppercase">

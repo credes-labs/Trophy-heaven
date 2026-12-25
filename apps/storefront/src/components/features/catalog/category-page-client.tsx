@@ -189,7 +189,7 @@ export function CategoryPageClient({
           <label className="flex min-w-0 flex-col gap-1 font-outfit text-sm text-[#6B635C] sm:flex-row sm:items-center sm:gap-2">
             Sort
             <select
-              className="h-10 w-full min-w-0 rounded-[0.125em] border border-[#131111]/15 bg-white px-3 font-outfit text-sm text-[#131111] sm:h-9 sm:w-auto"
+              className="h-10 w-full min-w-0 rounded-[0.125em] border border-[#331207]/15 bg-white px-3 font-outfit text-sm text-[#331207] sm:h-9 sm:w-auto"
               value={sort}
               onChange={(e) => setParam({ sort: e.target.value === "newest" ? null : e.target.value })}
             >
@@ -203,7 +203,7 @@ export function CategoryPageClient({
           <label className="flex min-w-0 flex-col gap-1 font-outfit text-sm text-[#6B635C] sm:flex-row sm:items-center sm:gap-2">
             Price
             <select
-              className="h-10 w-full min-w-0 rounded-[0.125em] border border-[#131111]/15 bg-white px-3 font-outfit text-sm text-[#131111] sm:h-9 sm:w-auto"
+              className="h-10 w-full min-w-0 rounded-[0.125em] border border-[#331207]/15 bg-white px-3 font-outfit text-sm text-[#331207] sm:h-9 sm:w-auto"
               value={priceBucket ?? ""}
               onChange={(e) => setParam({ price: e.target.value || null })}
             >
@@ -218,7 +218,7 @@ export function CategoryPageClient({
           <label className="flex min-w-0 flex-col gap-1 font-outfit text-sm text-[#6B635C] sm:flex-row sm:items-center sm:gap-2">
             Material
             <select
-              className="h-10 w-full min-w-0 rounded-[0.125em] border border-[#131111]/15 bg-white px-3 font-outfit text-sm text-[#131111] sm:h-9 sm:w-auto"
+              className="h-10 w-full min-w-0 rounded-[0.125em] border border-[#331207]/15 bg-white px-3 font-outfit text-sm text-[#331207] sm:h-9 sm:w-auto"
               value={material ?? ""}
               onChange={(e) => setParam({ material: e.target.value || null })}
             >
@@ -234,7 +234,7 @@ export function CategoryPageClient({
             <button
               type="button"
               onClick={() => setParam({ price: null, material: null })}
-              className="font-outfit text-sm font-medium text-[#131111] underline underline-offset-2"
+              className="font-outfit text-sm font-medium text-[#331207] underline underline-offset-2"
             >
               Clear
             </button>
@@ -288,10 +288,10 @@ export function CategoryPageClient({
                 <div className="absolute inset-0 bg-gradient-to-t from-walnut/30 to-transparent" />
               </div>
               <div className="md:col-span-2">
-                <p className="m-0 text-[11px] font-normal tracking-[0.04em] text-[#1A1A1A]/60 uppercase">
+                <p className="m-0 text-[11px] font-normal tracking-[0.04em] text-[#331207]/60 uppercase">
                   {config.story.eyebrow}
                 </p>
-                <h2 className="mt-2 font-outfit text-3xl font-normal tracking-[-0.03em] whitespace-pre-line text-balance text-[#131111]">
+                <h2 className="mt-2 font-outfit text-3xl font-normal tracking-[-0.03em] whitespace-pre-line text-balance text-[#331207]">
                   {config.story.title}
                 </h2>
                 <p className="mt-3 text-pretty text-sm leading-relaxed text-[#6B635C]">
@@ -300,14 +300,14 @@ export function CategoryPageClient({
                 <ul className="mt-4 space-y-2">
                   {config.story.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1A1A1A]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#331207]" />
                       {f}
                     </li>
                   ))}
                 </ul>
                 <Link
                   href={storyCtaHref ?? config.story.ctaHref}
-                  className="mt-6 inline-flex h-14 w-full max-w-[22rem] items-center justify-center border border-[#1A1A1A]/35 text-[11px] font-medium tracking-[0.06em] text-[#1A1A1A] uppercase transition-colors hover:bg-[#1A1A1A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+                  className="mt-6 inline-flex h-14 w-full max-w-[22rem] items-center justify-center border border-[#331207]/35 text-[11px] font-medium tracking-[0.06em] text-[#331207] uppercase transition-colors hover:bg-[#331207] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                 >
                   {config.story.ctaLabel}
                 </Link>
@@ -337,7 +337,7 @@ export function CategoryPageClient({
                   variant="outline"
                   loading={loading}
                   onClick={loadMore}
-                  className="min-h-11 rounded-full border-0 bg-[#131111] text-[#F2F1EF] hover:bg-[#131111]"
+                  className="min-h-11 rounded-full border-0 bg-[#331207] text-[#F2F1EF] hover:bg-[#331207]"
                 >
                   Show more ({remaining} remaining)
                 </Button>
@@ -348,7 +348,7 @@ export function CategoryPageClient({
 
         {related.length > 0 ? (
         <section className="mt-20 border-t border-border pt-12">
-          <h2 className="mb-6 font-outfit text-2xl font-normal tracking-[-0.03em] text-balance text-[#131111]">You might also like</h2>
+          <h2 className="mb-6 font-outfit text-2xl font-normal tracking-[-0.03em] text-balance text-[#331207]">You might also like</h2>
           <div className="grid gap-6 sm:grid-cols-2">
             {related.map((cat) => (
               <Link

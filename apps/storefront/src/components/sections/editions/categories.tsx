@@ -1,66 +1,53 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Emblem } from "@/components/brand/emblem"
+import { SectionEyebrow, TextCta } from "@/components/sections/_editorial"
 import { CUTOUTS, HOME_CATEGORIES } from "./constants"
 
-const count = String(HOME_CATEGORIES.length).padStart(2, "0")
-
-/** Category tiles show the catalogue cutouts on white, with labels underneath. */
+/** Category tiles share the quieter 4/5 catalogue module. */
 export function HomeCategories() {
   return (
-    <section aria-labelledby="home-categories" className="bg-white text-[#1A1A1A]">
-      <div className="mx-auto max-w-[1600px] px-4 pt-10 pb-16 lg:px-6 lg:pt-14 lg:pb-28">
-        <div className="mb-4 flex items-end justify-between gap-4">
-          <div>
-            <p className="m-0 text-[15px] leading-none font-light text-[#1A1A1A]/70">({count})</p>
-            <h2
-              id="home-categories"
-              className="m-0 mt-1 text-[22px] leading-none font-medium tracking-[-0.01em] uppercase lg:text-[26px]"
-            >
-              Categories
-            </h2>
-          </div>
-          <Link
-            href="/shop"
-            className="text-[14px] leading-none font-normal uppercase underline decoration-1 underline-offset-[5px] transition-opacity hover:opacity-60 lg:text-[16px]"
+    <section aria-labelledby="categories-heading" className="bg-white text-[#331207]">
+      <div className="mx-auto w-full max-w-[90em] px-[clamp(1.25rem,2.78vw,2.5em)] py-[clamp(3rem,6vw,5em)]">
+        <SectionEyebrow>categories</SectionEyebrow>
+        <div className="mt-2 mb-[clamp(1.75em,3.5vw,3em)] flex flex-col gap-[1em] sm:flex-row sm:items-end sm:justify-between">
+          <h2
+            id="categories-heading"
+            className="m-0 font-outfit text-[clamp(1.75em,4vw,3em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance"
           >
-            View all
-          </Link>
+            Browse by discipline.
+          </h2>
+          <TextCta href="/shop">View all</TextCta>
         </div>
 
-        <ul className="m-0 grid list-none grid-cols-2 gap-1.5 p-0 lg:grid-cols-4">
+        <ul className="m-0 grid list-none grid-cols-2 gap-[1.25em] p-0 lg:grid-cols-4">
           {HOME_CATEGORIES.map((cat) => {
             const cut = cat.cutout ? CUTOUTS[cat.cutout] : null
             return (
               <li key={cat.label}>
                 <Link
                   href={cat.href}
-                  className="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+                  className="group block no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
                 >
-                  <div
-                    className={`relative flex aspect-square justify-center overflow-hidden stage-tile ${
-                      cut ? "items-end pb-[9%]" : "items-center"
-                    }`}
-                  >
+                  <div className="relative aspect-[4/5] w-full overflow-hidden stage-tile">
                     {cut ? (
                       <Image
                         src={cut.src}
                         alt=""
-                        width={cut.width}
-                        height={cut.height}
-                        sizes="(min-width: 1024px) 24vw, 48vw"
-                        className="h-[78%] w-auto origin-bottom object-contain drop-shadow-[0_6px_10px_rgba(51,18,7,0.16)] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        fill
+                        sizes="(min-width: 1024px) 22vw, 48vw"
+                        className="object-contain p-[8%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <span className="flex flex-col items-center gap-3 text-center">
-                        <Emblem className="w-[clamp(5rem,11vw,10rem)] text-maroon transition-transform duration-500 group-hover:scale-[1.04]" />
+                      <span className="flex h-full flex-col items-center justify-center gap-3 text-center">
+                        <Emblem className="w-[clamp(4rem,9vw,8rem)] text-maroon" />
                         <span className="text-[11px] font-semibold tracking-[0.04em] text-gold-dark uppercase">
                           Open the studio →
                         </span>
                       </span>
                     )}
                   </div>
-                  <p className="m-0 mt-2 text-[11px] leading-none tracking-[0.03em] text-[#1A1A1A]/80 uppercase">
+                  <p className="mt-[0.85em] m-0 font-outfit text-[1em] leading-[1.3] tracking-[-0.02em] text-[#331207]">
                     {cat.label}
                   </p>
                 </Link>

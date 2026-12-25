@@ -15,10 +15,10 @@ export default function NotFound() {
     <EditorialShell>
       <EditorialFrame>
         <EditorialEyebrow>404</EditorialEyebrow>
-        <h1 className="mt-[1em] m-0 max-w-[16em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#131111]">
+        <h1 className="mt-[1em] m-0 max-w-[16em] font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#331207]">
           This page is not in the workshop.
         </h1>
-        <p className="mt-[1.5em] m-0 max-w-[32em] font-outfit text-[1.125em] leading-[1.4] text-[#131111]/70">
+        <p className="mt-[1.5em] m-0 max-w-[32em] font-outfit text-[1.125em] leading-[1.4] text-[#331207]/70">
           The link may be outdated, or the piece moved. Start again from the collection or the design
           studio.
         </p>
@@ -26,7 +26,7 @@ export default function NotFound() {
           <EditorialCtaLink href="/shop">Shop the collection</EditorialCtaLink>
           <Link
             href="/"
-            className="font-outfit text-[1.125em] uppercase underline underline-offset-[0.15em] text-[#131111]"
+            className="font-outfit text-[1.125em] uppercase underline underline-offset-[0.15em] text-[#331207]"
           >
             Back home
           </Link>

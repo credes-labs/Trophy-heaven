@@ -74,16 +74,16 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
   const accentToken = accent ? CATEGORY_CONFIG[accent].accent : undefined
 
   return (
-    <div className="mx-auto max-w-7xl bg-white px-4 py-5 font-outfit sm:py-10 text-[#131111]">
+    <div className="mx-auto max-w-7xl bg-white px-4 py-5 font-outfit sm:py-10 text-[#331207]">
       <nav aria-label="Breadcrumb" className="mb-2 text-sm text-[#6B635C]">
-        <Link href="/" className="hover:text-[#131111]">
+        <Link href="/" className="hover:text-[#331207]">
           Home
         </Link>{" "}
-        / <span className="text-[#131111]">{category.name}</span>
+        / <span className="text-[#331207]">{category.name}</span>
       </nav>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
         <div>
-          <h1 className="font-outfit text-3xl font-semibold text-balance text-[#131111]">{category.name}</h1>
+          <h1 className="font-outfit text-3xl font-semibold text-balance text-[#331207]">{category.name}</h1>
           {category.description && (
             <p className="mt-1 max-w-2xl text-pretty text-[#6B635C]">{category.description}</p>
           )}
@@ -96,7 +96,7 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
             id="order"
             name="order"
             defaultValue={order}
-            className="h-10 min-w-0 flex-1 rounded-[0.125em] border border-[#131111]/15 bg-white px-3 font-outfit text-sm text-[#131111] sm:flex-none"
+            className="h-10 min-w-0 flex-1 rounded-[0.125em] border border-[#331207]/15 bg-white px-3 font-outfit text-sm text-[#331207] sm:flex-none"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -104,7 +104,7 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
               </option>
             ))}
           </select>
-          <button className="inline-flex min-h-11 items-center rounded-full border-0 bg-[#131111] px-5 text-sm text-[#F2F1EF]">Apply</button>
+          <button className="inline-flex min-h-11 items-center rounded-full border-0 bg-[#331207] px-5 text-sm text-[#F2F1EF]">Apply</button>
         </form>
       </div>
 
@@ -114,7 +114,7 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
             <Link
               key={child.id}
               href={hrefForCategoryHandle(child.handle)}
-              className="rounded-full border border-[#131111]/15 px-3 py-1 font-outfit text-xs text-[#131111] hover:bg-white"
+              className="rounded-full border border-[#331207]/15 px-3 py-1 font-outfit text-xs text-[#331207] hover:bg-white"
             >
               {child.name}
             </Link>
@@ -136,8 +136,8 @@ export default async function CategoryCatchAllPage({ params, searchParams }: Pro
                 <Link
                   key={n}
                   href={`${path}?page=${n}${order === "-created_at" ? "" : `&order=${encodeURIComponent(order)}`}`}
-                  className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-[#131111]/15 px-3 font-outfit text-sm ${
-                    n === currentPage ? "bg-[#131111] text-[#F2F1EF]" : "text-[#6B635C] hover:text-[#131111]"
+                  className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-[#331207]/15 px-3 font-outfit text-sm ${
+                    n === currentPage ? "bg-[#331207] text-[#F2F1EF]" : "text-[#6B635C] hover:text-[#331207]"
                   }`}
                 >
                   {n}

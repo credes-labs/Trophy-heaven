@@ -30,7 +30,7 @@ export function SubcategoryNav({ items, active, onSelect, className }: Subcatego
         return (
           <span key={item} className="flex shrink-0 items-center">
             {i > 0 ? (
-              <span aria-hidden className="px-1.5 text-[#1A1A1A]/35 max-lg:hidden">
+              <span aria-hidden className="px-1.5 text-[#6B635C] max-lg:hidden">
                 /
               </span>
             ) : null}
@@ -39,8 +39,8 @@ export function SubcategoryNav({ items, active, onSelect, className }: Subcatego
               onClick={() => onSelect(value)}
               aria-pressed={isActive}
               className={cn(
-                "transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]",
-                isActive ? "text-[#1A1A1A]" : "text-[#1A1A1A]/70 hover:text-[#1A1A1A]"
+                "inline-flex min-h-6 items-center transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#331207]",
+                isActive ? "text-[#331207]" : "text-[#331207]/70 hover:text-[#331207]"
               )}
             >
               {item === "All" ? "All Pieces" : item}

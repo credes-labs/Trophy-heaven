@@ -36,11 +36,11 @@ export default async function Customize3DPage({
       <div className="mb-6">
         <Link
           href={`/products/${product.handle}`}
-          className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+          className="font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           Back to {product.title}
         </Link>
-        <h1 className="mt-[0.75em] font-outfit text-[clamp(1.75rem,3vw,2.25em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#131111]">
+        <h1 className="mt-[0.75em] font-outfit text-[clamp(1.75rem,3vw,2.25em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#331207]">
           Design your {product.title} in 3D
         </h1>
         <p className="mt-[0.5em] font-outfit text-[1em] leading-[1.45] text-[#6B635C]">

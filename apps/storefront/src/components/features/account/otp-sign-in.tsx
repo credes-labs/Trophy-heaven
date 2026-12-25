@@ -13,11 +13,11 @@ import { useAuthStore } from "@/stores/auth-store"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 )
 
 const smallLinkClass =
-  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] underline underline-offset-[0.2em] hover:opacity-70 disabled:cursor-default disabled:no-underline disabled:opacity-50"
+  "cursor-pointer border-0 bg-transparent p-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] underline underline-offset-[0.2em] hover:opacity-70 disabled:cursor-default disabled:no-underline disabled:opacity-50"
 
 /**
  * Passwordless sign-in: email address or mobile number → 6-digit code → signed in.
@@ -111,9 +111,9 @@ export function OtpSignIn({
     return (
       <>
         {error ? <AuthAlert>{error}</AuthAlert> : null}
-        <p className="mb-[1.5em] m-0 font-outfit text-[1em] leading-[1.45] tracking-[-0.02em] text-[#131111]/70">
+        <p className="mb-[1.5em] m-0 font-outfit text-[1em] leading-[1.45] tracking-[-0.02em] text-[#331207]/70">
           We sent a 6-digit code {sent.channel === "phone" ? "by SMS " : ""}to{" "}
-          <strong className="font-medium text-[#131111]">{sent.destination}</strong>. It expires in{" "}
+          <strong className="font-medium text-[#331207]">{sent.destination}</strong>. It expires in{" "}
           {Math.round(sent.expires_in / 60)} minutes.
         </p>
         {sent.dev_code ? (

@@ -68,7 +68,7 @@ function AccordionSection({
         className="flex w-full cursor-pointer items-center justify-between gap-[1em] border-0 bg-transparent py-[1em] text-left"
         onClick={() => onToggle(id)}
       >
-        <span className="font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#131111] uppercase">
+        <span className="font-outfit text-[1.5em] leading-[1.25em] font-light tracking-[-0.02em] text-[#331207] uppercase">
           {summary ?? label}
         </span>
         <ChevronDown
@@ -105,8 +105,8 @@ function OptionButton({
     <button
       type="button"
       className={cn(
-        "flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left font-outfit text-[1em] leading-[1.4] tracking-[-0.02em]",
-        active ? "text-[#131111]" : "text-[#6B635C]"
+        "flex min-h-6 w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left font-outfit text-[1em] leading-[1.4] tracking-[-0.02em]",
+        active ? "text-[#331207]" : "text-[#6B635C]"
       )}
       onClick={onClick}
     >
@@ -251,7 +251,7 @@ export function FilterSidebar({
               onChange={(e) =>
                 onChange({ minPrice: Math.max(PRICE_RANGE.min, Number(e.target.value) || 0) })
               }
-              className="h-[2.5em] w-full rounded-[0.125em] border border-[#131111]/20 bg-transparent px-[0.75em] font-outfit text-[0.875em] text-[#131111] tabular-nums outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+              className="h-[2.5em] w-full rounded-[0.125em] border border-[#331207]/20 bg-transparent px-[0.75em] font-outfit text-[0.875em] text-[#331207] tabular-nums outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             />
             <span className="text-[#6B635C]">–</span>
             <label className="sr-only" htmlFor="shop-max-price">
@@ -268,7 +268,7 @@ export function FilterSidebar({
                   maxPrice: Math.min(PRICE_RANGE.max, Number(e.target.value) || PRICE_RANGE.max),
                 })
               }
-              className="h-[2.5em] w-full rounded-[0.125em] border border-[#131111]/20 bg-transparent px-[0.75em] font-outfit text-[0.875em] text-[#131111] tabular-nums outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+              className="h-[2.5em] w-full rounded-[0.125em] border border-[#331207]/20 bg-transparent px-[0.75em] font-outfit text-[0.875em] text-[#331207] tabular-nums outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
             />
           </div>
         </AccordionSection>
@@ -330,7 +330,7 @@ export function FilterSidebar({
         type="button"
         disabled={!hasActive}
         onClick={onClear}
-        className="inline-flex h-[3em] w-full cursor-pointer items-center justify-center rounded-full border-0 bg-[#131111] px-[1.5em] font-outfit text-[0.875em] leading-[1.25em] font-normal tracking-[0.08em] text-[#F2F1EF] uppercase transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-40"
+        className="inline-flex h-[3.25rem] w-full cursor-pointer items-center justify-center rounded-[7px] border-0 bg-maroon px-[1.5em] font-outfit text-[15px] leading-none font-medium text-[#F6EFE4] transition-colors hover:bg-[#8A2D25] disabled:cursor-default disabled:opacity-40"
       >
         {SHOP_CLEAR_LABEL}
       </button>

@@ -14,10 +14,10 @@ import { cn } from "@/lib/utils"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 )
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 type NotifPrefs = {
   orderUpdates: boolean
@@ -106,16 +106,16 @@ export default function SettingsPage() {
       <header className="relative overflow-hidden">
         <EditorialWatermark>settings</EditorialWatermark>
         <EditorialEyebrow>Account</EditorialEyebrow>
-        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
           Settings
         </h1>
-        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="relative mt-[1em] m-0 max-w-[28em] font-outfit text-[1.125em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           Profile, security, and notifications.
         </p>
       </header>
 
       <section className="mt-[2.5em] max-w-[36em] border-t border-[#CDCDCD] pt-[2em]">
-        <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111]">
+        <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
           Profile
         </h2>
         <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#6B635C]">
@@ -165,7 +165,7 @@ export default function SettingsPage() {
             />
           </div>
           {profileMsg ? (
-            <p className="m-0 font-outfit text-[0.875em] text-[#131111] sm:col-span-2" role="status">
+            <p className="m-0 font-outfit text-[0.875em] text-[#331207] sm:col-span-2" role="status">
               {profileMsg}
             </p>
           ) : null}
@@ -183,7 +183,7 @@ export default function SettingsPage() {
       </section>
 
       <section className="mt-[2.5em] max-w-[28em] border-t border-[#CDCDCD] pt-[2em]">
-        <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111]">
+        <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
           Sign-in
         </h2>
         <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#6B635C]">
@@ -193,7 +193,7 @@ export default function SettingsPage() {
       </section>
 
       <section className="mt-[2.5em] max-w-[28em] border-t border-[#CDCDCD] pt-[2em]">
-        <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111]">
+        <h2 className="m-0 font-outfit text-[1.5em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207]">
           Notifications
         </h2>
         <p className="mt-[0.5em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#6B635C]">
@@ -208,15 +208,15 @@ export default function SettingsPage() {
             ] as const
           ).map(([key, label]) => (
             <div key={key} className="flex items-center justify-between gap-[1em]">
-              <span className="font-outfit text-[1em] tracking-[-0.02em] text-[#131111]">{label}</span>
+              <span className="font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">{label}</span>
               <button
                 type="button"
                 role="switch"
                 aria-checked={notifs[key]}
                 aria-label={label}
                 onClick={() => toggleNotif(key)}
-                className={`relative h-6 w-11 cursor-pointer rounded-full border-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] ${
-                  notifs[key] ? "bg-[#131111]" : "bg-[#E4DDD2]"
+                className={`relative h-6 w-11 cursor-pointer rounded-full border-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] ${
+                  notifs[key] ? "bg-[#331207]" : "bg-[#E4DDD2]"
                 }`}
               >
                 <span

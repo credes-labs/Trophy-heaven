@@ -4,6 +4,22 @@ A paragraph per work package: what, why, key files, verification. Deep detail in
 linked L3 files. Newest first; anchor IDs (WP-NN) are stable — reference them from L1
 and L3.
 
+### WP-138 - Design skills kept as instructions only (2026-12-25)
+
+The Quieter Workshop pull request targets `main`, so the earlier design-skill install was part of the diff: about 3,931 files, mostly the Taste Skill tree. The five design skills remain as Markdown instructions and their license files. Scripts, photo libraries, HTML demos, videos, and the duplicate Impeccable copy under `.cursor/skills/` are removed. The storefront layout and the approved copy cleanup are unchanged. Key files: `.agents/skills/`, `.cursor/skills/impeccable`. See [L3/089](L3/089-skill-instructions-only.md).
+
+### WP-137 - Quieter Workshop storefront (2026-12-25)
+
+The approved Quieter Workshop direction is on the storefront. Homepage catalogue modules use shared 4/5 tiles, the wooden marquee is a still maroon band, and the footer orbit is a still photo row. Buttons are 7px maroon, page ink is walnut, and `//` kickers stay gold-dark. The contact globe is a photograph. Watermarks no longer render. Brand marks, About 40+ and 5k+, The Trophy Heaven Journal, and the removal of named testimonials stay. Routes and commerce logic are unchanged. Key files: `page.tsx`, `globals.css`, `button.tsx`, `categories.tsx`, `selected-editions.tsx`, `wooden-feature/index.tsx`, `cta-band.tsx`, `contact/page.tsx`. Verified with the root lint, typecheck, and unit tests, and in the browser at 1440×900 and 390×844 with Medusa running. Live search results were not checked because Meilisearch was not running. See [L3/088](L3/088-quieter-workshop.md).
+
+### WP-136 - Storefront cleanup after approval (2026-12-25)
+
+The shop testimonial carousel and the unused Voices and testimonials components are removed, including the unconfirmed names. Privacy copy now uses “The Trophy Heaven Journal”. Header, footer, shop, and editorial controls that were under 24 px tall have a 24 px minimum hit area, and the slash separators on edition and subcategory filters use `#6B635C`. About figures 40+ and 5k+, the brand tokens, `//` kickers, and gold-dark eyebrows stay. Key files: `shop-client.tsx`, `constants.ts`, `privacy/page.tsx`, `site-nav.tsx`, `footer-nav.tsx`. Verified with the root lint, typecheck, and unit tests, and in the browser at 1440×900 and 390×844 with Medusa running. See [L3/087](L3/087-storefront-cleanup-after-approval.md).
+
+### WP-135 - Design skills installed, storefront cleanup waiting on approval (2026-12-25)
+
+Unslop, unslop-design, Impeccable, Taste Skill, and Anthropic frontend-design are installed under `.agents/skills/`, with links from `.claude/skills/` and `.cursor/skills/`. The Vercel skills were left as they were. The skills require an audit and approval before a layout pass, so the storefront was reviewed and not restyled. Key files: `.agents/skills/`, `skills-lock.json`. Verified by reading each `SKILL.md` and by opening local pages at 1440×900 and 390×844. See [L3/086](L3/086-design-skills-install.md).
+
 ### WP-134 - Hero trophy full base and studio floor (2026-12-22)
 
 The hero cut-out had keyed away the shadowed right face of the mahogany base, which made the trophy look cropped and left a pale band across the wood. The cup was rematted so the whole block and plinth stay visible, sized to about 68% of the hero, and seated on a warmer floor light with stronger corner velvet. Key files: `hero-award-cup.webp`, `hero-velvet-drapes.webp`, `hero-trophy.tsx`, `poster-hero.tsx`, `globals.css`. Verified on the local homepage at 1440×900 and 390×844. See [L3/085](L3/085-hero-trophy-full-base.md).

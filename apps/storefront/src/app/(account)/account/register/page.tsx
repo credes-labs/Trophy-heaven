@@ -20,12 +20,12 @@ function RegisterForm() {
         submitLabel="Create account"
         onSignedIn={() => router.push(next ?? "/account")}
         terms={
-          <label className="flex items-start gap-[0.75em] font-outfit text-[0.875em] leading-[1.5] tracking-[-0.02em] text-[#131111]/70">
+          <label className="flex items-start gap-[0.75em] font-outfit text-[0.875em] leading-[1.5] tracking-[-0.02em] text-[#331207]/70">
             <input
               type="checkbox"
               name="terms"
               required
-              className="mt-[0.2em] size-[0.875em] shrink-0 accent-[#131111]"
+              className="mt-[0.2em] size-[0.875em] shrink-0 accent-[#331207]"
             />
             <span>
               I agree to the{" "}
@@ -41,7 +41,7 @@ function RegisterForm() {
           </label>
         }
       />
-      <p className="mt-[2em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+      <p className="mt-[2em] m-0 font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
         Already have an account?{" "}
         <EditorialTextLink href={loginHref} className="text-[1em]">
           Sign in

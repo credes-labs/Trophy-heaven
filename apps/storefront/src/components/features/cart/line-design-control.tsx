@@ -31,7 +31,7 @@ export function LineDesignControl({
       <button
         type="button"
         onClick={docs.openMapping}
-        className={`block text-left font-outfit text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#131111] ${className ?? ""}`}
+        className={`block text-left font-outfit text-[0.75em] text-[#6B635C] underline underline-offset-[0.2em] hover:text-[#331207] ${className ?? ""}`}
       >
         {withDesign} of {pieces.length} {pieces.length === 1 ? "trophy has" : "trophies have"} a design · Edit
       </button>

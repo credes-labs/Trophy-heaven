@@ -47,21 +47,21 @@ export function ShopHero({ products }: { products: HttpTypes.StoreProduct[] }) {
   const next = () => setIndex((i) => (i + 1) % slides.length)
 
   return (
-    <section className="relative overflow-hidden border-b border-[#131111]/10">
+    <section className="relative overflow-hidden border-b border-[#331207]/10">
       <div className="mx-auto grid w-full max-w-[90em] items-center gap-[2.5em] px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2.5rem,6vw,5em)] pb-[clamp(2.5rem,6vw,5em)] lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-16 lg:min-h-[32em]">
         <div className="relative z-10 max-w-[28em]">
           <p
             aria-hidden
-            className="pointer-events-none absolute -top-8 left-0 font-outfit text-[clamp(4rem,14vw,11rem)] leading-[0.8] font-light tracking-[-0.08em] text-[#131111]/[0.06] select-none"
+            className="pointer-events-none absolute -top-8 left-0 font-outfit text-[clamp(4rem,14vw,11rem)] leading-[0.8] font-light tracking-[-0.08em] text-[#331207]/[0.06] select-none"
           >
             heaven
           </p>
-          <h1 className="relative m-0 font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#131111] text-balance">
+          <h1 className="relative m-0 font-outfit text-[clamp(2.25rem,5vw,3.75em)] leading-[1.1] font-normal tracking-[-0.04em] text-[#331207] text-balance">
             {slide.title}
           </h1>
           <Link
             href={slide.href}
-            className="mt-[1.75em] inline-flex items-center gap-[0.75em] font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#131111] uppercase no-underline transition-opacity hover:opacity-70"
+            className="mt-[1.75em] inline-flex items-center gap-[0.75em] font-outfit text-[1em] leading-[1.25em] font-normal tracking-[-0.02em] text-[#331207] uppercase no-underline transition-opacity hover:opacity-70"
           >
             Shop this product
             <span aria-hidden className="text-[1.25em] leading-none">
@@ -87,12 +87,12 @@ export function ShopHero({ products }: { products: HttpTypes.StoreProduct[] }) {
                 type="button"
                 aria-label="Previous featured piece"
                 onClick={prev}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[1.25em] leading-none text-[#6B635C] hover:text-[#131111]"
+                className="cursor-pointer border-0 bg-transparent p-0 text-[1.25em] leading-none text-[#6B635C] hover:text-[#331207]"
               >
                 ‹
               </button>
               <span>
-                <span className="text-[#131111]">{String(index + 1).padStart(2, "0")}</span>
+                <span className="text-[#331207]">{String(index + 1).padStart(2, "0")}</span>
                 <span aria-hidden> / </span>
                 {String(slides.length).padStart(2, "0")}
               </span>
@@ -100,7 +100,7 @@ export function ShopHero({ products }: { products: HttpTypes.StoreProduct[] }) {
                 type="button"
                 aria-label="Next featured piece"
                 onClick={next}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[1.25em] leading-none text-[#6B635C] hover:text-[#131111]"
+                className="cursor-pointer border-0 bg-transparent p-0 text-[1.25em] leading-none text-[#6B635C] hover:text-[#331207]"
               >
                 ›
               </button>

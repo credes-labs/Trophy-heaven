@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@source "../components/globe-demo.tsx";
 
 @theme {
   /* ── Brand Category Colors ── */
@@ -30,8 +29,8 @@
      on champagne; this passes WCAG AA (≥4.5:1) for small text. */
   --color-gold-dark: oklch(0.50 0.09 78);
 
-  /* Figma editorial ink and paper. Muted ink is ~5.7:1 on paper. */
-  --color-ink: #131111;
+  /* Walnut ink on white. Muted ink is ~5.7:1 on paper. */
+  --color-ink: #331207;
   --color-ink-muted: #6B635C;
   --color-paper: #FFFFFF;
   --color-paper-raised: #FFFFFF;
@@ -50,8 +49,8 @@
   --color-border: oklch(0.90 0.01 85);
   --color-ring: oklch(0.72 0.10 80);
 
-  --color-primary: oklch(0.72 0.10 80);
-  --color-primary-foreground: oklch(0.22 0.02 60);
+  --color-primary: #4A1F1B;
+  --color-primary-foreground: #F6EFE4;
 
   --color-accent: oklch(0.40 0.13 25);
   --color-accent-foreground: oklch(0.99 0.005 95);
@@ -318,7 +317,7 @@
   font-size: 1.125em;
   line-height: 1.6;
   letter-spacing: -0.02em;
-  color: #131111;
+  color: #331207;
 }
 
 .blog-prose > :first-child {
@@ -333,7 +332,7 @@
   letter-spacing: -0.03em;
   margin-top: 2em;
   margin-bottom: 0.5em;
-  color: #131111;
+  color: #331207;
 }
 
 .blog-prose h1 {
@@ -355,11 +354,11 @@
 
 .blog-prose p {
   margin: 1.1em 0;
-  color: rgb(19 17 17 / 0.78);
+  color: rgb(51 18 7 / 0.78);
 }
 
 .blog-prose a {
-  color: #131111;
+  color: #331207;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -372,7 +371,7 @@
 
 .blog-prose li {
   margin: 0.4em 0;
-  color: rgb(19 17 17 / 0.78);
+  color: rgb(51 18 7 / 0.78);
 }
 
 .blog-prose ul {
@@ -392,15 +391,15 @@
   width: 0.35em;
   height: 0.35em;
   border-radius: 9999px;
-  background: #131111;
+  background: #331207;
 }
 
 .blog-prose blockquote {
   margin: 1.75em 0;
   padding: 0 0 0 1.25em;
-  border-left: 1px solid #131111;
+  border-left: 1px solid #331207;
   font-style: normal;
-  color: #131111;
+  color: #331207;
 }
 
 .blog-prose img {
@@ -414,7 +413,7 @@
   font-family: var(--font-mono);
   font-size: 0.875em;
   background: transparent;
-  border-bottom: 1px solid rgb(19 17 17 / 0.15);
+  border-bottom: 1px solid rgb(51 18 7 / 0.15);
   padding: 0;
   border-radius: 0;
 }
@@ -783,18 +782,6 @@
     min-height: 44px;
     min-width: 44px;
   }
-}
-
-/* Wooden collection band: a seamless marquee (two copies, shifted by half). */
-@keyframes marquee-x {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-.marquee-track {
-  animation: marquee-x 38s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
 }
 
 /* Match the white catalogue photos behind transparent and letterboxed images. */

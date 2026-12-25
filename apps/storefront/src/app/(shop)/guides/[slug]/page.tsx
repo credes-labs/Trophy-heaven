@@ -89,7 +89,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="grid gap-[2em] lg:grid-cols-2">
           {guide.sections.map((section) => (
             <article key={section.h}>
-              <h2 className="m-0 font-outfit text-[1.35em] font-normal tracking-[-0.02em] text-balance text-[#131111]">
+              <h2 className="m-0 font-outfit text-[1.35em] font-normal tracking-[-0.02em] text-balance text-[#331207]">
                 {section.h}
               </h2>
               <p className="mt-[0.75em] m-0 font-outfit text-[1em] leading-[1.5] text-[#6B635C]">

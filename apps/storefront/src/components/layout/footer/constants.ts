@@ -50,9 +50,7 @@ export const FOOTER_NAV = [
 ] as const
 
 /**
- * Transparent cutouts on the footer orbit, in ring order: one of each award
- * style, from the homepage cut-outs (public/images/cutouts, collection/ = the workshop's own pieces),
- * padded onto 451:553 cards with the piece standing on the card floor.
+ * Transparent cutouts in the footer photo row, one of each award style.
  */
 export const FOOTER_ORBIT = [
   { src: "/images/footer/ring-royal-cup.webp", alt: "Lidded gold cup on a rosewood base" },
@@ -61,6 +59,3 @@ export const FOOTER_ORBIT = [
   { src: "/images/footer/ring-statuette.webp", alt: "Gilded figure statuette on a black plinth" },
   { src: "/images/footer/ring-plaque.webp", alt: "Engraved wooden plaque" },
 ] as const
-
-/** Seconds for one revolution of the footer orbit. */
-export const FOOTER_ORBIT_PERIOD = 36

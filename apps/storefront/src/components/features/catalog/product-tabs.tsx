@@ -18,16 +18,16 @@ function SpecRows({ metadata }: { metadata: Record<string, unknown> | null | und
   }
 
   return (
-    <dl className="m-0 divide-y divide-[#131111]/10 border border-[#131111]/10">
+    <dl className="m-0 divide-y divide-[#331207]/10 border border-[#331207]/10">
       {entries.map(([key, value], i) => (
         <div
           key={key}
-          className={`grid grid-cols-2 gap-4 px-[1em] py-[0.85em] font-outfit text-[0.9375em] tracking-[-0.02em] ${i % 2 === 0 ? "bg-[#131111]/[0.03]" : ""}`}
+          className={`grid grid-cols-2 gap-4 px-[1em] py-[0.85em] font-outfit text-[0.9375em] tracking-[-0.02em] ${i % 2 === 0 ? "bg-[#331207]/[0.03]" : ""}`}
         >
           <dt className="font-normal capitalize text-[#6B635C]">
             {key.replace(/_/g, " ")}
           </dt>
-          <dd className="m-0 text-[#131111]">{String(value)}</dd>
+          <dd className="m-0 text-[#331207]">{String(value)}</dd>
         </div>
       ))}
     </dl>

@@ -33,7 +33,7 @@ export function SwatchGroup<Id extends string>({
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
       <legend className="flex w-full items-baseline gap-2 p-0 font-outfit">
-        <span className="text-[13px] font-medium text-[#131111]">{legend}</span>
+        <span className="text-[13px] font-medium text-[#331207]">{legend}</span>
         {current?.note ? <span className="truncate text-[13px] text-[#6B635C]">{current.note}</span> : null}
       </legend>
       <div className="mt-2.5 grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-x-1.5 gap-y-3">
@@ -53,8 +53,8 @@ export function SwatchGroup<Id extends string>({
                 aria-hidden
                 className={cn(
                   "flex size-12 items-center text-[16px] justify-center overflow-hidden rounded-full ring-offset-[2px] ring-offset-white transition-[box-shadow,transform] duration-200 motion-reduce:transition-none",
-                  "group-hover:scale-[1.05] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[4px] peer-focus-visible:outline-[#131111]",
-                  checked ? "ring-2 ring-maroon" : "ring-1 ring-[#131111]/12"
+                  "group-hover:scale-[1.05] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[4px] peer-focus-visible:outline-[#331207]",
+                  checked ? "ring-2 ring-maroon" : "ring-1 ring-[#331207]/12"
                 )}
               >
                 {option.visual}
@@ -62,7 +62,7 @@ export function SwatchGroup<Id extends string>({
               <span
                 className={cn(
                   "line-clamp-2 text-center font-outfit text-[11px] leading-[1.2]",
-                  checked ? "font-medium text-[#131111]" : "text-[#6B635C]"
+                  checked ? "font-medium text-[#331207]" : "text-[#6B635C]"
                 )}
               >
                 {option.label}

@@ -92,14 +92,14 @@ export function SearchView({ regionId }: { regionId?: string }) {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search trophies, awards, materials…"
-        className="w-full rounded-[0.125em] border border-[#131111]/15 bg-transparent px-[1em] py-[0.9em] font-outfit text-[1em] text-[#131111] outline-none placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+        className="w-full rounded-[0.125em] border border-[#331207]/15 bg-transparent px-[1em] py-[0.9em] font-outfit text-[1em] text-[#331207] outline-none placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         aria-label="Search"
       />
 
       {!available && (
-        <p className="mt-[1em] m-0 rounded-[0.125em] bg-[#131111]/5 px-[1em] py-[0.85em] font-outfit text-[0.9375em] text-[#6B635C]">
+        <p className="mt-[1em] m-0 rounded-[0.125em] bg-[#331207]/5 px-[1em] py-[0.85em] font-outfit text-[0.9375em] text-[#6B635C]">
           Live search is offline. Browse the{" "}
-          <Link href="/shop" className="text-[#131111] underline">
+          <Link href="/shop" className="text-[#331207] underline">
             shop
           </Link>{" "}
           instead.
@@ -115,7 +115,7 @@ export function SearchView({ regionId }: { regionId?: string }) {
                 aria-expanded={filtersOpen}
                 aria-controls="search-filters"
                 onClick={() => setFiltersOpen((open) => !open)}
-                className="flex min-h-11 w-full cursor-pointer items-center justify-between border-x-0 border-y border-[#CDCDCD] bg-transparent px-0 font-outfit text-[1em] tracking-[-0.02em] text-[#131111] uppercase lg:hidden"
+                className="flex min-h-11 w-full cursor-pointer items-center justify-between border-x-0 border-y border-[#CDCDCD] bg-transparent px-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207] uppercase lg:hidden"
               >
                 {activeFilters ? `Filters (${activeFilters})` : "Filters"}
                 <ChevronDown
@@ -133,7 +133,7 @@ export function SearchView({ regionId }: { regionId?: string }) {
               >
                 {facetGroups.map(([attr, values]) => (
                   <section key={attr} className="border-b border-[#CDCDCD] py-[1.25em]">
-                    <h2 className="m-0 mb-[0.9em] font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-[#131111] uppercase">
+                    <h2 className="m-0 mb-[0.9em] font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-[#331207] uppercase">
                       {FACET_LABELS[attr] ?? attr}
                     </h2>
                     <ul className="m-0 flex list-none flex-col gap-[0.75em] p-0">
@@ -143,14 +143,14 @@ export function SearchView({ regionId }: { regionId?: string }) {
                           <li key={value}>
                             <label
                               className={`flex min-h-[2.5em] cursor-pointer items-center gap-[0.75em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] ${
-                                checked ? "text-[#131111]" : "text-[#6B635C]"
+                                checked ? "text-[#331207]" : "text-[#6B635C]"
                               }`}
                             >
                               <input
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() => toggleFacet(attr, value)}
-                                className="size-[1.05em] shrink-0 accent-[#131111]"
+                                className="size-[1.05em] shrink-0 accent-[#331207]"
                               />
                               <span className="flex-1">{facetValueLabel(attr, value)}</span>
                               <span className="text-[0.875em] text-[#6B635C] tabular-nums">
@@ -175,12 +175,12 @@ export function SearchView({ regionId }: { regionId?: string }) {
           {loading && products.length === 0 ? (
             <div className="grid grid-cols-1 gap-x-[1.5em] gap-y-[2.625em] sm:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-[302/374] w-full rounded-none bg-[#131111]/5" />
+                <Skeleton key={i} className="aspect-[302/374] w-full rounded-none bg-[#331207]/5" />
               ))}
             </div>
           ) : products.length === 0 ? (
-            <div className="border border-dashed border-[#131111]/20 py-16 text-center">
-              <p className="m-0 font-outfit text-[1.25em] tracking-[-0.02em] text-[#131111]">
+            <div className="border border-dashed border-[#331207]/20 py-16 text-center">
+              <p className="m-0 font-outfit text-[1.25em] tracking-[-0.02em] text-[#331207]">
                 No products match this search
               </p>
               <p className="mt-1 font-outfit text-[0.9375em] text-[#6B635C] text-pretty">

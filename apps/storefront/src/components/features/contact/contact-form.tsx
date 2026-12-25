@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 const fieldClass = cn(
   editorialFieldClass,
-  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111] focus-visible:!outline-solid"
+  "placeholder:text-[#6B635C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207] focus-visible:!outline-solid"
 )
 
 const SUBJECTS = [
@@ -51,16 +51,16 @@ export function ContactForm() {
   if (sent) {
     return (
       <div>
-        <h2 className="m-0 font-outfit text-[clamp(1.75rem,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#131111]">
+        <h2 className="m-0 font-outfit text-[clamp(1.75rem,3vw,2.5em)] leading-[1.15] font-normal tracking-[-0.03em] text-balance text-[#331207]">
           Message received
         </h2>
-        <p className="mt-[1em] m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#131111]/70">
+        <p className="mt-[1em] m-0 max-w-[28em] font-outfit text-[1em] leading-[1.4] tracking-[-0.02em] text-[#331207]/70">
           Thank you. The studio will reply within one business day at the email you provided.
         </p>
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-[1.75em] cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+          className="mt-[1.75em] cursor-pointer border-0 bg-transparent p-0 font-outfit text-[1.25em] leading-[1.25em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           Send another
         </button>

@@ -1,23 +1,39 @@
-import { CtaButton } from "./cta-button"
-import { FOOTER_BODY, FOOTER_HEADLINE } from "./constants"
-import { FooterOrbit } from "./footer-orbit"
+import Image from "next/image"
 
-/** CTA band — revolving pieces on the left, line and CTA on the right. */
+import { CtaButton } from "./cta-button"
+import { FOOTER_BODY, FOOTER_HEADLINE, FOOTER_ORBIT } from "./constants"
+
+const PHOTO_LABEL = `Pieces from the collection: ${[...new Set(FOOTER_ORBIT.map((item) => item.alt))].join("; ")}`
+
+/** Still photo row — revolving orbit replaced so the footer stays quiet. */
 export function CtaBand() {
   return (
     <section
       aria-labelledby="footer-cta-heading"
-      className="relative flex w-full flex-col gap-6 px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2rem,2.92vw,2.625em)] lg:block lg:h-[27em] lg:p-0"
+      className="grid w-full items-center gap-8 px-[clamp(1.25rem,2.78vw,2.5em)] pt-[clamp(2rem,2.92vw,2.625em)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12"
     >
       <h2 id="footer-cta-heading" className="sr-only">
         {FOOTER_HEADLINE}
       </h2>
 
-      <div className="pointer-events-none h-[15rem] sm:h-[20rem] lg:absolute lg:top-[1.5em] lg:left-[1em] lg:h-[21em] lg:w-[49em]">
-        <FooterOrbit />
-      </div>
+      <ul
+        aria-label={PHOTO_LABEL}
+        className="m-0 flex list-none items-end justify-center gap-[2%] p-0"
+      >
+        {FOOTER_ORBIT.map((item) => (
+          <li key={item.src} className="relative h-[9rem] max-w-[18%] flex-1 sm:h-[12rem] lg:h-[14rem]">
+            <Image
+              src={item.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 15vw, 18vw"
+              className="object-contain object-bottom"
+            />
+          </li>
+        ))}
+      </ul>
 
-      <div className="hidden max-w-[34.75em] flex-col items-start gap-[1.5em] lg:absolute lg:top-1/2 lg:left-[52.75em] lg:flex lg:w-[34.75em] lg:-translate-y-1/2">
+      <div className="flex max-w-[34.75em] flex-col items-start gap-[1.5em]">
         <p className="m-0 font-outfit text-[clamp(1.125rem,4vw,1.75em)] leading-[1.4] font-normal tracking-[-0.03em] text-[#6B635C] lg:text-[1.75em]">
           {FOOTER_BODY}
         </p>

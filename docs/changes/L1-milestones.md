@@ -3,6 +3,18 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-25 - Design skills kept as instructions only
+The design skills stay in the repo as readable Markdown. Full upstream clones, photo libraries, scripts, and the duplicate Impeccable tree are removed so the storefront pull request stays reviewable. → L2 WP-138 · [L3/089](L3/089-skill-instructions-only.md)
+
+## 2026-12-25 - Quieter Workshop storefront
+The storefront uses the Quieter Workshop layout: still catalogue tiles, a still wooden band, a still footer photo row, and 7px maroon buttons. Brand marks, `//` kickers, About 40+ and 5k+, and The Trophy Heaven Journal stay. → L2 WP-137 · [L3/088](L3/088-quieter-workshop.md)
+
+## 2026-12-25 - Storefront cleanup after approval
+Named testimonials are removed, the privacy page names The Trophy Heaven Journal, and undersized controls meet a 24 px hit area. About still shows 40+ and 5k+. → L2 WP-136 · [L3/087](L3/087-storefront-cleanup-after-approval.md)
+
+## 2026-12-25 - Design skills installed, storefront cleanup waiting on approval
+Five design skills are in the repo skill folders. The storefront audit is recorded, and layout changes wait for approval. → L2 WP-135 · [L3/086](L3/086-design-skills-install.md)
+
 ## 2026-12-22 - Hero trophy full base and studio floor
 The homepage trophy now shows the full cup and mahogany plinth on the lit studio floor, at about 68% of the hero height. → L2 WP-134 · [L3/085](L3/085-hero-trophy-full-base.md)
 

@@ -36,10 +36,10 @@ export function PWARegister() {
     <div
       role="region"
       aria-label="Install the app"
-      className="fixed inset-x-0 bottom-16 z-[60] border-y border-[#131111]/15 bg-white md:bottom-0"
+      className="fixed inset-x-0 bottom-16 z-[60] border-y border-[#331207]/15 bg-white md:bottom-0"
     >
       <div className="mx-auto flex w-full max-w-[90em] items-center gap-4 px-[clamp(1.25rem,2.78vw,2.5rem)] py-3">
-        <p className="m-0 min-w-0 flex-1 font-outfit text-sm leading-snug tracking-[-0.01em] text-[#131111] sm:text-base">
+        <p className="m-0 min-w-0 flex-1 font-outfit text-sm leading-snug tracking-[-0.01em] text-[#331207] sm:text-base">
           Install Trophy Heaven for a faster, offline-ready experience.
         </p>
         <button
@@ -49,7 +49,7 @@ export function PWARegister() {
             await installEvent.userChoice
             setInstallEvent(null)
           }}
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#131111] px-5 font-outfit text-sm tracking-wide text-[#F2F1EF] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-[7px] bg-maroon px-5 font-outfit text-sm tracking-wide text-[#F6EFE4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
         >
           Install
         </button>
@@ -57,7 +57,7 @@ export function PWARegister() {
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Dismiss"
-          className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center font-outfit text-lg text-[#131111]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+          className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center font-outfit text-lg text-[#331207]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
         >
           ×
         </button>

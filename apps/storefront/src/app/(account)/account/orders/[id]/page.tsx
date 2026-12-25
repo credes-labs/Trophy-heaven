@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 const textLink =
-  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#131111] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#131111]"
+  "font-outfit text-[0.875em] tracking-[-0.02em] text-[#331207] uppercase underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#331207]"
 
 function orderLabel(order: HttpTypes.StoreOrder) {
   return order.display_id != null ? `#TH-${order.display_id}` : order.id.slice(0, 12)
@@ -59,7 +59,7 @@ function StatusTimeline({ order }: { order: HttpTypes.StoreOrder }) {
                 <span
                   className={cn(
                     "flex size-[1.75em] items-center justify-center rounded-full font-outfit text-[0.75em] tabular-nums",
-                    reached ? "bg-[#131111] text-[#F2F1EF]" : "bg-[#E4DDD2] text-[#6B635C]"
+                    reached ? "bg-[#331207] text-[#F2F1EF]" : "bg-[#E4DDD2] text-[#6B635C]"
                   )}
                   aria-current={i === current ? "step" : undefined}
                 >
@@ -68,7 +68,7 @@ function StatusTimeline({ order }: { order: HttpTypes.StoreOrder }) {
                 <span
                   className={cn(
                     "font-outfit text-[0.75em] tracking-[-0.02em] whitespace-nowrap uppercase",
-                    reached ? "text-[#131111]" : "text-[#6B635C]"
+                    reached ? "text-[#331207]" : "text-[#6B635C]"
                   )}
                 >
                   {label}
@@ -76,7 +76,7 @@ function StatusTimeline({ order }: { order: HttpTypes.StoreOrder }) {
               </div>
               {i < TIMELINE_STEPS.length - 1 ? (
                 <span
-                  className={cn("mx-[0.5em] mb-[1.25em] h-px flex-1", i < current ? "bg-[#131111]" : "bg-[#CDCDCD]")}
+                  className={cn("mx-[0.5em] mb-[1.25em] h-px flex-1", i < current ? "bg-[#331207]" : "bg-[#CDCDCD]")}
                   aria-hidden
                 />
               ) : null}
@@ -161,7 +161,7 @@ export default function OrderDetailPage() {
         <div className="mt-[1.5em]">
           <EditorialEyebrow>Account</EditorialEyebrow>
         </div>
-        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#131111]">
+        <h1 className="relative m-0 mt-[1em] font-outfit text-[clamp(2.25rem,4vw,3em)] leading-[1.1] font-normal tracking-[-0.04em] text-balance text-[#331207]">
           Order {orderLabel(order)}
         </h1>
         <p className="relative mt-[0.75em] m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#6B635C]">
@@ -174,7 +174,7 @@ export default function OrderDetailPage() {
       </div>
 
       <section className="mt-[2.5em]">
-        <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111] uppercase">
+        <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
           Items
         </h2>
         <ul className="mt-[0.5em] m-0 list-none p-0">
@@ -187,13 +187,13 @@ export default function OrderDetailPage() {
                 ) : null}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#131111]">{item.title}</p>
+                <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207]">{item.title}</p>
                 <p className="mt-[0.2em] m-0 font-outfit text-[0.875em] tracking-[-0.02em] text-[#6B635C]">
                   Qty {item.quantity}
                   {item.variant?.title ? ` · ${item.variant.title}` : ""}
                 </p>
               </div>
-              <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#131111] tabular-nums">
+              <p className="m-0 font-outfit text-[1em] tracking-[-0.02em] text-[#331207] tabular-nums">
                 {money(item.total ?? item.unit_price ?? 0)}
               </p>
             </li>
@@ -206,13 +206,13 @@ export default function OrderDetailPage() {
 
       <div className="mt-[2.5em] grid gap-[2.5em] md:grid-cols-2">
         <section>
-          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111] uppercase">
+          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
             Shipping
           </h2>
           <div className="mt-[0.85em] font-outfit text-[1em] leading-[1.5] tracking-[-0.02em] text-[#6B635C]">
             {ship ? (
               <>
-                <p className="m-0 text-[#131111]">
+                <p className="m-0 text-[#331207]">
                   {[ship.first_name, ship.last_name].filter(Boolean).join(" ")}
                 </p>
                 <p className="m-0">{ship.address_1}</p>
@@ -228,7 +228,7 @@ export default function OrderDetailPage() {
         </section>
 
         <section>
-          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#131111] uppercase">
+          <h2 className="m-0 font-outfit text-[1.25em] leading-[1.25] font-light tracking-[-0.02em] text-balance text-[#331207] uppercase">
             Payment summary
           </h2>
           <dl className="mt-[0.85em] font-outfit text-[1em] tracking-[-0.02em]">
