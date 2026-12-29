@@ -20,7 +20,7 @@ import {
   isRazorpayEnabled,
 } from "@/lib/data/checkout"
 import { toCustomerAddressPayload, toCartShippingAddress, type DeliveryAddressValues } from "@/lib/checkout-address"
-import { openCheckout, verifyRazorpayPayment } from "@/lib/razorpay"
+import { isRazorpayAmountAllowed, openCheckout, verifyRazorpayPayment } from "@/lib/razorpay"
 import { cartDesignState } from "@/lib/design-mapping"
 import { StepIndicator, type CheckoutStep } from "@/components/features/checkout/step-indicator"
 import { CheckoutAuthGate } from "@/components/features/checkout/checkout-auth-gate"
@@ -155,7 +155,13 @@ export default function CheckoutPage() {
         const latest = useCartStore.getState().cart
         const amountPaise =
           sessionData.amountPaise ?? Math.round((latest?.total ?? cart.total ?? 0) * 100)
+        if (!isRazorpayAmountAllowed(amountPaise)) {
+          setError("This order is below the Razorpay minimum of 1 rupee. Add items and try again.")
+          setBusy(false)
+          return
+        }
         const addr = cart.shipping_address
+        let paymentFailed = false
 
         const result = await openCheckout({
           key: RAZORPAY_KEY,
@@ -183,10 +189,19 @@ export default function CheckoutPage() {
               await finishOrder(cartId)
             })().finally(() => setBusy(false))
           },
+          onPaymentFailed: (response) => {
+            paymentFailed = true
+            setError(
+              response.error?.description ||
+                "Payment failed. You can try another method in the Razorpay window."
+            )
+          },
           modal: {
             ondismiss: () => {
               setBusy(false)
-              setError("Payment cancelled. You can try again when ready.")
+              if (!paymentFailed) {
+                setError("Payment cancelled. You can try again when ready.")
+              }
             },
           },
         })
