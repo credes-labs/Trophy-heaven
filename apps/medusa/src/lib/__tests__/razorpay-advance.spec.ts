@@ -52,4 +52,28 @@ describe("Razorpay initiatePayment payment plans", () => {
     })
     expect(sent?.amount).toBe(100_000)
   })
+
+  it("creates the Razorpay order at the 100 paise minimum", async () => {
+    const res = await service().initiatePayment({ amount: 1, currency_code: "inr" })
+    expect(sent?.amount).toBe(100)
+    expect(res.data).toMatchObject({ amount_paise: 100 })
+  })
+
+  it("refuses an order below 100 paise without calling Razorpay", async () => {
+    await expect(service().initiatePayment({ amount: 0.5, currency_code: "inr" })).rejects.toThrow(
+      /at least 100 paise/
+    )
+    expect(global.fetch).not.toHaveBeenCalled()
+  })
+
+  it("refuses a 10% advance that would fall below 100 paise", async () => {
+    await expect(
+      service().initiatePayment({
+        amount: 5,
+        currency_code: "inr",
+        data: { payment_plan: "advance_cod" },
+      })
+    ).rejects.toThrow(/at least 100 paise/)
+    expect(global.fetch).not.toHaveBeenCalled()
+  })
 })

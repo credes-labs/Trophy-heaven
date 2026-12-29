@@ -19,6 +19,8 @@ type InjectedDependencies = {
 }
 
 const RAZORPAY_API = "https://api.razorpay.com/v1"
+/** Razorpay Orders reject amounts below 100 paise (₹1). */
+export const RAZORPAY_MIN_PAISE = 100
 
 type RazorpayPayment = {
   id?: string
@@ -99,6 +101,11 @@ class RazorpayProviderService extends AbstractPaymentProvider<RazorpayOptions> {
     const plan = parsePaymentPlan(input.data?.payment_plan ?? input.context?.payment_plan)
     const { advancePaise, codPaise } = splitAdvance(totalPaise)
     const amountPaise = plan === ADVANCE_COD_PLAN ? advancePaise : totalPaise
+    if (amountPaise < RAZORPAY_MIN_PAISE) {
+      throw new Error(
+        `Razorpay requires an amount of at least ${RAZORPAY_MIN_PAISE} paise.`
+      )
+    }
     const sessionId =
       (typeof input.data?.session_id === "string" && input.data.session_id) ||
       (typeof input.context?.session_id === "string" && input.context.session_id) ||

@@ -3,6 +3,9 @@
 One or two lines per milestone. Detail lives in [L2](L2-work-packages.md) and [L3/](L3/).
 Newest first.
 
+## 2026-12-29 - Razorpay checkout amount and failure guards
+Checkout now refuses Razorpay orders under 100 paise and surfaces `payment.failed` in the existing Standard Checkout. → L2 WP-135 · [L3/086](L3/086-razorpay-test-checkout-guards.md)
+
 ## 2026-12-22 - Hero trophy full base and studio floor
 The homepage trophy now shows the full cup and mahogany plinth on the lit studio floor, at about 68% of the hero height. → L2 WP-134 · [L3/085](L3/085-hero-trophy-full-base.md)
 

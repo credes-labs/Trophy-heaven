@@ -4,6 +4,10 @@ A paragraph per work package: what, why, key files, verification. Deep detail in
 linked L3 files. Newest first; anchor IDs (WP-NN) are stable — reference them from L1
 and L3.
 
+### WP-135 - Razorpay checkout amount and failure guards (2026-12-29)
+
+The Razorpay Standard Checkout path was already in place (order in paise, modal, HMAC verify, then cart completion). This change refuses orders under 100 paise before the Razorpay Orders call or the widget, and handles `payment.failed` in the modal while keeping cancel on dismiss. Cart completion still requires `/api/checkout/verify-razorpay`. Key files: `apps/medusa/src/modules/razorpay/service.ts`, `apps/storefront/src/lib/razorpay.ts`, `apps/storefront/src/app/(shop)/checkout/page.tsx`. Verified with `pnpm lint`, `pnpm typecheck`, and `pnpm test`. Webhook verification stays blocked until `RAZORPAY_WEBHOOK_SECRET` is supplied. See [L3/086](L3/086-razorpay-test-checkout-guards.md).
+
 ### WP-134 - Hero trophy full base and studio floor (2026-12-22)
 
 The hero cut-out had keyed away the shadowed right face of the mahogany base, which made the trophy look cropped and left a pale band across the wood. The cup was rematted so the whole block and plinth stay visible, sized to about 68% of the hero, and seated on a warmer floor light with stronger corner velvet. Key files: `hero-award-cup.webp`, `hero-velvet-drapes.webp`, `hero-trophy.tsx`, `poster-hero.tsx`, `globals.css`. Verified on the local homepage at 1440×900 and 390×844. See [L3/085](L3/085-hero-trophy-full-base.md).

@@ -1,3 +1,18 @@
+/** Razorpay Checkout rejects orders below 100 paise (₹1). */
+export const RAZORPAY_MIN_PAISE = 100
+
+export function isRazorpayAmountAllowed(amountPaise: number): boolean {
+  return Number.isFinite(amountPaise) && amountPaise >= RAZORPAY_MIN_PAISE
+}
+
+export type RazorpayPaymentFailedResponse = {
+  error?: {
+    code?: string
+    description?: string
+    reason?: string
+  }
+}
+
 export type RazorpayCheckoutOptions = {
   key: string
   amount: number
@@ -19,11 +34,19 @@ export type RazorpayCheckoutOptions = {
   modal?: {
     ondismiss?: () => void
   }
+  /** Called when Razorpay emits payment.failed. The modal stays open for retry. */
+  onPaymentFailed?: (response: RazorpayPaymentFailedResponse) => void
 }
 
 declare global {
   interface Window {
-    Razorpay?: new (options: RazorpayCheckoutOptions) => { open: () => void }
+    Razorpay?: new (options: Omit<RazorpayCheckoutOptions, "onPaymentFailed">) => {
+      open: () => void
+      on?: (
+        event: "payment.failed",
+        handler: (response: RazorpayPaymentFailedResponse) => void
+      ) => void
+    }
   }
 }
 
@@ -93,8 +116,9 @@ export async function openCheckout(
   }
 
   return new Promise((resolve) => {
+    const { onPaymentFailed, ...checkoutOptions } = options
     const rzp = new window.Razorpay!({
-      ...options,
+      ...checkoutOptions,
       handler: (response) => {
         options.handler(response)
         resolve({ skipped: false })
@@ -107,6 +131,9 @@ export async function openCheckout(
         },
       },
     })
+    if (onPaymentFailed) {
+      rzp.on?.("payment.failed", onPaymentFailed)
+    }
     rzp.open()
   })
 }
